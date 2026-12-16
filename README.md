@@ -1,0 +1,107 @@
+# AI Destekli Akademik Danışmanlık ve Ders Planlama Sistemi
+
+Yazılım Geliştirme Dersi · Proje 3 · Grup 1
+
+Bu web uygulamasında öğrenci aldığı dersleri, akademik hedeflerini ve dönem planını yönetir. Yapay zekâ, öğrencinin hedefine ve ders geçmişine dayanan gerekçeli ders önerileri sunar. Öneriler yalnızca tavsiyedir: ön koşul ve AKTS kuralları, yapay zekâdan bağımsız çalışan bir kural doğrulayıcıyla denetlenir. Öğrenci öneriyi kabul edebilir, reddedebilir ya da düzenleyebilir. Akademik danışman öğrencinin planını ve öneri geçmişini görür.
+
+> Bu uygulamanın önerileri resmi akademik danışmanlık kararının yerine geçmez.
+
+## Durum
+
+1. hafta · Analiz ve kavramsal tasarım. Teknoloji yığını henüz seçilmedi; karar [#6](https://github.com/C1H4N/YG-Proje3-Grup1/issues/6) ile verilip [karar kaydına](docs/karar-kaydi.md) yazılacak.
+
+- Görevler: [Issues](https://github.com/C1H4N/YG-Proje3-Grup1/issues) · [Görev panosu](https://github.com/users/C1H4N/projects/3) · [Kilometre taşları](https://github.com/C1H4N/YG-Proje3-Grup1/milestones)
+- Kapsam: [MVP](docs/mvp.md)
+- Kurallar: [Katkı kuralları](CONTRIBUTING.md)
+
+## Ekip
+
+Tüm ekip üyeleri aynı zamanda geliştiricidir. Her üyenin en az iki geliştirme görevi vardır.
+
+| Üye | GitHub | Esas rol | Rol görevleri | Geliştirici görevleri |
+| --- | --- | --- | --- | --- |
+| Muhammet Cihan Bayram | [@C1H4N](https://github.com/C1H4N) | Lider | P3-05, P3-23 | Yığın kararı ve iskelet, P3-08, P3-13 |
+| Elanur Kılıç | [@elanur-kilic](https://github.com/elanur-kilic) | Analist | P3-01, P3-02, P3-03, P3-11 | P3-10, P3-15 |
+| Sena Çakmak | [@senacakmak6161](https://github.com/senacakmak6161) | Test / Kalite | P3-12, P3-16, P3-17, P3-19, P3-20 | P3-04, P3-07 |
+| Selin Özbay | [@selinozbay](https://github.com/selinozbay) | Dokümantasyon / Sunum | P3-06, P3-18, P3-21, P3-22 | P3-09, P3-14 |
+
+P3-24 (sürüm, teslim ve canlı demo) bütün ekibindir. Görev dağılımının gerekçesi [karar kaydında](docs/karar-kaydi.md) (KK-04).
+
+**Rol sorumlulukları**
+
+- **Lider:** Geliştirme planı, issue ve PR yönetimi, entegrasyon, yapay zekâ riskleri ve teslim.
+- **Analist:** Öğrenci ve danışman senaryoları, gereksinimler, akademik kural varsayımları ve kabul kriterleri.
+- **Test / Kalite:** CRUD, ön koşul ve AKTS kuralları, yapay zekâ çıktıları, gizlilik, güvenlik, regresyon ve kabul testleri.
+- **Dokümantasyon / Sunum:** Wireframe, README, kullanım kılavuzu, yapay zekâ sınırlamaları, grup raporu ve demo.
+
+## Görev planı
+
+| Hafta | Issue | Görev | Öncelikli rol | Sorumlu |
+| --- | --- | --- | --- | --- |
+| 1 | [#1](https://github.com/C1H4N/YG-Proje3-Grup1/issues/1) | P3-01 · Paydaşlar ve üç kullanım senaryosu | Analist | Elanur |
+| 1 | [#2](https://github.com/C1H4N/YG-Proje3-Grup1/issues/2) | P3-02 · FR/NFR listesi ve ölçülebilir kabul kriterleri | Analist | Elanur |
+| 1 | [#3](https://github.com/C1H4N/YG-Proje3-Grup1/issues/3) | P3-03 · Örnek akademik kurallar ve test veri seti | Analist | Elanur |
+| 1 | [#4](https://github.com/C1H4N/YG-Proje3-Grup1/issues/4) | P3-04 · ER diyagramı ve veri sözlüğü taslağı | Geliştirici | Sena |
+| 1 | [#5](https://github.com/C1H4N/YG-Proje3-Grup1/issues/5) | P3-05 · Repo, issue panosu, görev dağılımı, AI maliyet ve risk planı | Lider | Cihan |
+| 1 | [#6](https://github.com/C1H4N/YG-Proje3-Grup1/issues/6) | P3-05 · Teknoloji yığını kararı ve uygulama iskeleti | Lider | Cihan |
+| 1 | [#7](https://github.com/C1H4N/YG-Proje3-Grup1/issues/7) | P3-06 · Öğrenci panosu, ders planı ve danışman ekranlarının wireframe'i | Dokümantasyon / Sunum | Selin |
+| 2 | [#8](https://github.com/C1H4N/YG-Proje3-Grup1/issues/8) | P3-07 · İlişkisel şema, bütünlük kısıtları ve örnek veri | Geliştirici | Sena |
+| 2 | [#9](https://github.com/C1H4N/YG-Proje3-Grup1/issues/9) | P3-08 · Öğrenci, ders ve dönem CRUD ve listeleme API'si | Geliştirici | Cihan |
+| 2 | [#10](https://github.com/C1H4N/YG-Proje3-Grup1/issues/10) | P3-09 · Akademik geçmiş ve dönem planlama ekranı | Geliştirici | Selin |
+| 2 | [#11](https://github.com/C1H4N/YG-Proje3-Grup1/issues/11) | P3-10 · Ön koşul ve dönem yükü kural doğrulayıcısı | Geliştirici | Elanur |
+| 2 | [#12](https://github.com/C1H4N/YG-Proje3-Grup1/issues/12) | P3-11 · AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | Analist | Elanur |
+| 2 | [#13](https://github.com/C1H4N/YG-Proje3-Grup1/issues/13) | P3-12 · Veri tabanı, ekranlar ve kuralların erken testi | Test / Kalite | Sena |
+| 3 | [#14](https://github.com/C1H4N/YG-Proje3-Grup1/issues/14) | P3-13 · Öğrenci profiline göre ders önerisi üretme | Geliştirici | Cihan |
+| 3 | [#15](https://github.com/C1H4N/YG-Proje3-Grup1/issues/15) | P3-14 · Öneride gerekçe, uyarı ve kullanıcı geri bildirimi | Geliştirici | Selin |
+| 3 | [#16](https://github.com/C1H4N/YG-Proje3-Grup1/issues/16) | P3-15 · Öneri geçmişini ve kullanıcı kararını kaydetme | Geliştirici | Elanur |
+| 3 | [#17](https://github.com/C1H4N/YG-Proje3-Grup1/issues/17) | P3-16 · Kural çelişkisi ve geçersiz öneriye karşı güvenlik kontrolleri | Test / Kalite | Sena |
+| 3 | [#18](https://github.com/C1H4N/YG-Proje3-Grup1/issues/18) | P3-17 · AI çıktı kalitesi için örnek vaka seti | Test / Kalite | Sena |
+| 3 | [#19](https://github.com/C1H4N/YG-Proje3-Grup1/issues/19) | P3-18 · AI teknik akışı ve kullanıcı ekranlarının belgelenmesi | Dokümantasyon / Sunum | Selin |
+| 4 | [#20](https://github.com/C1H4N/YG-Proje3-Grup1/issues/20) | P3-19 · FR/AC/test eşleştirmesi ve uçtan uca kabul testleri | Test / Kalite | Sena |
+| 4 | [#21](https://github.com/C1H4N/YG-Proje3-Grup1/issues/21) | P3-20 · Gizli anahtar, kişisel veri, hatalı öneri ve erişim testleri | Test / Kalite | Sena |
+| 4 | [#22](https://github.com/C1H4N/YG-Proje3-Grup1/issues/22) | P3-21 · README, kurulum, kullanıcı ve AI sınırlama rehberi | Dokümantasyon / Sunum | Selin |
+| 4 | [#23](https://github.com/C1H4N/YG-Proje3-Grup1/issues/23) | P3-22 · Grup raporu, AI değerlendirme bulguları, sunum ve demo | Dokümantasyon / Sunum | Selin |
+| 4 | [#24](https://github.com/C1H4N/YG-Proje3-Grup1/issues/24) | P3-23 · Üye bazlı GitHub katkı kontrolü | Lider | Cihan |
+| 4 | [#25](https://github.com/C1H4N/YG-Proje3-Grup1/issues/25) | P3-24 · Sürüm etiketi, GitHub ve LMS teslimi, canlı demo | Tüm ekip | Hepsi |
+| — | [#26](https://github.com/C1H4N/YG-Proje3-Grup1/issues/26) | Bonus · PWA (isteğe bağlı) | — | Atanmadı |
+
+Her issue'da beklenen çıktı, doğrulama ölçütü, ilgili gereksinimler ve bağımlılıklar yazılıdır.
+
+## Güvenlik ve veri kuralları
+
+- API anahtarları ve parolalar yalnızca `.env` dosyasında tutulur. `.env` repoya eklenmez; gereken değişkenler [.env.example](.env.example) dosyasında adıyla listelenir.
+- Yapay zekâ servisi yalnızca sunucu tarafından çağrılır. Anahtar tarayıcıya gönderilmez.
+- Gerçek öğrencilere ait kişisel ya da akademik veri kullanılmaz. Örnek veriler sentetiktir, öğrenciler takma adla tutulur.
+- Yapay zekâya yalnızca gereken veri gönderilir: hedef, tamamlanan dersler, izinli ders kataloğu ve plan kısıtları.
+- Yapay zekâ önerisi, kural doğrulayıcıdan geçmeden kullanıcıya kabul edilmiş olarak sunulmaz.
+- Ders yönergeleri ve şartname belgeleri repoya eklenmez.
+
+## Kurulum
+
+Teknoloji yığını seçildikten sonra ([#6](https://github.com/C1H4N/YG-Proje3-Grup1/issues/6)) kurulum, örnek veri yükleme ve çalıştırma adımları buraya yazılacak.
+
+## Belgeler
+
+| Belge | İçerik | Issue | Sorumlu |
+| --- | --- | --- | --- |
+| [MVP](docs/mvp.md) | Kapsam, kullanıcılar, şartname–görev eşlemesi | #5 | Cihan |
+| [Risk kaydı](docs/risk-kaydi.md) | Riskler, önlemler, AI maliyet planı | #5 | Cihan |
+| [Karar kaydı](docs/karar-kaydi.md) | Teknik ve yönetsel kararlar, gerekçeleri | #5 | Cihan |
+| `docs/p3-01-paydaslar-ve-senaryolar.md` | Paydaşlar, kullanıcı hikâyeleri, senaryolar | #1 | Elanur |
+| `docs/p3-02-gereksinimler.md` | FR/NFR ve kabul kriterleri | #2 | Elanur |
+| `docs/p3-03-akademik-kurallar.md` | Örnek akademik kurallar ve test veri seti | #3 | Elanur |
+| `docs/p3-04-er-ve-veri-sozlugu.md` | ER diyagramı ve veri sözlüğü | #4 | Sena |
+| `docs/p3-06-wireframe.md` | Wireframe ve ekran akışı | #7 | Selin |
+| `docs/p3-08-api.md` | Servis uçları | #9 | Cihan |
+| `docs/p3-11-ai-tasarimi.md` | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
+| `docs/p3-12-erken-test-raporu.md` | Erken test sonuçları | #13 | Sena |
+| `docs/p3-16-celiski-testleri.md` | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
+| `docs/p3-17-ai-vaka-seti.md` | AI değerlendirme vakaları | #18 | Sena |
+| `docs/p3-18-ai-akisi.md` | AI teknik akışı ve sınırlamaları | #19 | Selin |
+| `docs/p3-19-kabul-testi-matrisi.md` | FR/AC/test eşleştirmesi | #20 | Sena |
+| `docs/p3-20-guvenlik-gizlilik-kontrolu.md` | Güvenlik ve gizlilik kontrol listesi | #21 | Sena |
+| `docs/kullanim-kilavuzu.md` | Kullanıcı kılavuzu ve AI sınırlamaları | #22 | Selin |
+| `docs/demo-senaryosu.md` | Demo akışı | #23 | Selin |
+| `docs/p3-23-katki-raporu.md` | Üye bazlı katkı listesi | #24 | Cihan |
+
+Bağlantısı olmayan belgeler ilgili issue tamamlandığında eklenecek.

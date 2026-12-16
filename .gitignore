@@ -1,0 +1,40 @@
+# Gizli bilgiler: anahtarlar yalnızca yerel .env dosyasında durur
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Ders belgeleri ve kişisel dosyalar repoya girmez (KK-02)
+/hoca-belgeleri/
+/kisisel/
+Proje_3_*.docx
+Proje_3_*.pdf
+YZG3003*.pdf
+
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+*.pyc
+target/
+bin/
+obj/
+
+# Yerel veri tabanı dosyaları, günlükler ve test çıktıları
+*.db
+*.sqlite
+*.sqlite3
+*.log
+coverage/
+
+# Editör ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
