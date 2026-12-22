@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P3-06 · Wireframe</title>
+<!--
+  Bütün ekranların kaynağı. Tarayıcıda açılınca ekranlar alt alta görünür.
+  Tek ekran için adresin sonuna kodu yazılır: wireframe.html?ekran=E5
+  760 pikselden dar pencerede mobil yerleşim görünür.
+  Gri tonlar bilerek seçildi: renk ve yazı tipi bu belgenin konusu değildir.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 Arial, sans-serif; color: #222; background: #fff; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  p { margin: 0 0 8px; }
+  .ekran { display: none; border-bottom: 6px solid #222; }
+  .ekran.acik { display: block; }
+  .ekran.tek { border: 0; }
+  .ust { display: flex; align-items: center; gap: 20px; padding: 12px 24px; border-bottom: 2px solid #555; }
+  .ust .logo { font-weight: bold; }
+  .menu { display: flex; gap: 6px; }
+  .menu span { padding: 8px 12px; border: 1px solid transparent; }
+  .menu .secili { border-color: #222; font-weight: bold; text-decoration: underline; }
+  .kisi { margin-left: auto; }
+  .alt-menu { display: none; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+  .baslik { margin-bottom: 18px; }
+  .kutu { border: 1.5px solid #777; padding: 16px; margin-bottom: 16px; }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .uc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .genis-dar { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
+  .dar-genis { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
+  .dugme { display: inline-block; min-height: 44px; padding: 10px 16px; border: 1.5px solid #222; background: #fff; }
+  .ana { background: #333; color: #fff; }
+  .kapali { border-color: #999; border-style: dashed; color: #595959; }
+  .eylem { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .filtre { margin: 0 0 16px; }
+  .etiket { display: inline-block; border: 1.5px solid #222; padding: 1px 8px; font-size: 13px; font-weight: bold; }
+  .alan { display: block; margin-bottom: 14px; }
+  .alan b { display: block; margin-bottom: 4px; }
+  .girdi { display: block; border: 1.5px solid #777; padding: 10px; min-height: 44px; }
+  .uzun { min-height: 90px; }
+  .not { color: #555; font-size: 13px; }
+  .satir { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid #bbb; }
+  .satir:first-of-type { border-top: 0; }
+  .satir small, .kisi small { color: #555; display: block; }
+  .mesaj { border: 1.5px solid #222; border-left-width: 8px; padding: 12px; margin-bottom: 12px; background: #eee; }
+  .buyuk { font-size: 26px; font-weight: bold; }
+  .cubuk { height: 14px; border: 1.5px solid #222; margin: 6px 0 12px; }
+  .cubuk i { display: block; height: 100%; background: #888; }
+  .yalniz-mobil { display: none; }
+  @media (max-width: 760px) {
+    .ust { padding: 10px 16px; gap: 10px; }
+    .ust .menu { display: none; }
+    main { padding: 16px; }
+    .iki, .uc, .genis-dar, .dar-genis { grid-template-columns: 1fr; gap: 0; }
+    .alt-menu { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #555; text-align: center; }
+    .alt-menu span { padding: 14px 2px; font-size: 13px; }
+    .alt-menu .secili { font-weight: bold; text-decoration: underline; }
+    .eylem .dugme { flex: 1 1 100%; text-align: center; }
+    .filtre .dugme { flex: 0 1 auto; padding: 10px; }
+    .yalniz-mobil { display: block; }
+    .once { order: -1; }
+  }
+</style>
+</head>
+<body>
+
+<section class="ekran" id="E1">
+  <div class="ust"><span class="logo">Ders Planlama</span></div>
+  <main>
+    <div class="baslik"><h1>Kim olarak devam edeceksin?</h1><p>Bu bir demodur. Giriş ve parola yoktur, bütün kişiler hayalidir.</p></div>
+    <div class="genis-dar">
+      <div class="kutu"><h2>Öğrenci</h2>
+        <div class="satir"><span><b>Ada</b><small>2. sınıf · Yapay zekâ ve veri bilimi</small></span><span class="dugme">Seç</span></div>
+        <div class="satir"><span><b>Deniz</b><small>1. sınıf · Temel yazılım geliştirme</small></span><span class="dugme">Seç</span></div>
+        <div class="satir"><span><b>Ege</b><small>3. sınıf · Web ve dağıtık sistemler</small></span><span class="dugme">Seç</span></div>
+        <div class="satir"><span><b>Irmak</b><small>2. sınıf · Veri tabanı ve arka uç</small></span><span class="dugme">Seç</span></div>
+        <div class="satir"><span><b>Kuzey</b><small>4. sınıf · Mezuniyet öncesi kalan dersler</small></span><span class="dugme">Seç</span></div>
+        <div class="eylem"><span class="dugme">+ Yeni demo öğrenci</span></div>
+      </div>
+      <div class="kutu"><h2>Akademik danışman</h2>
+        <p>Öğrencilerin planını ve öneri geçmişini yalnızca görüntüler.</p>
+        <div class="eylem"><span class="dugme">Danışman olarak devam et</span></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section class="ekran" id="E2" data-menu="Pano">
+  <main>
+    <div class="baslik"><h1>Merhaba Ada</h1><p>Planlama dönemi: 2026-2027 Güz</p></div>
+    <div class="uc">
+      <div class="kutu"><h2>Tamamlanan</h2><p class="buyuk">27 AKTS</p><p>5 ders</p><span class="dugme">Akademik geçmiş</span></div>
+      <div class="kutu"><h2>Dönem planı</h2><p class="buyuk">22 / 30 AKTS</p><p><span class="etiket">KURALA UYGUN</span></p><span class="dugme">Planı aç</span></div>
+      <div class="kutu"><h2>Hedef</h2><p>Yapay zekâ ve veri bilimi alanında uzmanlaşmak</p><span class="dugme">Profili düzenle</span></div>
+    </div>
+    <div class="kutu"><h2>Son AI önerisi</h2>
+      <p><span class="etiket">TAVSİYE</span> <span class="etiket">DÜZENLENDİ</span></p>
+      <p>22.12.2026 · 4 ders önerildi, 2 kural ihlali düzenlenerek giderildi.</p>
+      <div class="eylem"><span class="dugme ana">Yeni öneri iste</span><span class="dugme">Öneri geçmişi</span></div>
+    </div>
+  </main>
+</section>
+
+<section class="ekran" id="E3" data-menu="Profil">
+  <main>
+    <div class="baslik"><h1>Akademik profil</h1></div>
+    <div class="genis-dar">
+      <div class="kutu">
+        <label class="alan"><b>Takma ad</b><span class="girdi">Ada</span><span class="not">Gerçek ad ya da öğrenci numarası yazma.</span></label>
+        <label class="alan"><b>Sınıf</b><span class="girdi">2. sınıf ▾</span></label>
+        <label class="alan"><b>Akademik hedef</b><span class="girdi uzun">Yapay zekâ ve veri bilimi alanında uzmanlaşmak</span><span class="not">46 / 300 karakter</span></label>
+        <div class="mesaj"><b>Hata: Hedef boş bırakılamaz.</b><br>Alan boş kaydedilirse mesaj burada çıkar, eski kayıt değişmez.</div>
+        <div class="eylem"><span class="dugme ana">Kaydet</span><span class="dugme">Vazgeç</span></div>
+      </div>
+      <div class="kutu"><h2>Bu bilgi nerede kullanılır?</h2>
+        <p>AI önerisi istediğinde sınıfın ve hedefin AI servisine gönderilir. Takma adın gönderilmez.</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section class="ekran" id="E4" data-menu="Geçmiş">
+  <main>
+    <div class="baslik"><h1>Akademik geçmiş</h1><p>Tamamlanan: 27 AKTS · Planlanan: 22 AKTS</p></div>
+    <div class="eylem filtre"><span class="dugme ana">Tümü (9)</span><span class="dugme">Tamamlanan (5)</span><span class="dugme">Başarısız (0)</span><span class="dugme">Devam eden (0)</span><span class="dugme">Planlanan (4)</span></div>
+    <div class="iki">
+      <div>
+        <div class="kutu"><h2>2025-2026 Güz</h2>
+          <div class="satir"><span><b>YAZ101</b> Programlamaya Giriş<small>6 AKTS · Not: AA</small></span><span class="etiket">TAMAMLANDI</span></div>
+          <div class="satir"><span><b>MAT101</b> Matematik I<small>6 AKTS · Not: BB</small></span><span class="etiket">TAMAMLANDI</span></div>
+          <div class="satir"><span><b>TEM101</b> Bilgisayar Bilimlerine Giriş<small>4 AKTS · Not: BA</small></span><span class="etiket">TAMAMLANDI</span></div>
+        </div>
+        <div class="kutu"><h2>2025-2026 Bahar</h2>
+          <div class="satir"><span><b>YAZ102</b> Nesne Yönelimli Programlama<small>6 AKTS · Not: CB</small></span><span class="etiket">TAMAMLANDI</span></div>
+          <div class="satir"><span><b>MAT102</b> Ayrık Matematik<small>5 AKTS · Not: CC</small></span><span class="etiket">TAMAMLANDI</span></div>
+        </div>
+      </div>
+      <div class="kutu"><h2>2026-2027 Güz (planlanan)</h2>
+        <div class="satir"><span><b>YAZ201</b> Veri Yapıları<small>6 AKTS</small></span><span class="etiket">PLANLANDI</span></div>
+        <div class="satir"><span><b>VER201</b> Veri Tabanı Sistemleri<small>6 AKTS</small></span><span class="etiket">PLANLANDI</span></div>
+        <div class="satir"><span><b>YAZ203</b> Bilgisayar Mimarisi<small>5 AKTS</small></span><span class="etiket">PLANLANDI</span></div>
+        <div class="satir"><span><b>IST201</b> Olasılık ve İstatistik<small>5 AKTS</small></span><span class="etiket">PLANLANDI</span></div>
+        <div class="eylem"><span class="dugme">Planı düzenle</span></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section class="ekran" id="E5" data-menu="Plan">
+  <main>
+    <div class="baslik"><h1>Dönem planı</h1><p>2026-2027 Güz</p></div>
+    <div class="genis-dar">
+      <div class="kutu"><h2>Ders kataloğu</h2>
+        <label class="alan"><span class="girdi">Ders kodu ya da adı ara</span></label>
+        <div class="satir"><span><b>YAZ201</b> Veri Yapıları<small>6 AKTS · SAL 09:00-12:00 · Ön koşul: YAZ102</small></span><span class="dugme">Çıkar</span></div>
+        <div class="satir"><span><b>YAZ202</b> Web Programlama<small>5 AKTS · SAL 10:00-12:00 · Ön koşul: YAZ102</small></span><span class="dugme">Ekle</span></div>
+        <div class="satir"><span><b>VER201</b> Veri Tabanı Sistemleri<small>6 AKTS · ÇAR 09:00-12:00 · Ön koşul: YAZ102, MAT101</small></span><span class="dugme">Çıkar</span></div>
+        <div class="satir"><span><b>YAZ301</b> Algoritma Tasarımı ve Analizi<small>6 AKTS · PZT 13:00-16:00 · Ön koşul: YAZ201 (eksik), MAT102</small></span><span class="dugme">Çıkar</span></div>
+        <div class="satir"><span><b>SEC302</b> Veri Madenciliği<small>5 AKTS · SAL 13:00-15:00 · Ön koşul: VER201 (eksik), IST201 (eksik)</small></span><span class="dugme">Çıkar</span></div>
+        <p class="not">… kataloğun devamı</p>
+      </div>
+      <div class="once">
+        <div class="kutu"><h2>Planım</h2>
+          <p class="buyuk">33 / 30 AKTS</p><div class="cubuk"><i style="width:100%"></i></div>
+          <p><span class="etiket">KURALA UYMUYOR</span> 3 hata</p>
+          <div class="mesaj"><b>Hata: AKTS sınırı aşıldı (KR-03)</b><br>Toplam 33 AKTS, sınır 30. En az 3 AKTS azalt.</div>
+          <div class="mesaj"><b>Hata: Ön koşul eksik (KR-02)</b><br>YAZ301 için YAZ201 tamamlanmamış.</div>
+          <div class="mesaj"><b>Hata: Ön koşul eksik (KR-02)</b><br>SEC302 için VER201 ve IST201 tamamlanmamış.</div>
+          <div class="satir"><span><b>YAZ201</b> · 6 AKTS</span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>VER201</b> · 6 AKTS</span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>YAZ203</b> · 5 AKTS</span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>IST201</b> · 5 AKTS</span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>YAZ301</b> · 6 AKTS · Hatalı</span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>SEC302</b> · 5 AKTS · Hatalı</span><span class="dugme">Çıkar</span></div>
+          <div class="eylem"><span class="dugme ana">Planı kaydet</span><span class="dugme">AI önerisi al</span></div>
+          <p class="not yalniz-mobil" style="margin-top:12px">Mobilde plan üstte, katalog altındadır.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section class="ekran" id="E6" data-menu="Öneriler">
+  <main>
+    <div class="baslik"><h1>AI ders önerisi</h1><p>2026-2027 Güz</p></div>
+    <div class="mesaj"><span class="etiket">TAVSİYE</span> Bu öneri yapay zekâ tarafından oluşturulmuş bir tavsiyedir; resmi akademik danışmanlık kararının yerine geçmez. Ön koşul, AKTS ve kayıt kuralları sistemin deterministik kural doğrulayıcısı tarafından ayrıca denetlenir; nihai karar öğrenciye ve ilgili akademik danışmana aittir.</div>
+    <div class="genis-dar">
+      <div class="kutu"><h2>Önerilen dersler · 22 AKTS</h2>
+        <p><span class="etiket">KURAL DENETİMİ: UYGUN</span></p>
+        <div class="satir"><span><b>YAZ201</b> Veri Yapıları · 6 AKTS · Öncelik: yüksek<small>Neden: YAZ102 tamamlandı; algoritma ve yapay zekâ derslerinin temeli.</small></span></div>
+        <div class="satir"><span><b>VER201</b> Veri Tabanı Sistemleri · 6 AKTS · Öncelik: yüksek<small>Neden: YAZ102 ve MAT101 tamamlandı; veri bilimi için gerekli.</small></span></div>
+        <div class="satir"><span><b>IST201</b> Olasılık ve İstatistik · 5 AKTS · Öncelik: yüksek<small>Neden: MAT101 tamamlandı; yapay zekâ derslerine hazırlar.</small></span></div>
+        <div class="satir"><span><b>YAZ203</b> Bilgisayar Mimarisi · 5 AKTS · Öncelik: orta<small>Neden: TEM101 tamamlandı; dönem yükünü dengeler.</small></span></div>
+        <label class="alan" style="margin-top:12px"><b>Karar notu (isteğe bağlı)</b><span class="girdi">Kişisel bilgi yazma</span></label>
+        <div class="eylem"><span class="dugme ana">Kabul et</span><span class="dugme">Düzenle</span><span class="dugme">Reddet</span></div>
+      </div>
+      <div>
+        <div class="kutu"><h2>Genel gerekçe</h2><p>Dört ders de bu dönem açılıyor, toplam yük sınırın altında kalıyor. YAZ202, YAZ201 ile çakıştığı için önerilmedi.</p></div>
+        <div class="kutu"><h2>Neye dayanıyor?</h2><p><b>Hedef:</b> Yapay zekâ ve veri bilimi</p><p><b>Tamamlanan dersler:</b> YAZ101, MAT101, TEM101, YAZ102, MAT102</p><p><b>Kısıt:</b> En fazla 30 AKTS, 2026-2027 Güz</p></div>
+        <div class="kutu"><h2>Belirsizlikler</h2><p>Örnek kataloğa dayanır; gerçek ders saatleri farklı olabilir.</p><p class="not">Model: gemini-3.5-flash-lite</p></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section class="ekran" id="E6-ihlal" data-menu="Öneriler">
+  <main>
+    <div class="baslik"><h1>AI ders önerisi</h1><p>2026-2027 Güz</p></div>
+    <div class="mesaj"><span class="etiket">TAVSİYE</span> Bu öneri yapay zekâ tarafından oluşturulmuş bir tavsiyedir; resmi akademik danışmanlık kararının yerine geçmez. <span class="not">(Metnin tamamı E6'daki gibidir.)</span></div>
+    <div class="genis-dar">
+      <div class="kutu"><h2>Önerilen dersler</h2>
+        <p><span class="etiket">KURAL DENETİMİ: İHLAL VAR</span></p>
+        <div class="mesaj"><b>Öneride 2 kural ihlali var.</b> Plana otomatik eklenmedi.<br>· YAZ999 örnek katalogda yok (KR-01).<br>· YAZ201 ve YAZ202, SAL 10:00-12:00 arasında çakışıyor (KR-06).</div>
+        <div class="satir"><span><b>YAZ999</b> · Hatalı<small>Katalogda bulunamadı</small></span></div>
+        <div class="satir"><span><b>YAZ201</b> Veri Yapıları · 6 AKTS · Hatalı<small>YAZ202 ile çakışıyor</small></span></div>
+        <div class="satir"><span><b>YAZ202</b> Web Programlama · 5 AKTS · Hatalı<small>YAZ201 ile çakışıyor</small></span></div>
+        <div class="satir"><span><b>VER201</b> Veri Tabanı Sistemleri · 6 AKTS<small>Sorun yok</small></span></div>
+        <div class="eylem"><span class="dugme kapali">Kabul et (kapalı)</span><span class="dugme ana">Düzenle</span><span class="dugme">Reddet</span></div>
+        <p class="not" style="margin-top:8px">İhlaller giderilmeden kabul edilemez.</p>
+      </div>
+      <div class="kutu"><h2>Genel gerekçe, dayandığı bilgiler, belirsizlikler</h2><p>E6'daki gibi gösterilir.</p></div>
+    </div>
+  </main>
+</section>
+
+<section class="ekran" id="E6-hata" data-menu="Öneriler">
+  <main>
+    <div class="baslik"><h1>AI ders önerisi</h1><p>2026-2027 Güz</p></div>
+    <div class="mesaj"><b>AI şu anda kullanılamıyor</b><br>AI öneri servisine şu anda ulaşılamıyor. Ders planlama ve kural denetimi elle çalışmaya devam etmektedir.
+      <div class="eylem"><span class="dugme ana">Planı elle hazırla</span><span class="dugme">Tekrar dene</span></div>
+    </div>
+    <div class="kutu"><h2>Kayıtlı planın duruyor</h2><p>22 / 30 AKTS · <span class="etiket">KURALA UYGUN</span></p></div>
+  </main>
+</section>
+
+<section class="ekran" id="E7" data-menu="Öneriler">
+  <main>
+    <div class="baslik"><h1>Öneri geçmişi</h1><p>En yeni öneri üsttedir.</p>
+      <div class="eylem"><span class="dugme ana">Yeni öneri iste</span></div></div>
+    <div class="kutu">
+      <p><b>22.12.2026 14:05 · 2026-2027 Güz</b></p>
+      <p><span class="etiket">DÜZENLENDİ</span> <span class="etiket">KURAL DENETİMİ: İHLAL VAR</span></p>
+      <p>4 ders önerildi: YAZ999, YAZ201, YAZ202, VER201</p>
+      <div class="iki">
+        <div><h2>Gerekçe</h2><p>Veri ve web alanında temel dersler önerildi.</p><h2>Denetim sonucu</h2><p>YAZ999 katalogda yok (KR-01). YAZ201 ve YAZ202 çakışıyor (KR-06).</p></div>
+        <div><h2>Karar</h2><p>Düzenlendi · 22.12.2026 14:09</p><p>Not: Web dersini bahara bıraktım.</p><p class="not">Model: gemini-3.5-flash-lite</p></div>
+      </div>
+      <div class="eylem"><span class="dugme">Ayrıntıyı gizle ▴</span></div>
+    </div>
+    <div class="kutu">
+      <p><b>21.12.2026 10:30 · 2026-2027 Güz</b></p>
+      <p><span class="etiket">REDDEDİLDİ</span> <span class="etiket">KURAL DENETİMİ: UYGUN</span></p>
+      <p>3 ders önerildi: YAZ201, VER201, YAZ203</p>
+      <div class="eylem"><span class="dugme">Ayrıntıyı göster ▾</span></div>
+    </div>
+    <div class="kutu"><p><b>Hiç öneri yoksa:</b> "Henüz öneri yok." yazısı ve öneri isteme düğmesi görünür.</p></div>
+  </main>
+</section>
+
+<section class="ekran" id="E8">
+  <div class="ust"><span class="logo">Ders Planlama</span><span class="kisi">Danışman <small>Değiştir</small></span></div>
+  <main>
+    <div class="baslik"><h1>Danışman görünümü</h1><p><span class="etiket">SALT OKUNUR</span> Plan ve kararlar buradan değiştirilemez.</p></div>
+    <div class="dar-genis">
+      <div class="kutu"><h2>Öğrenciler</h2>
+        <div class="satir"><b>▸ Ada (seçili)</b></div><div class="satir">Deniz</div><div class="satir">Ege</div><div class="satir">Irmak</div><div class="satir">Kuzey</div>
+      </div>
+      <div>
+        <div class="kutu"><h2>Ada · 2. sınıf</h2><p><b>Hedef:</b> Yapay zekâ ve veri bilimi alanında uzmanlaşmak</p><p><b>Tamamlanan:</b> 27 AKTS, 5 ders (YAZ101, MAT101, TEM101, YAZ102, MAT102)</p></div>
+        <div class="kutu"><h2>Dönem planı · 2026-2027 Güz</h2>
+          <p>22 / 30 AKTS · <span class="etiket">KURALA UYGUN</span></p>
+          <div class="satir"><span><b>YAZ201</b> Veri Yapıları</span><span>6 AKTS</span></div>
+          <div class="satir"><span><b>VER201</b> Veri Tabanı Sistemleri</span><span>6 AKTS</span></div>
+          <div class="satir"><span><b>YAZ203</b> Bilgisayar Mimarisi</span><span>5 AKTS</span></div>
+          <div class="satir"><span><b>IST201</b> Olasılık ve İstatistik</span><span>5 AKTS</span></div>
+          <p class="not">Kural hatası ya da uyarısı varsa E5'teki mesajlar burada da görünür.</p>
+        </div>
+        <div class="kutu"><h2>Öneri geçmişi</h2>
+          <div class="satir"><span><b>22.12.2026 14:05</b><small>Kural denetimi: ihlal var</small></span><span class="etiket">DÜZENLENDİ</span></div>
+          <div class="satir"><span><b>21.12.2026 10:30</b><small>Kural denetimi: uygun</small></span><span class="etiket">REDDEDİLDİ</span></div>
+          <p class="not">Satıra basınca E7'deki ayrıntı açılır.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<script>
+  // Öğrenci ekranlarının ortak üst menüsünü ve mobil alt menüsünü ekler.
+  const MENU = ["Pano", "Geçmiş", "Plan", "Öneriler"];
+  for (const ekran of document.querySelectorAll("[data-menu]")) {
+    const secili = ekran.dataset.menu;
+    const ogeler = MENU.map((ad) => `<span class="${ad === secili ? "secili" : ""}">${ad}</span>`).join("");
+    ekran.insertAdjacentHTML("afterbegin",
+      `<div class="ust"><span class="logo">Ders Planlama</span><nav class="menu">${ogeler}</nav>
+       <span class="kisi">Ada · Profil <small>Değiştir</small></span></div>`);
+    ekran.insertAdjacentHTML("beforeend", `<nav class="alt-menu">${ogeler}</nav>`);
+  }
+  const istenen = new URLSearchParams(location.search).get("ekran");
+  for (const ekran of document.querySelectorAll(".ekran")) {
+    ekran.classList.toggle("acik", !istenen || ekran.id === istenen);
+    ekran.classList.toggle("tek", Boolean(istenen));
+  }
+</script>
+</body>
+</html>
