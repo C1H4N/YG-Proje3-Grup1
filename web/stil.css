@@ -1,1 +1,80 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+/* Renk, köşe ve yazı tipi kararlarının açıklaması: DESIGN.md */
+:root {
+  --background: #ddebf7;
+  --foreground: #10233a;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --muted: #eef5fb;
+  --muted-foreground: #48617c;
+  --primary: #b93a0e;
+  --primary-foreground: #ffffff;
+  --accent: #fbe9e1;
+  --accent-foreground: #a8330b;
+  --destructive: #8e1b3a;
+  --destructive-soft: #fce8ed;
+  --warning: #6b4a00;
+  --warning-soft: #fff1c9;
+  --border: #c3d7e8;
+  --input: #6b86a1;
+  --ring: #143352;
+  --radius: 16px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: var(--radius);
+  --font-heading: "Bricolage Grotesque Variable", "Trebuchet MS", sans-serif;
+  --font-sans: "Figtree Variable", "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
