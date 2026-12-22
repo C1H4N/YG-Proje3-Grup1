@@ -8,7 +8,7 @@ Bu web uygulamasında öğrenci aldığı dersleri, akademik hedeflerini ve dön
 
 ## Durum
 
-1. hafta · Analiz ve kavramsal tasarım. Teknoloji yığını henüz seçilmedi; karar [#6](https://github.com/C1H4N/YG-Proje3-Grup1/issues/6) ile verilip [karar kaydına](docs/karar-kaydi.md) yazılacak.
+Analiz ve tasarım sürüyor. Teknoloji yığını seçildi ([KK-07](docs/karar-kaydi.md)) ve uygulama iskeleti kuruldu.
 
 - Görevler: [Issues](https://github.com/C1H4N/YG-Proje3-Grup1/issues) · [Görev panosu](https://github.com/users/C1H4N/projects/3) · [Kilometre taşları](https://github.com/C1H4N/YG-Proje3-Grup1/milestones)
 - Kapsam: [MVP](docs/mvp.md)
@@ -78,7 +78,40 @@ Her issue'da beklenen çıktı, doğrulama ölçütü, ilgili gereksinimler ve b
 
 ## Kurulum
 
-Teknoloji yığını seçildikten sonra ([#6](https://github.com/C1H4N/YG-Proje3-Grup1/issues/6)) kurulum, örnek veri yükleme ve çalıştırma adımları buraya yazılacak.
+Gereken tek şey [Node.js](https://nodejs.org) 24 ya da 26 (LTS). Ayrı bir veri tabanı sunucusu kurulmaz.
+
+```
+npm install
+npm run db:sifirla
+npm run dev
+```
+
+Uygulama http://localhost:5173 adresinde açılır.
+
+| Komut | Ne yapar |
+| --- | --- |
+| `npm run dev` | Sunucuyu ve ekranları birlikte başlatır; kod değişince yeniler |
+| `npm run db:sifirla` | **Yerel veri tabanını siler**, migration'larla yeniden kurar ve örnek veriyi yükler |
+| `npm test` | Testleri çalıştırır |
+| `npm run kontrol` | PR'da çalışan kontrollerin aynısı: lint, tip kontrolü, testler, derleme |
+| `npm run build` ve `npm start` | Ekranları derler ve hepsini http://localhost:3000 adresinden yayınlar |
+
+**Ayarlar:** `.env` isteğe bağlıdır. Yapay zekâ önerisi için `.env.example` dosyasını `.env` adıyla kopyalayıp `AI_API_KEY` değerini doldurun. Anahtar olmadan da uygulama açılır.
+
+**Veri tabanına bakmak:** `data/app.db` dosyası [DB Browser for SQLite](https://sqlitebrowser.org) ile açılabilir. Uygulama çalışırken salt okunur açın.
+
+## Klasör yapısı
+
+| Klasör | İçerik | Issue |
+| --- | --- | --- |
+| `server/api/` | Servis uçları | #9 |
+| `server/db/` | Veri tabanı bağlantısı, `migrations/` altında şema, `seed.sql` | #8 |
+| `server/kurallar/` | Kural doğrulayıcı (eklenecek) | #11 |
+| `server/ai/` | AI öneri servisi (eklenecek) | #14 |
+| `web/` | Vue ekranları | #10, #15, #16 |
+| `tests/` | Testler | Herkes |
+
+**Şema değişikliği:** `server/db/migrations/` altına sıradaki numarayla yeni dosya eklenir (`001_sema.sql`, `002_oneri_gecmisi.sql`). `main`'e girmiş bir dosya sonradan değiştirilmez. Bütün tablolar `STRICT` tanımlanır.
 
 ## Belgeler
 
