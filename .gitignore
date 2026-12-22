@@ -26,6 +26,7 @@ obj/
 
 # Yerel veri tabanı dosyaları, günlükler ve test çıktıları
 *.db
+*.db-*
 *.sqlite
 *.sqlite3
 *.log
