@@ -10,9 +10,9 @@ Bu belge veri tabanındaki tabloları, aralarındaki ilişkileri ve her sütunun
 
 Diyagram Chen gösterimiyle çizildi, katılım sınırları (min,max) ile yazıldı.
 
-![ER diyagramı](gorseller/p3-04-er.png)
+![ER diyagramı](gorseller/er-diyagrami.png)
 
-Kaynak dosya: [p3-04-er.drawio](gorseller/p3-04-er.drawio)
+Kaynak dosya: [er-diyagrami.drawio](gorseller/er-diyagrami.drawio)
 
 | Şekil | Anlamı |
 | --- | --- |
