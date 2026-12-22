@@ -51,7 +51,19 @@
   .buyuk { font-size: 26px; font-weight: bold; }
   .cubuk { height: 14px; border: 1.5px solid #222; margin: 6px 0 12px; }
   .cubuk i { display: block; height: 100%; background: #888; }
-  .yalniz-mobil { display: none; }
+  .plan-ust { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 32px; margin-bottom: 18px; }
+  .plan-ust .eylem { margin: 0 0 0 auto; }
+  .mesajlar { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .hafta { display: grid; grid-template-columns: 48px repeat(5, 1fr); grid-template-rows: 28px repeat(7, 44px); column-gap: 8px; }
+  .hafta > b { grid-row: 1; text-align: center; }
+  .hafta i { grid-column: 1 / -1; border-top: 1px solid #bbb; font-style: normal; font-size: 13px; color: #555; }
+  .ders { border: 1.5px solid #777; background: #f4f4f4; padding: 5px; margin: 2px 0; font-size: 13px; }
+  .ders b { display: block; }
+  .hatali { border: 2px solid #222; background: #ddd; }
+  .sol { margin-right: 50%; }
+  .sag { margin-left: 50%; }
+  .sol, .sag { padding: 5px 2px; letter-spacing: -0.03em; }
+  .gunler { display: none; }
   @media (max-width: 760px) {
     .ust { padding: 10px 16px; gap: 10px; }
     .ust .menu { display: none; }
@@ -62,8 +74,10 @@
     .alt-menu .secili { font-weight: bold; text-decoration: underline; }
     .eylem .dugme { flex: 1 1 100%; text-align: center; }
     .filtre .dugme { flex: 0 1 auto; padding: 10px; }
-    .yalniz-mobil { display: block; }
-    .once { order: -1; }
+    .plan-ust .eylem { margin: 0; width: 100%; }
+    .mesajlar { grid-template-columns: 1fr; }
+    .hafta { display: none; }
+    .gunler { display: block; }
   }
 </style>
 </head>
@@ -153,33 +167,46 @@
 
 <section class="ekran" id="E5" data-menu="Plan">
   <main>
-    <div class="baslik"><h1>Dönem planı</h1><p>2026-2027 Güz</p></div>
+    <div class="plan-ust">
+      <div><h1>Dönem planı</h1><p>2026-2027 Güz</p></div>
+      <div><span class="buyuk">33 / 30 AKTS</span><br><span class="etiket">KURALA UYMUYOR</span> 4 hata</div>
+      <div class="eylem"><span class="dugme ana">Planı kaydet</span><span class="dugme">AI önerisi al</span></div>
+    </div>
+    <div class="mesajlar">
+      <div class="mesaj"><b>Hata: AKTS sınırı aşıldı (KR-03)</b><br>Toplam 33 AKTS, sınır 30. En az 3 AKTS azalt.</div>
+      <div class="mesaj"><b>Hata: Ders saatleri çakışıyor (KR-06)</b><br>YAZ201 ve YAZ202, SAL 10:00-12:00 arasında çakışıyor.</div>
+      <div class="mesaj"><b>Hata: Ön koşul eksik (KR-02)</b><br>YAZ301 için YAZ201 tamamlanmamış.</div>
+      <div class="mesaj"><b>Hata: Ön koşul eksik (KR-02)</b><br>SEC302 için VER201 ve IST201 tamamlanmamış.</div>
+    </div>
     <div class="genis-dar">
+      <div class="kutu"><h2>Haftan</h2>
+        <div class="hafta">
+          <b style="grid-column:2">Pzt</b><b style="grid-column:3">Sal</b><b style="grid-column:4">Çar</b><b style="grid-column:5">Per</b><b style="grid-column:6">Cum</b>
+          <i style="grid-row:2">09:00</i><i style="grid-row:3">10:00</i><i style="grid-row:4">11:00</i><i style="grid-row:5">12:00</i><i style="grid-row:6">13:00</i><i style="grid-row:7">14:00</i><i style="grid-row:8">15:00</i>
+          <div class="ders hatali" style="grid-area:6/2/9/3"><b>YAZ301</b>Hatalı</div>
+          <div class="ders hatali sol" style="grid-area:2/3/5/4"><b>YAZ201</b>Hatalı</div>
+          <div class="ders hatali sag" style="grid-area:3/3/5/4"><b>YAZ202</b>Hatalı</div>
+          <div class="ders hatali" style="grid-area:6/3/8/4"><b>SEC302</b>Hatalı</div>
+          <div class="ders" style="grid-area:2/4/5/5"><b>VER201</b>6 AKTS</div>
+          <div class="ders" style="grid-area:2/6/4/7"><b>IST201</b>5 AKTS</div>
+        </div>
+        <div class="gunler">
+          <div class="satir"><span><b>Pzt · YAZ301</b> · Hatalı<small>13:00-16:00 · 6 AKTS</small></span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>Sal · YAZ201</b> · Hatalı<small>09:00-12:00 · 6 AKTS · çakışıyor</small></span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>Sal · YAZ202</b> · Hatalı<small>10:00-12:00 · 5 AKTS · çakışıyor</small></span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>Sal · SEC302</b> · Hatalı<small>13:00-15:00 · 5 AKTS</small></span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>Çar · VER201</b><small>09:00-12:00 · 6 AKTS</small></span><span class="dugme">Çıkar</span></div>
+          <div class="satir"><span><b>Cum · IST201</b><small>09:00-11:00 · 5 AKTS</small></span><span class="dugme">Çıkar</span></div>
+        </div>
+        <p class="not" style="margin-top:12px">Saati belli olmayan ders (ör. BIT401) burada ayrı satırda durur.</p>
+      </div>
       <div class="kutu"><h2>Ders kataloğu</h2>
         <label class="alan"><span class="girdi">Ders kodu ya da adı ara</span></label>
         <div class="satir"><span><b>YAZ201</b> Veri Yapıları<small>6 AKTS · SAL 09:00-12:00 · Ön koşul: YAZ102</small></span><span class="dugme">Çıkar</span></div>
-        <div class="satir"><span><b>YAZ202</b> Web Programlama<small>5 AKTS · SAL 10:00-12:00 · Ön koşul: YAZ102</small></span><span class="dugme">Ekle</span></div>
-        <div class="satir"><span><b>VER201</b> Veri Tabanı Sistemleri<small>6 AKTS · ÇAR 09:00-12:00 · Ön koşul: YAZ102, MAT101</small></span><span class="dugme">Çıkar</span></div>
+        <div class="satir"><span><b>YAZ202</b> Web Programlama<small>5 AKTS · SAL 10:00-12:00 · Ön koşul: YAZ102</small></span><span class="dugme">Çıkar</span></div>
+        <div class="satir"><span><b>YAZ203</b> Bilgisayar Mimarisi<small>5 AKTS · PER 09:00-11:00 · Ön koşul: TEM101</small></span><span class="dugme">Ekle</span></div>
         <div class="satir"><span><b>YAZ301</b> Algoritma Tasarımı ve Analizi<small>6 AKTS · PZT 13:00-16:00 · Ön koşul: YAZ201 (eksik), MAT102</small></span><span class="dugme">Çıkar</span></div>
-        <div class="satir"><span><b>SEC302</b> Veri Madenciliği<small>5 AKTS · SAL 13:00-15:00 · Ön koşul: VER201 (eksik), IST201 (eksik)</small></span><span class="dugme">Çıkar</span></div>
         <p class="not">… kataloğun devamı</p>
-      </div>
-      <div class="once">
-        <div class="kutu"><h2>Planım</h2>
-          <p class="buyuk">33 / 30 AKTS</p><div class="cubuk"><i style="width:100%"></i></div>
-          <p><span class="etiket">KURALA UYMUYOR</span> 3 hata</p>
-          <div class="mesaj"><b>Hata: AKTS sınırı aşıldı (KR-03)</b><br>Toplam 33 AKTS, sınır 30. En az 3 AKTS azalt.</div>
-          <div class="mesaj"><b>Hata: Ön koşul eksik (KR-02)</b><br>YAZ301 için YAZ201 tamamlanmamış.</div>
-          <div class="mesaj"><b>Hata: Ön koşul eksik (KR-02)</b><br>SEC302 için VER201 ve IST201 tamamlanmamış.</div>
-          <div class="satir"><span><b>YAZ201</b> · 6 AKTS</span><span class="dugme">Çıkar</span></div>
-          <div class="satir"><span><b>VER201</b> · 6 AKTS</span><span class="dugme">Çıkar</span></div>
-          <div class="satir"><span><b>YAZ203</b> · 5 AKTS</span><span class="dugme">Çıkar</span></div>
-          <div class="satir"><span><b>IST201</b> · 5 AKTS</span><span class="dugme">Çıkar</span></div>
-          <div class="satir"><span><b>YAZ301</b> · 6 AKTS · Hatalı</span><span class="dugme">Çıkar</span></div>
-          <div class="satir"><span><b>SEC302</b> · 5 AKTS · Hatalı</span><span class="dugme">Çıkar</span></div>
-          <div class="eylem"><span class="dugme ana">Planı kaydet</span><span class="dugme">AI önerisi al</span></div>
-          <p class="not yalniz-mobil" style="margin-top:12px">Mobilde plan üstte, katalog altındadır.</p>
-        </div>
       </div>
     </div>
   </main>
@@ -278,7 +305,7 @@
           <div class="satir"><span><b>VER201</b> Veri Tabanı Sistemleri</span><span>6 AKTS</span></div>
           <div class="satir"><span><b>YAZ203</b> Bilgisayar Mimarisi</span><span>5 AKTS</span></div>
           <div class="satir"><span><b>IST201</b> Olasılık ve İstatistik</span><span>5 AKTS</span></div>
-          <p class="not">Kural hatası ya da uyarısı varsa E5'teki mesajlar burada da görünür.</p>
+          <p class="not">Masaüstünde ders listesi yerine E5'teki haftalık pano, düğmesiz olarak görünür. Kural mesajları da burada yer alır.</p>
         </div>
         <div class="kutu"><h2>Öneri geçmişi</h2>
           <div class="satir"><span><b>22.12.2026 14:05</b><small>Kural denetimi: ihlal var</small></span><span class="etiket">DÜZENLENDİ</span></div>

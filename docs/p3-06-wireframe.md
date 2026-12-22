@@ -2,11 +2,11 @@
 
 **Görev:** P3-06 · [#7](https://github.com/C1H4N/YG-Proje3-Grup1/issues/7)
 **Hazırlayan:** Selin Özbay (Dokümantasyon / Sunum)
-**Sürüm:** v1 · 1. hafta
+**Sürüm:** v1.1 · 1. hafta (dönem planına haftalık pano eklendi)
 
 Bu belge uygulamanın ekranlarını, ekranlar arası geçişleri ve uyarıların yerini gösterir. Ekranlar #10, #15 ve #16'da buna göre kodlanır. Senaryolar [P3-01](p3-01-paydaslar-ve-senaryolar.md)'den, örnek dersler ve kurallar [P3-03](p3-03-akademik-kurallar.md)'ten, AI metinleri [P3-11](p3-11-ai-tasarimi.md)'den alındı. Bütün kişiler hayalidir.
 
-Görseller yalnızca yerleşimi anlatır. Gri tonlar bilerek seçildi; renk ve yazı tipi #10'a başlamadan ayrıca kararlaştırılacak.
+Görseller yalnızca yerleşimi anlatır, bu yüzden gri tonlarla çizildi. Renk, yazı tipi ve boşluklar proje kökündeki [DESIGN.md](../DESIGN.md) dosyasındadır.
 
 **Kaynak:** [wireframe.html](gorseller/wireframe/wireframe.html). Dosya indirilip tarayıcıda açılır. Pencere 760 pikselden darsa mobil yerleşim görünür. Görseller 1280×720 ve 390×844 boyutlarında, sayfanın tamamı alınarak kaydedildi.
 
@@ -18,7 +18,7 @@ Görseller yalnızca yerleşimi anlatır. Gri tonlar bilerek seçildi; renk ve y
 | E2 | [Öğrenci panosu](#e2) | Tamamlanan AKTS, plan durumu, hedef ve son öneri tek bakışta | FR-01, FR-03 |
 | E3 | [Akademik profil](#e3) | Takma ad, sınıf ve hedefi düzenlemek; boş hedefte hata mesajı | FR-01 |
 | E4 | [Akademik geçmiş](#e4) | Tamamlanan, başarısız, devam eden ve planlanan dersler | FR-03 |
-| E5 | [Dönem planı](#e5) | Katalogdan ders seçmek, AKTS toplamını ve kural hatalarını görmek | FR-02, FR-04, FR-05, AC-01, AC-02, AC-03 |
+| E5 | [Dönem planı](#e5) | Katalogdan ders seçmek; haftalık programı, AKTS toplamını ve kural hatalarını görmek | FR-02, FR-04, FR-05, AC-01, AC-02, AC-03 |
 | E6 | [AI önerisi](#e6) | Öneriyi gerekçesiyle görmek; kabul, düzenle, reddet | FR-06, FR-07, NFR-06, AC-04 |
 | E6-ihlal | [AI önerisi, kural ihlali var](#e6-ihlal) | Hangi dersin hangi kurala takıldığını görmek | NFR-04, AC-05 |
 | E6-hata | [AI önerisi, servise ulaşılamıyor](#e6-hata) | Anlaşılır mesaj ve elle planlamaya geçiş | FR-09, NFR-05, AC-06 |
@@ -59,7 +59,9 @@ flowchart TD
 
 | Durum | Nerede ve nasıl |
 | --- | --- |
-| Kural hatası (KR-01, 02, 03, 04, 06, 07) | E5'te planın üstünde. Mesaj "Hata:" ile başlar, kuralın kodunu ve ne yapılacağını söyler. Ders satırında "Hatalı" yazar |
+| Kural hatası (KR-01, 02, 03, 04, 06, 07) | E5'te haftalık panonun üstünde. Mesaj "Hata:" ile başlar, kuralın kodunu ve ne yapılacağını söyler. Ders kartında "Hatalı" yazar |
+| Çakışan dersler (KR-06) | Masaüstünde panoda yan yana durur, mobilde dersin altında "çakışıyor" yazar |
+| Saati belli olmayan ders | Panonun altında ayrı satırda durur; çakışma denetimine girmez (V-09) |
 | Kural uyarısı (KR-05, KR-08) | Aynı yerde, "Uyarı:" ile başlar. Planı geçersiz yapmaz |
 | Öneri hazırlanıyor | "AI önerisi al" düğmesi kapanır, "Öneri hazırlanıyor…" yazar. En fazla 15 saniye sürer (P3-11) |
 | AI hatası | E6-hata. Metin, P3-11'deki hata koduna göre değişir; kayıtlı plan yerinde kalır |
