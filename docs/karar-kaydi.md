@@ -61,8 +61,34 @@ Bu belge projede verilen teknik ve yönetsel kararları, değerlendirilen seçen
 - **Bedeli:** Kod içi adlandırma seçilen dilin kuralına uyacağı için iki dil bir arada bulunabilir; sınır, yığın kararıyla (KK-07) birlikte yazılır.
 - **Yazan:** Muhammet Cihan Bayram
 
-## KK-07 · Teknoloji yığını
+## KK-07 · 2026-12-22 · Teknoloji yığını
 
-- **Durum:** Karar bekleniyor ([#6](https://github.com/C1H4N/YG-Proje3-Grup1/issues/6), 1. hafta içinde ekipçe verilecek)
-- **Sabit kısıtlar:** AI anahtarı istemcide bulunamayacağı için sunucu katmanı gerekir (NFR-02). Veri ilişkisel bir veri tabanında tutulur. Uygulama mobilde ve masaüstünde kullanılabilir olmalıdır (NFR-01). Yalnızca if–else ile yazılmış bir mantık AI gereksinimini karşılamaz.
+- **Seçenekler:**
+  - Vue + Express + SQLite, tek proje
+  - Vue + Express + PostgreSQL
+  - Vue + Python FastAPI
+  - Next.js (React)
+- **Seçilen:** Tek Node.js + TypeScript projesi
+
+  | Katman | Seçim |
+  | --- | --- |
+  | Ekranlar | Vue 3, Vite, Tailwind CSS |
+  | Sunucu | Express |
+  | Veri tabanı | SQLite (`better-sqlite3`), elle yazılmış SQL migration ve seed dosyaları, ORM yok |
+  | Yapay zekâ | Gemini API ücretsiz katmanı, `gemini-3.5-flash-lite`, JSON şemalı çıktı |
+  | Test ve kontrol | Vitest, Supertest, ESLint, TypeScript tip kontrolü, GitHub Actions |
+  | Node.js | 24 ya da 26 (ikisi de LTS) |
+
+- **Gerekçe:**
+  - Ekip bu araçların çoğunu önceki projelerde kullandı: Vue ve Vitest Proje 1'de, Express ve elle yazılmış SQL Proje 2'de. FastAPI ve Next.js ekip için yeni olurdu.
+  - SQLite ayrı bir veri tabanı sunucusu istemez. Uygulama her bilgisayarda aynı üç komutla açılır (AC-08, P3-21). Testler bellekte temiz bir veri tabanıyla çalışır.
+  - ORM olmadığı için PK, FK, UNIQUE ve CHECK kısıtları SQL dosyalarında doğrudan görünür.
+  - AI yalnızca sunucudan çağrılır, anahtar istemciye gitmez (NFR-02). Bir dil modeli kullanıldığı için öneri yalnızca if–else mantığına dayanmaz.
+  - AI anahtarı olmadan da uygulama açılır; bu, AI kesintisinde manuel planlamanın sürmesiyle aynı yoldur (NFR-05, AC-06).
+- **Bedeli:**
+  - SQLite tipleri gevşek tutar ve yabancı anahtarları varsayılan olarak denetlemez. Bu yüzden bütün tablolar `STRICT` tanımlanır (testle denetlenir) ve her bağlantıda `foreign_keys` açılır.
+  - Veri tabanı her bilgisayarda ayrı bir dosyadır. Ortak veri seed dosyasıyla sağlanır.
+  - Gemini'nin ücretsiz katmanında gönderilen içerik Google tarafından ürün geliştirmede kullanılabilir ve insanlarca okunabilir. Yalnızca sentetik ve en az veri gönderilir (P3-11). Anahtar alan kişi 18 yaşından büyük olmalıdır.
+  - TypeScript 6.0'da tutulur, çünkü ESLint'in TypeScript eklentisi henüz 7'yi desteklemiyor.
+- **Kod içi adlandırma (KK-06'nın devamı):** Projeye özgü adlar Türkçe ASCII ve camelCase yazılır (`migrasyonlariUygula`), tipler PascalCase'tir. API'nin JSON alanları veri tabanıyla aynı biçimde snake_case'tir.
 - **Yazan:** Muhammet Cihan Bayram
