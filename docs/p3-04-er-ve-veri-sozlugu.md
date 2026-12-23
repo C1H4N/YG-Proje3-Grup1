@@ -2,7 +2,7 @@
 
 **Görev:** P3-04 · [#4](https://github.com/C1H4N/YG-Proje3-Grup1/issues/4)
 **Hazırlayan:** Sena Çakmak (Test / Kalite, geliştirici görevi)
-**Sürüm:** v1 taslak · 1. hafta
+**Sürüm:** v1 · 1. hafta
 
 Bu belge veri tabanındaki tabloları, aralarındaki ilişkileri ve her sütunun anlamını tanımlar. P3-07'deki SQL şeması (#8) buna göre yazılır. Kaynakları: [P3-01](p3-01-paydaslar-ve-senaryolar.md), [P3-02](p3-02-gereksinimler.md), [P3-03](p3-03-akademik-kurallar.md), [P3-11](p3-11-ai-tasarimi.md) ve [karar kaydı](karar-kaydi.md) (KK-06, KK-07).
 
@@ -90,14 +90,14 @@ Bütün tablolar `STRICT` tanımlanır (KK-07). `id` sütunları `INTEGER PRIMAR
 
 | Sütun | Tip | Boş | Kural | Açıklama |
 | --- | --- | --- | --- | --- |
-| `ders_id` | INTEGER | Hayır | PK, FK → `ders` | Ön koşulu olan ders |
+| `ders_id` | INTEGER | Hayır | PK, FK → `ders` (ders silinince silinir) | Ön koşulu olan ders |
 | `onkosul_ders_id` | INTEGER | Hayır | PK, FK → `ders`; `ders_id`'den farklı | Önce tamamlanması gereken ders |
 
 ### `ders_etiket`: alan etiketleri
 
 | Sütun | Tip | Boş | Kural | Açıklama |
 | --- | --- | --- | --- | --- |
-| `ders_id` | INTEGER | Hayır | PK, FK → `ders` | |
+| `ders_id` | INTEGER | Hayır | PK, FK → `ders` (ders silinince silinir) | |
 | `etiket` | TEXT | Hayır | PK | Örnek: `veri`, `ai`, `web`. AI girdisindeki `etiketler` alanı buradan dolar |
 
 ### `ders_kaydi`: ders geçmişi (FR-03)
@@ -176,24 +176,25 @@ Bütün tablolar `STRICT` tanımlanır (KK-07). `id` sütunları `INTEGER PRIMAR
 | `donem.kod`, `yil` ve `tip`'ten oluşur | Üçü de aday anahtarın parçasıdır, 3NF bozulmaz. CHECK kısıtı uyumu korur |
 | `ai_oneri` içindeki JSON alanları ve `dogrulama_gecerli` | O anın kaydıdır. Öğrencinin hedefi sonradan değişse de önerinin neye dayandığı değişmemelidir. `dogrulama_gecerli` süzme için ayrı tutulur |
 
-## 5. Karar bekleyen noktalar
+## 5. Tasarım kararları
 
-Diyagram aşağıdaki önerilere göre çizildi. İlk üçü P3-02 ya da P3-11'deki tanımdan farklıdır ve Elanur'un onayını bekliyor.
+Diyagram ve tablolar bu kararlara göredir. İlk üçüne göre P3-02 ve P3-11 de güncellendi.
 
-| No | Soru | Öneri | Gerekçe |
+| No | Soru | Karar | Gerekçe |
 | --- | --- | --- | --- |
-| 1 | Önerilen dersler JSON'da mı, ayrı tabloda mı? (P3-11: `onerilen_dersler_json`) | Ayrı tablo: `ai_oneri_ders` | Derslere FK ile bağlanır, sorgulanabilir ve 1NF'ye uyar. Katalog dışı ve tekrarlı öneriler de kaydedilebilir, böylece AC-05 kanıtı kaybolmaz |
-| 2 | `ai_oneri` plana mı bağlansın? (P3-11: `plan_id`) | `plan_id` yerine `donem_id` | Öğrenci henüz plan kaydetmeden öneri isteyebilir. Ayrıca `plan_id` zaten öğrenciyi belirler, ikisini birlikte tutmak 3NF'yi bozar. Plan, öğrenci ve dönemden bulunur |
-| 3 | `planlandi` durumu `ders_kaydi`'nda mı? (P3-02, AC-03.1) | Hayır, `donem_plani_detay`'dan okunur | Aynı bilgi iki tabloda tutulursa çelişebilir. Ekran yine dört durumu da gösterir |
+| 1 | Önerilen dersler JSON'da mı, ayrı tabloda mı? | Ayrı tablo: `ai_oneri_ders` | Derslere FK ile bağlanır, sorgulanabilir ve 1NF'ye uyar. Katalog dışı ve tekrarlı öneriler de kaydedilebilir, böylece AC-05 kanıtı kaybolmaz |
+| 2 | `ai_oneri` plana mı bağlansın? | `plan_id` yerine `donem_id` | Öğrenci henüz plan kaydetmeden öneri isteyebilir. Ayrıca `plan_id` zaten öğrenciyi belirler, ikisini birlikte tutmak 3NF'yi bozar. Plan, öğrenci ve dönemden bulunur |
+| 3 | `planlandi` durumu `ders_kaydi`'nda mı? (P3-02, FR-03.1) | Hayır, `donem_plani_detay`'dan okunur | Aynı bilgi iki tabloda tutulursa çelişebilir. Ekran yine dört durumu da gösterir |
 | 4 | Derste birden çok haftalık saat olacak mı? | Hayır, tek saat | P3-03'teki her dersin en fazla bir saati var. Gerekirse sonradan `ders_zamani` tablosuna ayrılır |
 
-### Verilen tasarım kararları
+### Şartnameden farklar ve silme kuralları
 
 | Konu | Karar | Gerekçe |
 | --- | --- | --- |
 | Şartnamedeki `DonemPlani.durum` alanı | Çıkarıldı | Planın kurala uygun olup olmadığı her okumada hesaplanır; saklansaydı ders ya da kural değişince eskirdi. Danışman onayı MVP dışında olduğu için "onaylandı" gibi bir durum da yoktur. Öğrencinin dönem başına tek planı olduğundan taslak ve kayıtlı plan ayrımı gerekmez (V-05) |
 | Öğrenci silinince | Ders kayıtları, planları ve AI önerileri de silinir (`ON DELETE CASCADE`) | Bu kayıtlar öğrenci olmadan anlam taşımaz ve gereksiz veri kalmaz |
-| Ders ya da dönem silinince | Bir kayıtta, planda, öneride ya da ön koşulda kullanılıyorsa silinemez | Öğrencinin geçmişi yanlışlıkla kaybolmaz. API bu durumda `409` döndürür (P3-08) |
+| Ders ya da dönem silinince | Ders kaydında, planda ya da öneride kullanılıyorsa silinemez. Başka bir dersin ön koşulu olan ders de silinemez | Öğrencinin geçmişi yanlışlıkla kaybolmaz. API bu durumda `409` döndürür (P3-08) |
+| Silinen dersin kendi satırları | Etiketleri ve kendi ön koşul satırları da silinir (`ON DELETE CASCADE`) | Bu satırlar yalnızca o dersi tanımlar. Silinmeselerdi hiçbir yerde kullanılmayan ders bile silinemezdi |
 
 30 ve 15 AKTS sınırları tabloda tutulmaz; P3-03'teki gibi kural doğrulayıcının sabitleridir.
 
