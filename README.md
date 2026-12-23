@@ -123,7 +123,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | `docs/p3-01-paydaslar-ve-senaryolar.md` | Paydaşlar, kullanıcı hikâyeleri, senaryolar | #1 | Elanur |
 | `docs/p3-02-gereksinimler.md` | FR/NFR ve kabul kriterleri | #2 | Elanur |
 | `docs/p3-03-akademik-kurallar.md` | Örnek akademik kurallar ve test veri seti | #3 | Elanur |
-| `docs/p3-04-er-ve-veri-sozlugu.md` | ER diyagramı ve veri sözlüğü | #4 | Sena |
+| [ER diyagramı ve veri sözlüğü](docs/p3-04-er-ve-veri-sozlugu.md) | ER diyagramı, ilişkiler, veri sözlüğü, tasarım kararları | #4 | Sena |
 | `docs/p3-06-wireframe.md` | Wireframe ve ekran akışı | #7 | Selin |
 | `docs/p3-08-api.md` | Servis uçları | #9 | Cihan |
 | `docs/p3-11-ai-tasarimi.md` | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
