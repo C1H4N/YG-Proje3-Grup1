@@ -107,6 +107,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | `server/api/` | Servis uçları | #9 |
 | `server/db/` | Veri tabanı bağlantısı, `migrations/` altında şema, `seed.sql` | #8 |
 | `server/kurallar/` | Kural doğrulayıcı (KR-01–KR-08) | #11 |
+| `server/oneri/` | Öneri geçmişi ve kullanıcı kararı | #16 |
 | `server/ai/` | AI öneri servisi (eklenecek) | #14 |
 | `web/` | Vue ekranları | #10, #15, #16 |
 | `tests/` | Testler | Herkes |
@@ -120,13 +121,13 @@ Uygulama http://localhost:5173 adresinde açılır.
 | [MVP](docs/mvp.md) | Kapsam, kullanıcılar, şartname–görev eşlemesi | #5 | Cihan |
 | [Risk kaydı](docs/risk-kaydi.md) | Riskler, önlemler, AI maliyet planı | #5 | Cihan |
 | [Karar kaydı](docs/karar-kaydi.md) | Teknik ve yönetsel kararlar, gerekçeleri | #5 | Cihan |
-| `docs/p3-01-paydaslar-ve-senaryolar.md` | Paydaşlar, kullanıcı hikâyeleri, senaryolar | #1 | Elanur |
-| `docs/p3-02-gereksinimler.md` | FR/NFR ve kabul kriterleri | #2 | Elanur |
-| `docs/p3-03-akademik-kurallar.md` | Örnek akademik kurallar ve test veri seti | #3 | Elanur |
+| [Paydaşlar ve senaryolar](docs/p3-01-paydaslar-ve-senaryolar.md) | Paydaşlar, kullanıcı hikâyeleri, senaryolar | #1 | Elanur |
+| [Gereksinimler](docs/p3-02-gereksinimler.md) | FR/NFR ve kabul kriterleri | #2 | Elanur |
+| [Akademik kurallar](docs/p3-03-akademik-kurallar.md) | Örnek akademik kurallar ve test veri seti | #3 | Elanur |
 | [ER diyagramı ve veri sözlüğü](docs/p3-04-er-ve-veri-sozlugu.md) | ER diyagramı, ilişkiler, veri sözlüğü, tasarım kararları | #4 | Sena |
 | `docs/p3-06-wireframe.md` | Wireframe ve ekran akışı | #7 | Selin |
 | `docs/p3-08-api.md` | Servis uçları | #9 | Cihan |
-| `docs/p3-11-ai-tasarimi.md` | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
+| [AI tasarımı](docs/p3-11-ai-tasarimi.md) | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
 | `docs/p3-12-erken-test-raporu.md` | Erken test sonuçları | #13 | Sena |
 | `docs/p3-16-celiski-testleri.md` | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
 | `docs/p3-17-ai-vaka-seti.md` | AI değerlendirme vakaları | #18 | Sena |

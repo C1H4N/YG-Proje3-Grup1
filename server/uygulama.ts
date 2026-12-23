@@ -1,6 +1,7 @@
 import express, { type ErrorRequestHandler, type Express } from "express";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { oneriRotasi } from "./api/oneriler.js";
 import { saglikRotasi } from "./api/saglik.js";
 import type { VeriTabani } from "./db/baglanti.js";
 
@@ -20,6 +21,7 @@ export function uygulamaOlustur(db: VeriTabani): Express {
   uygulama.use(express.json());
 
   uygulama.use("/api", saglikRotasi(db));
+  uygulama.use("/api", oneriRotasi(db));
   uygulama.use("/api", (_istek, yanit) => {
     yanit.status(404).json({ hata: "Uç bulunamadı." });
   });
