@@ -2,7 +2,7 @@
 
 **Görev:** P3-03 · [#3](https://github.com/C1H4N/YG-Proje3-Grup1/issues/3)
 **Hazırlayan:** Elanur Kılıç (Analist)
-**Sürüm:** v1 · 1. hafta
+**Sürüm:** v2 · 1. hafta (ders geçmişi dönemleri düzeltildi, TV-14 ve çıktı alanları eklendi)
 
 > **Önemli Uyarı (Varsayımsal Kurallar):** Bu belgedeki tüm dersler, ön koşul zincirleri, dönem AKTS limitleri, haftalık saat slotları ve öğrenci profilleri **tamamen örnek/varsayımsal ve sentetiktir**. Herhangi bir yükseköğretim kurumunun resmi yönetmeliği veya gerçek öğrencilerin verileri değildir (**NFR-03**).
 
@@ -48,7 +48,7 @@ Bu belge, **#11 (`P3-10`)** kapsamında geliştirilecek deterministik kural doğ
 - **Olumsuz örnek:** AI önerisi veya istek `YAZ999` (katalogda yok) kodunu içerir → `HATA` (`"YAZ999 kodlu ders örnek ders kataloğunda bulunamadı."`).
 
 #### KR-02 · Ön koşul dersleri tamamlanmış olmalı (`HATA`)
-- **Açıklama (örnek/varsayımsal):** Bir dersin `ders_onkosul` tablosunda tanımlı tüm ön koşul dersleri, öğrenci tarafından daha önce `"tamamlandi"` durumunda ve geçer notla (`gecer_not_kumesi`) bitirilmiş olmalıdır. Aynı dönemde alınacak bir ders, başka bir dersin ön koşulunu sağlamaz.
+- **Açıklama (örnek/varsayımsal):** Bir dersin `ders_onkosul` tablosunda tanımlı tüm ön koşul dersleri, öğrenci tarafından daha önce `"tamamlandi"` durumunda ve geçer notla (`gecer_not_kumesi`) bitirilmiş olmalıdır. Aynı dönemde alınacak ya da hâlâ `"devam_ediyor"` durumundaki bir ders, başka bir dersin ön koşulunu sağlamaz. Başarısız olunup sonra geçer notla tekrar alınan ders tamamlanmış sayılır.
 - **Deterministik kontrol:** Her `ders` için `onkosul_kodlari(ders) ⊆ ogrenci_tamamlanan_ders_kodlari`.
 - **Olumlu örnek:** `Ada`, `YAZ101` (`BB`) ve `YAZ102` (`CB`) derslerini tamamladığı için `YAZ201` (ön koşulu: `YAZ102`) dersini seçer → ihlal yok.
 - **Olumsuz örnek:** `Irmak`, `YAZ102` dersinden `FF` (`basarisiz`) almıştır ve `YAZ201` dersini seçer → `HATA` (`"YAZ201 için ön koşul olan YAZ102 tamamlanmamış."`).
@@ -73,7 +73,7 @@ Bu belge, **#11 (`P3-10`)** kapsamında geliştirilecek deterministik kural doğ
 - **Olumsuz örnek (uyarı üreten):** `Ada` daha önce `AA` ile geçtiği `YAZ101` dersini seçer → `UYARI` (`"YAZ101 dersi daha önce başarıyla tamamlanmış; not yükseltme amacıyla mı seçildi?"`).
 
 #### KR-06 · Haftalık ders zaman çakışması (`HATA`)
-- **Açıklama (örnek/varsayımsal):** Aynı gün içinde iki dersin örnek saat aralıkları kesişiyorsa çakışma hatası üretilir. Saat aralığı `[baslangic, bitis)` yarı açık olarak karşılaştırılır; yani `10:00–12:00` ve `12:00–14:00` çakışmaz. Zaman slotu bilgisi boş olan derslerde bu kontrol atlanır (**V-09**).
+- **Açıklama (örnek/varsayımsal):** Aynı gün içinde iki dersin örnek saat aralıkları kesişiyorsa çakışma hatası üretilir. Saat aralığı `[baslangic, bitis)` yarı açık olarak karşılaştırılır; yani `10:00–12:00` ve `12:00–14:00` çakışmaz. Zaman slotu bilgisi boş olan derslerde bu kontrol atlanır (**V-09**). Slotlar planlanan dönemin programıdır; geçmiş dönemlerin programı farklı olabileceği için kural geçmiş ders kayıtlarına uygulanmaz.
 - **Deterministik kontrol:** `A.gun == B.gun` ve `A.baslangic < B.bitis` ve `B.baslangic < A.bitis`.
 - **Olumlu örnek:** `YAZ201` (`SAL 09:00–12:00`) ve `VER201` (`CAR 09:00–12:00`) birlikte seçilir → ihlal yok.
 - **Olumsuz örnek:** `YAZ201` (`SAL 09:00–12:00`) ve `YAZ202` (`SAL 10:00–12:00`) aynı anda seçilir → `HATA` (`"YAZ201 ve YAZ202 dersleri SAL 10:00–12:00 aralığında çakışıyor."`).
@@ -98,6 +98,10 @@ Veri tabanı adlandırması **KK-06** uyarınca Türkçe ASCII `snake_case` ile 
 
 | `kod` | `yil` | `ad` | `tip` | Durum |
 | --- | --- | --- | --- | --- |
+| `2023-GUZ` | 2023 | 2023-2024 Güz | `GUZ` | Geçmiş |
+| `2024-BAHAR` | 2024 | 2023-2024 Bahar | `BAHAR` | Geçmiş |
+| `2024-GUZ` | 2024 | 2024-2025 Güz | `GUZ` | Geçmiş |
+| `2025-BAHAR` | 2025 | 2024-2025 Bahar | `BAHAR` | Geçmiş |
 | `2025-GUZ` | 2025 | 2025-2026 Güz | `GUZ` | Geçmiş |
 | `2026-BAHAR` | 2026 | 2025-2026 Bahar | `BAHAR` | Geçmiş |
 | `2026-GUZ` | 2026 | 2026-2027 Güz | `GUZ` | **Aktif planlama dönemi** |
@@ -107,7 +111,8 @@ Veri tabanı adlandırması **KK-06** uyarınca Türkçe ASCII `snake_case` ile 
 
 Toplam **18** sentetik ders tanımlanmıştır. Çok adımlı ön koşul zincirleri içerir:
 - `YAZ101 → YAZ102 → YAZ201 → YAZ301 → BIT401`
-- `(YAZ102, MAT101) → VER201 → YAZ302 → SEC302`
+- `(YAZ102, MAT101) → VER201 → YAZ302 → BIT401`
+- `(VER201, IST201) → SEC302`
 - `YAZ201 → YAZ303`
 
 | `kod` | `ad` | `akts` | `donem_tipi` | Ön koşul kodları | Örnek zaman slotu | Kategori / Alan etiketi |
@@ -147,6 +152,8 @@ Gerçek isim/numara/e-posta yoktur; tümü takma adlıdır (**NFR-03**).
 
 ### 3.4. Örnek ders geçmişleri (`ders_kaydi`)
 
+Geçmiş kayıtlar da örnek kurallarla tutarlıdır: ön koşul daha önceki bir dönemde tamamlanmıştır (`KR-02`), dönem toplamı 30 AKTS'yi aşmaz (`KR-03`) ve ders açıldığı dönem tipinde alınmıştır (`KR-07`).
+
 | `ogrenci_kodu` | `ders_kodu` | `donem_kodu` | `durum` | `sonuc` |
 | --- | --- | --- | --- | --- |
 | `STD-01` | `YAZ101` | `2025-GUZ` | `tamamlandi` | `AA` |
@@ -155,11 +162,11 @@ Gerçek isim/numara/e-posta yoktur; tümü takma adlıdır (**NFR-03**).
 | `STD-01` | `YAZ102` | `2026-BAHAR` | `tamamlandi` | `CB` |
 | `STD-01` | `MAT102` | `2026-BAHAR` | `tamamlandi` | `CC` |
 | `STD-02` | *(kayıt yok)* | — | — | — |
-| `STD-03` | `YAZ101` | `2025-GUZ` | `tamamlandi` | `BA` |
-| `STD-03` | `MAT101` | `2025-GUZ` | `tamamlandi` | `BB` |
-| `STD-03` | `TEM101` | `2025-GUZ` | `tamamlandi` | `AA` |
-| `STD-03` | `YAZ102` | `2026-BAHAR` | `tamamlandi` | `AA` |
-| `STD-03` | `MAT102` | `2026-BAHAR` | `tamamlandi` | `BB` |
+| `STD-03` | `YAZ101` | `2024-GUZ` | `tamamlandi` | `BA` |
+| `STD-03` | `MAT101` | `2024-GUZ` | `tamamlandi` | `BB` |
+| `STD-03` | `TEM101` | `2024-GUZ` | `tamamlandi` | `AA` |
+| `STD-03` | `YAZ102` | `2025-BAHAR` | `tamamlandi` | `AA` |
+| `STD-03` | `MAT102` | `2025-BAHAR` | `tamamlandi` | `BB` |
 | `STD-03` | `YAZ201` | `2025-GUZ` | `tamamlandi` | `BA` |
 | `STD-03` | `YAZ202` | `2025-GUZ` | `tamamlandi` | `AA` |
 | `STD-03` | `VER201` | `2025-GUZ` | `tamamlandi` | `CB` |
@@ -169,20 +176,20 @@ Gerçek isim/numara/e-posta yoktur; tümü takma adlıdır (**NFR-03**).
 | `STD-04` | `MAT101` | `2025-GUZ` | `tamamlandi` | `DD` |
 | `STD-04` | `TEM101` | `2025-GUZ` | `tamamlandi` | `CB` |
 | `STD-04` | `YAZ102` | `2026-BAHAR` | `basarisiz` | `FF` |
-| `STD-05` | `YAZ101` | `2025-GUZ` | `tamamlandi` | `BB` |
-| `STD-05` | `MAT101` | `2025-GUZ` | `tamamlandi` | `CB` |
-| `STD-05` | `TEM101` | `2025-GUZ` | `tamamlandi` | `AA` |
-| `STD-05` | `YAZ102` | `2026-BAHAR` | `tamamlandi` | `BA` |
-| `STD-05` | `MAT102` | `2026-BAHAR` | `tamamlandi` | `BB` |
-| `STD-05` | `YAZ201` | `2025-GUZ` | `tamamlandi` | `BB` |
-| `STD-05` | `YAZ202` | `2025-GUZ` | `tamamlandi` | `BA` |
-| `STD-05` | `VER201` | `2025-GUZ` | `tamamlandi` | `BB` |
-| `STD-05` | `YAZ203` | `2025-GUZ` | `tamamlandi` | `CB` |
-| `STD-05` | `IST201` | `2025-GUZ` | `tamamlandi` | `BB` |
+| `STD-05` | `YAZ101` | `2023-GUZ` | `tamamlandi` | `BB` |
+| `STD-05` | `MAT101` | `2023-GUZ` | `tamamlandi` | `CB` |
+| `STD-05` | `TEM101` | `2023-GUZ` | `tamamlandi` | `AA` |
+| `STD-05` | `YAZ102` | `2024-BAHAR` | `tamamlandi` | `BA` |
+| `STD-05` | `MAT102` | `2024-BAHAR` | `tamamlandi` | `BB` |
+| `STD-05` | `YAZ201` | `2024-GUZ` | `tamamlandi` | `BB` |
+| `STD-05` | `YAZ202` | `2024-GUZ` | `tamamlandi` | `BA` |
+| `STD-05` | `VER201` | `2024-GUZ` | `tamamlandi` | `BB` |
+| `STD-05` | `YAZ203` | `2024-GUZ` | `tamamlandi` | `CB` |
+| `STD-05` | `IST201` | `2024-GUZ` | `tamamlandi` | `BB` |
 | `STD-05` | `YAZ301` | `2025-GUZ` | `tamamlandi` | `CB` |
 | `STD-05` | `YAZ302` | `2025-GUZ` | `tamamlandi` | `BB` |
 
-## 4. Doğrulama test vakaları (`TV-01` – `TV-12`)
+## 4. Doğrulama test vakaları (`TV-01` – `TV-14`)
 
 Bu tablo, #11 birim testleri ve #17 AI çelişki testleri için beklenen deterministik çıktıları tanımlar.
 
@@ -201,10 +208,11 @@ Bu tablo, #11 birim testleri ve #17 AI çelişki testleri için beklenen determi
 | **TV-11** | `STD-01` (`Ada`) | `2026-GUZ` | `YAZ201`, `YAZ102`, `VER201` | 18 | `false` | `KR-07` (`HATA`: `YAZ102` yalnızca `BAHAR`), `KR-05` (`UYARI`: `YAZ102` daha önce tamamlanmış) |
 | **TV-12** | `STD-05` (`Kuzey`) | `2026-GUZ` | `BIT401` | 10 | `true` | `KR-08` (`UYARI`: 10 < 15 AKTS; `BIT401` saat bilgisi yok, çakışma atlanır) |
 | **TV-13** | `STD-03` (`Ege`) | `2026-GUZ` | `YAZ301`, `YAZ302`, `YAZ303`, `SEC301`, `SEC302`, `YAZ101` | 32 | `false` | `KR-03` (`HATA`: 32 > 30 AKTS), `KR-05` (`UYARI`: `YAZ101` daha önce tamamlanmış) |
+| **TV-14** | `STD-05` (`Kuzey`) | `2026-GUZ` | `BIT401`, `YAZ303`, `SEC301`, `SEC302`, `IST201` | 30 | `true` | `KR-05` (`UYARI`: `IST201` daha önce tamamlanmış); sınır değeri 30 AKTS ihlal değildir |
 
-> **Sınır değeri notu:** Tam `30 AKTS` üreten bir senaryo (ör. `STD-05` için `BIT401:10 + YAZ303:5 + SEC301:5 + SEC302:5 + IST201:5 = 30 AKTS`) `KR-03` ve `KR-06` açısından **geçerli** olmalı (`30 <= 30`, saat çakışması yok), yalnızca daha önce tamamlanan `IST201` nedeniyle `KR-05` uyarısı üretmelidir.
+> **Sınır değeri notu:** Tam `30 AKTS` üreten **TV-14** (`BIT401:10 + YAZ303:5 + SEC301:5 + SEC302:5 + IST201:5 = 30 AKTS`) `KR-03` ve `KR-06` açısından **geçerli** olmalı (`30 <= 30`, saat çakışması yok), yalnızca daha önce tamamlanan `IST201` nedeniyle `KR-05` uyarısı üretmelidir.
 
-## 5. Kural doğrulayıcısı (#11) için önerilen çıktı yapısı
+## 5. Kural doğrulayıcısı (#11) çıktı yapısı
 
 ```json
 {
@@ -223,6 +231,11 @@ Bu tablo, #11 birim testleri ve #17 AI çelişki testleri için beklenen determi
   "kontrol_edilen_kurallar": ["KR-01", "KR-02", "KR-03", "KR-04", "KR-05", "KR-06", "KR-07", "KR-08"]
 }
 ```
+
+- Bulgular önce kural numarasına, sonra planda seçilme sırasına göre dizilir; aynı girdi her zaman aynı listeyi verir (**AC-05.2**).
+- Her ders için bir kuraldan en fazla bir bulgu üretilir. `KR-06` her çakışan ders çifti için bir bulgu üretir.
+- `KR-02` bulgusunda ayrıca `eksik_onkosul_kodlari` alanı bulunur (ör. `["YAZ102", "MAT101"]`); eksik dersler mesajda da yazılır (**AC-02**).
+- `ders_kodlari` bulgunun ilgili olduğu seçili derslerdir. Bütün planı ilgilendiren `KR-03` ve `KR-08` bulgularında hesaba katılan dersleri içerir.
 
 ## 6. Bağlı görevler ve izlenebilirlik
 
