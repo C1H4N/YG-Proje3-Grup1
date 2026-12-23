@@ -105,7 +105,7 @@ Bütün tablolar `STRICT` tanımlanır (KK-07). `id` sütunları `INTEGER PRIMAR
 | Sütun | Tip | Boş | Kural | Açıklama |
 | --- | --- | --- | --- | --- |
 | `id` | INTEGER | Hayır | PK | |
-| `ogrenci_id` | INTEGER | Hayır | FK → `ogrenci` | |
+| `ogrenci_id` | INTEGER | Hayır | FK → `ogrenci` (öğrenci silinince silinir) | |
 | `ders_id` | INTEGER | Hayır | FK → `ders` | |
 | `donem_id` | INTEGER | Hayır | FK → `donem` | Üç FK birlikte UNIQUE: ders başka dönemde tekrar alınabilir |
 | `durum` | TEXT | Hayır | `tamamlandi`, `basarisiz`, `devam_ediyor` | |
@@ -116,7 +116,7 @@ Bütün tablolar `STRICT` tanımlanır (KK-07). `id` sütunları `INTEGER PRIMAR
 | Sütun | Tip | Boş | Kural | Açıklama |
 | --- | --- | --- | --- | --- |
 | `id` | INTEGER | Hayır | PK | |
-| `ogrenci_id` | INTEGER | Hayır | FK → `ogrenci` | |
+| `ogrenci_id` | INTEGER | Hayır | FK → `ogrenci` (öğrenci silinince silinir) | |
 | `donem_id` | INTEGER | Hayır | FK → `donem`; UNIQUE (`ogrenci_id`, `donem_id`) | |
 | `olusturulma_zamani` | TEXT | Hayır | Varsayılan: şimdi | |
 | `guncellenme_zamani` | TEXT | Hayır | Varsayılan: şimdi | Plan her kaydedildiğinde sunucu günceller |
@@ -133,7 +133,7 @@ Bütün tablolar `STRICT` tanımlanır (KK-07). `id` sütunları `INTEGER PRIMAR
 | Sütun | Tip | Boş | Kural | Açıklama |
 | --- | --- | --- | --- | --- |
 | `id` | INTEGER | Hayır | PK | |
-| `ogrenci_id` | INTEGER | Hayır | FK → `ogrenci` | |
+| `ogrenci_id` | INTEGER | Hayır | FK → `ogrenci` (öğrenci silinince silinir) | |
 | `donem_id` | INTEGER | Hayır | FK → `donem` | Önerinin hedef dönemi |
 | `ozet` | TEXT | Hayır | | |
 | `genel_gerekce` | TEXT | Hayır | Boş metin olamaz | |
@@ -186,6 +186,14 @@ Diyagram aşağıdaki önerilere göre çizildi. İlk üçü P3-02 ya da P3-11'd
 | 2 | `ai_oneri` plana mı bağlansın? (P3-11: `plan_id`) | `plan_id` yerine `donem_id` | Öğrenci henüz plan kaydetmeden öneri isteyebilir. Ayrıca `plan_id` zaten öğrenciyi belirler, ikisini birlikte tutmak 3NF'yi bozar. Plan, öğrenci ve dönemden bulunur |
 | 3 | `planlandi` durumu `ders_kaydi`'nda mı? (P3-02, AC-03.1) | Hayır, `donem_plani_detay`'dan okunur | Aynı bilgi iki tabloda tutulursa çelişebilir. Ekran yine dört durumu da gösterir |
 | 4 | Derste birden çok haftalık saat olacak mı? | Hayır, tek saat | P3-03'teki her dersin en fazla bir saati var. Gerekirse sonradan `ders_zamani` tablosuna ayrılır |
+
+### Verilen tasarım kararları
+
+| Konu | Karar | Gerekçe |
+| --- | --- | --- |
+| Şartnamedeki `DonemPlani.durum` alanı | Çıkarıldı | Planın kurala uygun olup olmadığı her okumada hesaplanır; saklansaydı ders ya da kural değişince eskirdi. Danışman onayı MVP dışında olduğu için "onaylandı" gibi bir durum da yoktur. Öğrencinin dönem başına tek planı olduğundan taslak ve kayıtlı plan ayrımı gerekmez (V-05) |
+| Öğrenci silinince | Ders kayıtları, planları ve AI önerileri de silinir (`ON DELETE CASCADE`) | Bu kayıtlar öğrenci olmadan anlam taşımaz ve gereksiz veri kalmaz |
+| Ders ya da dönem silinince | Bir kayıtta, planda, öneride ya da ön koşulda kullanılıyorsa silinemez | Öğrencinin geçmişi yanlışlıkla kaybolmaz. API bu durumda `409` döndürür (P3-08) |
 
 30 ve 15 AKTS sınırları tabloda tutulmaz; P3-03'teki gibi kural doğrulayıcının sabitleridir.
 
