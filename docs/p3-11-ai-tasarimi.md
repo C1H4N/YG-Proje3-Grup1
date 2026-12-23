@@ -2,7 +2,7 @@
 
 **Görev:** P3-11 · [#12](https://github.com/C1H4N/YG-Proje3-Grup1/issues/12)
 **Hazırlayan:** Elanur Kılıç (Analist)
-**Sürüm:** v1 · 2. hafta
+**Sürüm:** v2 · 2. hafta (saklama alanları ER taslağıyla, model bilgisi KK-07 ile uyumlandı)
 
 > **Standart Kullanıcı Uyarısı (FR-07):** Arayüzde her AI önerisinin yanında aşağıdaki uyarı metni açıkça gösterilir:
 >
@@ -12,7 +12,7 @@
 
 - **Amaç:** Öğrencinin akademik hedefini ve tamamladığı ders geçmişini dikkate alarak hedef dönem için **gerekçeli**, **düzenlenebilir** ve **açıklanabilir** ders/öğrenme önerisi sunmak (**FR-06**, **NFR-06**).
 - **Kesin sınır:** AI bir **karar verici değil**, tavsiye üreticisidir. Ön koşul (`KR-02`), dönem AKTS sınırı (`KR-03`), katalog geçerliliği (`KR-01`), tekrar ders (`KR-04`) ve zaman çakışması (`KR-06`) denetimleri AI'ya bırakılmaz; her öneri kullanıcıya kabul edilmiş gibi sunulmadan önce sunucuda **deterministik kural doğrulayıcıdan** (**#11**) geçirilir (**NFR-04**, **AC-05**).
-- **Yöntem koşulu:** Yalnızca sabit `if–else` kurallarıyla yazılmış bir mantık AI gereksinimini karşılamaz. Model/API seçimi ve maliyet sınırı **#6 (KK-07)** ve [risk kaydında](risk-kaydi.md) belirlenir.
+- **Yöntem koşulu:** Yalnızca sabit `if–else` kurallarıyla yazılmış bir mantık AI gereksinimini karşılamaz. Seçilen model `gemini-3.5-flash-lite`'tır ([KK-07](karar-kaydi.md)); maliyet sınırı [risk kaydındadır](risk-kaydi.md).
 - **Çağrı konumu:** AI servisi **yalnızca sunucu tarafından** çağrılır; API anahtarı `.env` dosyasından okunur ve istemciye/tarayıcıya gönderilmez (**NFR-02**).
 
 ### İşleme akışı
@@ -192,12 +192,12 @@ Sunucu, AI çıktısını doğrudan güvenilir kabul etmez; **#11** doğrulayıc
 
 ```json
 {
-  "oneri_id": "ornek-oneri-001",
+  "oneri_id": 1,
   "durum": "dogrulandi",
   "uyari_metni": "Bu oneri yapay zeka tarafindan olusturulmus bir tavsiyedir; resmi akademik danismanlik kararinin yerine gecmez. On kosul, AKTS ve kayit kurallari sistemin deterministik kural dogrulayicisi tarafindan ayrica denetlenir; nihai karar ogrenciye ve ilgili akademik danismana aittir.",
   "meta": {
-    "model_adi": "<KK-07 ile secilecek>",
-    "model_surumu": "<KK-07 ile secilecek>",
+    "model_adi": "gemini-3.5-flash-lite",
+    "model_surumu": "<API yanitinda bildirilen surum>",
     "uretim_zamani": "2026-12-21T17:00:00Z"
   },
   "ai_cikti": {
@@ -222,13 +222,16 @@ Sunucu, AI çıktısını doğrudan güvenilir kabul etmez; **#11** doğrulayıc
 | Alan (snake_case, KK-06) | Açıklama |
 | --- | --- |
 | `id` | Birincil anahtar |
-| `ogrenci_id`, `plan_id` | İlgili öğrenci ve dönem planı FK'leri |
-| `ozet`, `gerekce`, `dayandigi_bilgiler_json`, `onerilen_dersler_json`, `belirsizlik_uyari_json` | Açıklanabilir AI öneri içeriği (**FR-08**, **NFR-06**) |
+| `ogrenci_id`, `donem_id` | İlgili öğrenci ve hedef dönem FK'leri. Öğrenci henüz plan kaydetmeden öneri isteyebileceği için `plan_id` tutulmaz; plan bu ikisinden bulunur |
+| `ozet`, `genel_gerekce`, `dayandigi_bilgiler_json`, `belirsizlik_uyari_json` | Açıklanabilir AI öneri içeriği (**FR-08**, **NFR-06**) |
+| `ai_oneri_ders` tablosu | Önerilen her ders ayrı satırdır: `sira`, `ders_id` ya da `katalog_disi_kod`, `gerekce`, `hedef_baglantisi`, `oncelik`. Katalog dışı kodlar da saklandığı için **AC-05** kanıtı kaybolmaz |
 | `model_adi`, `model_surumu` | İzlenebilirlik ve raporlama için model/yöntem bilgisi (**#16**, **#18**) |
 | `dogrulama_gecerli`, `dogrulama_sonucu_json` | Deterministik kural doğrulayıcının ürettiği sonuç |
-| `kullanici_karari` | `"beklemede"` / `"kabul_edildi"` / `"reddedildi"` / `"duzenlendi"` (**FR-07**, **FR-08**) |
+| `kullanici_karari` | `"beklemede"` / `"kabul_edildi"` / `"reddedildi"` / `"duzenlendi"` (**FR-07**, **FR-08**). Karar bir kez verilir; kural ihlali olan öneri doğrudan `"kabul_edildi"` yapılamaz (**NFR-04**) |
 | `kullanici_notu` | İsteğe bağlı kısa karar notu (kişisel veri girmemesi hatırlatılır) |
 | `olusturulma_zamani`, `karar_zamani` | Zaman damgaları |
+
+Sütunların tipleri ve kısıtları `docs/p3-04-er-ve-veri-sozlugu.md` belgesindedir (#4).
 
 *(Ham prompt metni ve API yanıt başlıkları gereksiz veri birikimini önlemek için saklanmaz.)*
 
@@ -267,6 +270,7 @@ Her başarısızlık durumunda sistem çökmeden aşağıdaki standart yanıt ya
 4. **Prompt enjeksiyonuna karşı önlem:** Kullanıcının girdiği `hedef` alanı uzunluk sınırına (`<= 300` karakter) tabi tutulur ve sistem talimatından açıkça ayrı bir veri alanı olarak iletilir. AI'nın sistem talimatı *"kural dışı ders önermeme ve yalnızca verilen JSON şemasını üretme"* sınırını içerir; yine de AI çıktısına güvenilmez ve **#11** doğrulayıcı zorunlu ikinci katmandır.
 5. **Yanıltıcı kesinlikten kaçınma (R-06, FR-07):** `tur: "tavsiye"`, `resmi_karar_mi: false` ve standart uyarı metni hem API cevabında hem kullanıcı arayüzünde zorunlu gösterilir.
 6. **Maliyet ve istek sınırlaması (R-10):** İstek başına maksimum çıktı token sınırı ve basit oran sınırı (ör. aynı istemciden arka arkaya istek koruması) **#6 / #14** kapsamında uygulanır; sınır aşıldığında `AI_QUOTA_EXCEEDED` döner.
+7. **Ücretsiz katmanın veri koşulu ([KK-07](karar-kaydi.md)):** Gemini'nin ücretsiz katmanında gönderilen içerik sağlayıcı tarafından ürün geliştirmede kullanılabilir ve insanlarca okunabilir. `hedef` ve `kullanici_notu` serbest metin olduğu için ekranda *"Gerçek kişi bilgisi yazmayın."* hatırlatması gösterilir; `kullanici_notu` AI'ya hiç gönderilmez.
 
 ## 6. Bağlı görevler ve izlenebilirlik
 
