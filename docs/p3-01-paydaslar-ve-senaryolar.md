@@ -2,7 +2,7 @@
 
 **Görev:** P3-01 · [#1](https://github.com/C1H4N/YG-Proje3-Grup1/issues/1)
 **Hazırlayan:** Elanur Kılıç (Analist)
-**Sürüm:** v1 · 1. hafta
+**Sürüm:** v2 · 1. hafta (V-09 ve plan kaydetme adımı netleştirildi)
 
 > **Uyarı:** Bu belgede yer alan tüm kullanıcı profilleri, ders kodları ve akademik süreç örnekleri proje kapsamı için hazırlanmış **sentetik ve varsayımsal** tanımlardır. Uygulamanın üreteceği öneriler **resmi akademik danışmanlık kararının yerine geçmez**.
 
@@ -60,7 +60,7 @@ Aşağıdaki hikâyeler, paydaş ihtiyaçlarını ölçülebilir hedeflere dön�
   3. Tamamlanan, başarısız olunan ve planlanan derslerini inceler (FR-03).
   4. Hedef dönemi seçip dönem planlama ekranını açar ve izinli ders kataloğundan ders ekler/çıkarır (FR-02, FR-04).
   5. Sistem, seçilen ders listesini **deterministik kural doğrulayıcıya** gönderir (FR-05). AI bu adımda çağrılmaz.
-  6. Kural ihlali yoksa plan geçerli olarak işaretlenir; öğrenci planı veri tabanına kaydeder (FR-04).
+  6. Kural ihlali yoksa plan geçerli olarak işaretlenir. İhlal varsa plan yine kaydedilebilir ama **"Kurala uymuyor"** işaretini taşır; böylece yarım kalan plan kaybolmaz, danışman da hatayı görür. Öğrenci planı veri tabanına kaydeder (FR-04).
   7. Sayfa yenilendiğinde kaydedilen plan ve ders listesi veri tabanından geri okunur (AC-01).
 - **Alternatif akışlar:**
   - **KS-01a (Ön koşul eksik — AC-02):** Öğrenci ön koşulu tamamlanmamış bir ders eklediğinde kural doğrulayıcı ilgili kural kimliğini (ör. `KR-02`) ve eksik dersi açıkça belirten bir hata/uyarı döndürür.
@@ -82,7 +82,7 @@ Aşağıdaki hikâyeler, paydaş ihtiyaçlarını ölçülebilir hedeflere dön�
   3. AI servisi, yapılandırılmış bir öneri çıktısı (önerilen dersler, gerekçe, dayandığı bilgiler/hedef, belirsizlik/uyarılar) döndürür (FR-06, NFR-06).
   4. Sunucu, dönen öneriyi kullanıcıya kesin sonuç olarak sunmadan önce **deterministik kural doğrulayıcıdan** geçirir (NFR-04, AC-05).
   5. Arayüz, öneriyi açıkça **"Tavsiye"** etiketi ve *"Bu öneri resmi akademik danışmanlık kararının yerine geçmez."* uyarısı ile birlikte, varsa doğrulayıcı uyarılarını göstererek listeler (FR-07).
-  6. Öğrenci öneriyi **kabul eder**, **reddeder** veya **düzenleyerek** (ders ekleyip çıkararak) planına uygular (FR-07).
+  6. Öğrenci öneriyi **kabul eder**, **reddeder** veya **düzenleyerek** (ders ekleyip çıkararak) planına uygular (FR-07). Kural ihlali olan öneri doğrudan kabul edilemez, yalnızca düzenlenir ya da reddedilir. Kabul edilen dersler plandaki derslere eklenir; plan, öğrenci kaydedince değişir.
   7. Sistem; öneri içeriğini, gerekçesini, kullanılan model/sürüm bilgisini, kural doğrulayıcı sonucunu ve öğrencinin kararını veri tabanına kaydeder (FR-08, AC-07).
 - **Alternatif akışlar:**
   - **KS-02a (AI kural dışı ders önerir — AC-05):** AI ön koşulu eksik, katalog dışı veya AKTS sınırını aşan bir ders önerirse doğrulayıcı çelişkiyi yakalar; öneri **"Kural ihlali var"** uyarısıyla işaretlenir veya ilgili ders otomatik kabul edilmeden reddedilir.
@@ -134,7 +134,7 @@ Kesin olmayan ve kurumsal yönetmelikten alınmamış tüm noktalar aşağıda *
 | **V-06** | Dil | Arayüz dili, belgeler ve AI öneri/gerekçe metinleri Türkçe olacaktır; veri tabanı adları Türkçe ASCII snake_case standardına uyacaktır (**KK-06**). | Tüm ekran ve belgeler | [KK-06](karar-kaydi.md) |
 | **V-07** | AI erişimi ve kota | AI önerileri harici bir API ya da açık kaynak bir modelle yalnızca sunucu tarafından üretilecektir; ücretsiz/düşük maliyetli kota sınırı olacağı varsayılmaktadır. | KS-02, KS-04 | Teknoloji yığını (#6, KK-07) ve AI maliyet planı (#5) |
 | **V-08** | Başarı notu | Ön koşulun sağlanmış sayılması için öğrencinin ilgili dersi `"tamamlandi"` durumunda ve geçer notla (`AA`–`DD` arası örnek not) tamamlamış olması varsayılır. | KS-01, P3-03 | [P3-03](p3-03-akademik-kurallar.md) |
-| **V-09** | Ders programı / çakışma | Derslerin haftalık gün ve saat slotları katalogda örnek veri olarak tutulabilirse zaman çakışması deterministik olarak denetlenir; saat bilgisi olmayan derslerde çakışma kontrolü atlanır ve bilgi notu üretilir. | KS-01, P3-03 | [P3-03](p3-03-akademik-kurallar.md) ve kural doğrulayıcı (#11) |
+| **V-09** | Ders programı / çakışma | Derslerin haftalık gün ve saat slotları katalogda örnek veri olarak tutulabilirse zaman çakışması deterministik olarak denetlenir; saat bilgisi olmayan derslerde yalnızca çakışma kontrolü atlanır, ayrıca bulgu üretilmez. | KS-01, P3-03 | [P3-03](p3-03-akademik-kurallar.md) ve kural doğrulayıcı (#11) |
 | **V-10** | Danışman seçimi | Danışman görünümünde demo amaçlı tek bir örnek danışman profilinin tüm sentetik öğrencileri görebilmesi yeterlidir; öğrenci–danışman eşleştirme yetki katmanı MVP dışıdır. | KS-03 | [KK-03](karar-kaydi.md) |
 
 ## 6. Bağlı görevler ve izlenebilirlik
