@@ -2,7 +2,7 @@
 
 **Görev:** P3-08 · [#9](https://github.com/C1H4N/YG-Proje3-Grup1/issues/9)
 **Hazırlayan:** Muhammet Cihan Bayram (Lider, geliştirici görevi)
-**Sürüm:** v1 taslak · 1. hafta
+**Sürüm:** v2 taslak · 1. hafta (ekip kararları işlendi)
 
 Bu belge ekranların sunucudan ne isteyeceğini ve sunucunun ne döndüreceğini tanımlar. Kod, şema (#8) `main`'e girince buna göre yazılır. Alan adları [ER belgesindeki](p3-04-er-ve-veri-sozlugu.md) sütun adlarıyla aynıdır (KK-07).
 
@@ -67,7 +67,7 @@ Bu, gerçek bir güvenlik önlemi değildir; başlığı isteyen değiştirebili
 | `POST` | `/api/dersler` | Ders ekler |
 | `GET` | `/api/dersler/:id` | Dersi getirir |
 | `PUT` | `/api/dersler/:id` | Dersi, ön koşullarını ve etiketlerini günceller |
-| `DELETE` | `/api/dersler/:id` | Dersi siler; kayıtta, planda ya da ön koşulda kullanılıyorsa `409` |
+| `DELETE` | `/api/dersler/:id` | Dersi siler; kayıtta, planda, öneride ya da başka bir dersin ön koşulunda kullanılıyorsa `409` |
 
 ```json
 {
@@ -79,7 +79,7 @@ Bu, gerçek bir güvenlik önlemi değildir; başlığı isteyen değiştirebili
 ```
 
 - Saati olmayan derste `gun`, `baslangic` ve `bitis` birlikte `null` olur.
-- Dersler birbirinin ön koşulu olamaz (A → B → A). Bu durum `400` döndürür.
+- Ön koşullar döngü oluşturamaz. Kısa (A → B → A) ve uzun (A → B → C → A) döngülerin ikisi de `400` döndürür.
 - Katalog küçük olduğu için arama ve süzme ekranda yapılır.
 
 ### Dönem (FR-02)
@@ -93,7 +93,7 @@ Bu, gerçek bir güvenlik önlemi değildir; başlığı isteyen değiştirebili
 | `DELETE` | `/api/donemler/:id` | Dönemi siler; kullanılıyorsa `409` |
 
 ```json
-{ "id": 3, "kod": "2026-GUZ", "yil": 2026, "tip": "GUZ", "ad": "2026-2027 Güz", "durum": "aktif" }
+{ "id": 7, "kod": "2026-GUZ", "yil": 2026, "tip": "GUZ", "ad": "2026-2027 Güz", "durum": "aktif" }
 ```
 
 Aynı anda tek dönem `aktif` olabilir; ikincisi `409` döndürür.
@@ -108,7 +108,7 @@ Aynı anda tek dönem `aktif` olabilir; ikincisi `409` döndürür.
 | `DELETE` | `/api/ogrenciler/:id/ders-kayitlari/:kayit_id` | Kaydı siler |
 
 ```json
-{ "id": 4, "ders_kodu": "YAZ102", "ders_adi": "Nesne Yönelimli Programlama", "akts": 6, "donem_id": 2, "donem_kodu": "2026-BAHAR", "durum": "tamamlandi", "sonuc": "CB" }
+{ "id": 4, "ders_kodu": "YAZ102", "ders_adi": "Nesne Yönelimli Programlama", "akts": 6, "donem_id": 6, "donem_kodu": "2026-BAHAR", "durum": "tamamlandi", "sonuc": "CB" }
 ```
 
 `durum`: `tamamlandi`, `basarisiz` ya da `devam_ediyor`. Planlanan dersler buradan değil plandan okunur.
@@ -132,7 +132,7 @@ Aynı anda tek dönem `aktif` olabilir; ikincisi `409` döndürür.
 
 ```json
 {
-  "id": 1, "ogrenci_id": 1, "donem_id": 3,
+  "id": 1, "ogrenci_id": 1, "donem_id": 7,
   "guncellenme_zamani": "2026-12-22 11:05:00",
   "dersler": [
     { "kod": "YAZ201", "ad": "Veri Yapıları", "akts": 6 },
@@ -152,7 +152,7 @@ Aynı anda tek dönem `aktif` olabilir; ikincisi `409` döndürür.
 
 - Henüz plan yoksa `GET` yine `200` döner: `id` ve `guncellenme_zamani` `null`, `dersler` boştur.
 - `dogrula` yalnızca `dogrulama` nesnesini döndürür.
-- `dogrulama`, kural doğrulayıcının (#11) çıktısıdır ve saklanmaz, her okumada hesaplanır.
+- `dogrulama`, kural doğrulayıcının (#11) çıktısıdır ve saklanmaz, her okumada hesaplanır. KR-02 bulgusunda ayrıca `eksik_onkosul_kodlari` listesi bulunur.
 - Kural hatası olan plan da kaydedilir; `gecerli: false` döner.
 - Katalogda olmayan ya da tekrarlanan ders kodu `PUT`'ta `400` döndürür, çünkü kaydedilemez. `dogrula` aynı durumda KR-01 ya da KR-04 bildirir.
 
@@ -181,13 +181,14 @@ Ekran kodları [wireframe belgesindendir](p3-06-wireframe.md).
 | E8 Danışman | E2–E7'nin yalnızca `GET` uçları |
 | Ders ve dönem yönetimi (#9) | `/dersler` ve `/donemler` uçlarının tamamı |
 
-## 4. Karar bekleyen noktalar
+## 4. Alınan kararlar
 
-| No | Soru | Taslaktaki varsayım | Kim |
+| No | Soru | Karar | Nerede |
 | --- | --- | --- | --- |
-| 1 | Kural hatası olan plan kaydedilebilir mi? (PR #33, 1. soru) | Evet. Hayır denirse `PUT` hatalı planda `400` döndürür | Elanur |
-| 2 | ER belgesindeki üç açık karar (PR #32) | Önerildiği gibi kabul edildi | Elanur |
-| 3 | Öğrenci silinince ders kayıtları, planları ve önerileri de silinsin mi? | Evet. Şemada bu üç yabancı anahtara `ON DELETE CASCADE` gerekir | Sena |
+| 1 | Kural hatası olan plan kaydedilebilir mi? | Evet, `gecerli: false` ile döner ve ekranda "Kurala uymuyor" yazar | P3-02, FR-04.1 (PR #28) |
+| 2 | Önerilen dersler, önerinin dönemi ve `planlandi` durumu nerede tutulur? | `ai_oneri_ders` tablosunda; `ai_oneri.donem_id` alanında; ayrıca tutulmaz, plandan okunur | ER belgesi, 5. bölüm (PR #32) |
+| 3 | Öğrenci silinince kayıtları ne olur? | Ders kayıtları, planları ve önerileri de silinir (`ON DELETE CASCADE`) | ER belgesi, 5. bölüm (PR #32) |
+| 4 | Kabul edilen öneri planı değiştirir mi? | Karar ucu planı değiştirmez. Dersler ekranda plana eklenir, öğrenci kaydedince `PUT` ile yazılır | P3-02, FR-07.5 (PR #28) |
 
 ## 5. Bağlı görevler
 
