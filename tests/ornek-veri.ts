@@ -79,35 +79,8 @@ export const KAYITLAR: Kayit[] = [
   ["STD-05", "YAZ302", "2025-GUZ", "tamamlandi", "BB"],
 ];
 
-// Sütunlar docs/p3-04-er-ve-veri-sozlugu.md ile aynıdır. Şema #8 ile migration olarak gelince
-// IF NOT EXISTS sayesinde projenin kendi tabloları kullanılır.
-const TABLOLAR = `
-  CREATE TABLE IF NOT EXISTS ogrenci (
-    id INTEGER PRIMARY KEY, ogrenci_kodu TEXT NOT NULL UNIQUE, takma_ad TEXT NOT NULL,
-    seviye INTEGER NOT NULL, hedef TEXT NOT NULL
-  ) STRICT;
-  CREATE TABLE IF NOT EXISTS donem (
-    id INTEGER PRIMARY KEY, kod TEXT NOT NULL UNIQUE, yil INTEGER NOT NULL, tip TEXT NOT NULL,
-    ad TEXT NOT NULL, durum TEXT NOT NULL
-  ) STRICT;
-  CREATE TABLE IF NOT EXISTS ders (
-    id INTEGER PRIMARY KEY, kod TEXT NOT NULL UNIQUE, ad TEXT NOT NULL, akts INTEGER NOT NULL,
-    donem_tipi TEXT NOT NULL, kategori TEXT NOT NULL, gun TEXT, baslangic TEXT, bitis TEXT
-  ) STRICT;
-  CREATE TABLE IF NOT EXISTS ders_onkosul (
-    ders_id INTEGER NOT NULL REFERENCES ders (id), onkosul_ders_id INTEGER NOT NULL REFERENCES ders (id),
-    PRIMARY KEY (ders_id, onkosul_ders_id)
-  ) STRICT;
-  CREATE TABLE IF NOT EXISTS ders_kaydi (
-    id INTEGER PRIMARY KEY, ogrenci_id INTEGER NOT NULL REFERENCES ogrenci (id),
-    ders_id INTEGER NOT NULL REFERENCES ders (id), donem_id INTEGER NOT NULL REFERENCES donem (id),
-    durum TEXT NOT NULL, sonuc TEXT
-  ) STRICT;
-`;
-
-/** Örnek veriyi boş veri tabanına yükler. */
+/** Örnek veriyi şeması kurulu, boş veri tabanına yükler. */
 export function ornekVeriyiYukle(db: VeriTabani): void {
-  db.exec(TABLOLAR);
   const donemEkle = db.prepare("INSERT INTO donem (kod, yil, tip, ad, durum) VALUES (?, ?, ?, ?, ?)");
   for (const donem of DONEMLER) donemEkle.run(...donem);
 
