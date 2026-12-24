@@ -94,8 +94,10 @@ function tarih(zaman: string): string {
           {{ oneri.onerilen_dersler.map((ders) => ders.kod).join(", ") }}
         </p>
 
-        <details>
-          <summary class="flex min-h-11 cursor-pointer items-center font-semibold">Ayrıntı</summary>
+        <details class="group">
+          <summary class="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+            <span aria-hidden="true" class="group-open:rotate-90">▸</span>Ayrıntı
+          </summary>
           <div class="space-y-4 pt-2">
             <div>
               <h4 class="font-semibold">Gerekçe</h4>
