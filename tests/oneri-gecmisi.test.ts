@@ -149,3 +149,14 @@ test("ders içermeyen ya da yarıda hata veren öneri iz bırakmaz", () => {
   expect(() => oneriKaydet(db, bozuk)).toThrow("CHECK");
   expect([sayi("ai_oneri"), sayi("ai_oneri_ders")]).toEqual([0, 0]);
 });
+
+test("öğrenci silinince önerileri silinir, öneride kullanılan ders ve dönem silinemez", () => {
+  // Deniz'in başka kaydı yoktur; SEC303 ve 2027-BAHAR da başka yerde kullanılmaz.
+  const donem = idBul(db, "donem", "2027-BAHAR");
+  oneriKaydet(db, { ...oneri(["SEC303"]), ogrenci_id: deniz, donem_id: donem });
+  expect(() => db.prepare("DELETE FROM ders WHERE kod = 'SEC303'").run()).toThrow("FOREIGN KEY");
+  expect(() => db.prepare("DELETE FROM donem WHERE id = ?").run(donem)).toThrow("FOREIGN KEY");
+
+  db.prepare("DELETE FROM ogrenci WHERE id = ?").run(deniz);
+  expect([sayi("ai_oneri"), sayi("ai_oneri_ders")]).toEqual([0, 0]);
+});
