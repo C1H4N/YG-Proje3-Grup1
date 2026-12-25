@@ -92,3 +92,11 @@ Bu belge projede verilen teknik ve yönetsel kararları, değerlendirilen seçen
   - TypeScript 6.0'da tutulur, çünkü ESLint'in TypeScript eklentisi henüz 7'yi desteklemiyor.
 - **Kod içi adlandırma (KK-06'nın devamı):** Projeye özgü adlar Türkçe ASCII ve camelCase yazılır (`migrasyonlariUygula`), tipler PascalCase'tir. API'nin JSON alanları veri tabanıyla aynı biçimde snake_case'tir.
 - **Yazan:** Muhammet Cihan Bayram
+
+## KK-08 · 2026-12-25 · Ders geçmişi ekranda salt okunurdur
+
+- **Seçenekler:** Öğrencinin geçmiş derslerini ekrandan girmesi; geçmişin örnek veriden gelmesi ve yalnızca gösterilmesi
+- **Seçilen:** Geçmiş örnek veriden gelir, ekranda yalnızca gösterilir
+- **Gerekçe:** FR-03 derslerin görüntülenmesini istiyor, girilmesini istemiyor. MVP belgesinin bir yerinde "girer" yazması çelişkiydi. Gerçek bir sistemde bu kayıtlar öğrenciden değil, öğrenci işlerinden gelir.
+- **Bedeli:** Ekrandan eklenen yeni demo öğrencinin geçmişi boştur; ön koşullu dersleri seçince KR-02 hatası alır. Ders kaydı ekleme ucu API'de hazırdır (#9), gerekirse ekranı sonradan eklenir.
+- **Yazan:** Muhammet Cihan Bayram
