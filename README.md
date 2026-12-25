@@ -106,7 +106,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | --- | --- | --- |
 | `server/api/` | Servis uçları | #9 |
 | `server/db/` | Veri tabanı bağlantısı, `migrations/` altında şema, `seed.sql` | #8 |
-| `server/kurallar/` | Kural doğrulayıcı (eklenecek) | #11 |
+| `server/kurallar/` | Kural doğrulayıcı (KR-01–KR-08) | #11 |
 | `server/ai/` | AI öneri servisi (eklenecek) | #14 |
 | `web/` | Vue ekranları | #10, #15, #16 |
 | `tests/` | Testler | Herkes |
