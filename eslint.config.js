@@ -12,6 +12,8 @@ export default ts.config(
     files: ["**/*.vue"],
     languageOptions: { parserOptions: { parser: ts.parser } },
   },
+  // shadcn-vue bileşenleri kendi adlarıyla durur: Button, Input, Dialog
+  { files: ["web/components/ui/**"], rules: { "vue/multi-word-component-names": "off" } },
   { files: ["web/**"], languageOptions: { globals: globals.browser } },
   { files: ["server/**", "tests/**", "*.ts", "*.js"], languageOptions: { globals: globals.node } },
 );

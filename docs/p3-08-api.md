@@ -1,16 +1,17 @@
-# API Taslağı
+# API
 
 **Görev:** P3-08 · [#9](https://github.com/C1H4N/YG-Proje3-Grup1/issues/9)
 **Hazırlayan:** Muhammet Cihan Bayram (Lider, geliştirici görevi)
-**Sürüm:** v2 taslak · 1. hafta (ekip kararları işlendi)
+**Sürüm:** v3 · 2. hafta (uçlar kodlandı, alan sınırları eklendi)
 
-Bu belge ekranların sunucudan ne isteyeceğini ve sunucunun ne döndüreceğini tanımlar. Kod, şema (#8) `main`'e girince buna göre yazılır. Alan adları [ER belgesindeki](p3-04-er-ve-veri-sozlugu.md) sütun adlarıyla aynıdır (KK-07).
+Bu belge ekranların sunucudan ne istediğini ve sunucunun ne döndürdüğünü tanımlar. Kod `server/api/` klasöründe, testleri `tests/api.test.ts` dosyasındadır. Alan adları [ER belgesindeki](p3-04-er-ve-veri-sozlugu.md) sütun adlarıyla aynıdır (KK-07).
 
 ## 1. Ortak kurallar
 
 - Bütün adresler `/api` ile başlar. İstek ve yanıtlar JSON'dur.
 - Dersler istek ve yanıtlarda `kod` ile gösterilir (`YAZ201`). Kural doğrulayıcı (#11) ve AI (#12) da aynı kodu kullanır.
 - `PUT` kaydın tamamını değiştirir; eksik alan hatadır.
+- `POST` ile eklenen kayıt `201` ile, silme `204` ve boş gövdeyle döner. `dogrula` kayıt eklemediği için `200` döner.
 - Bütün sorgular parametrelidir. Birden çok tabloya yazan işlem tek transaction'dır.
 
 ### Demo kullanıcı
@@ -57,7 +58,7 @@ Bu, gerçek bir güvenlik önlemi değildir; başlığı isteyen değiştirebili
 { "id": 1, "ogrenci_kodu": "STD-01", "takma_ad": "Ada", "seviye": 2, "hedef": "Yapay zekâ ve veri bilimi alanında uzmanlaşmak" }
 ```
 
-İstekte `takma_ad`, `seviye` (1–4) ve `hedef` (1–300 karakter) gönderilir.
+İstekte `takma_ad` (1–40 karakter), `seviye` (1–4) ve `hedef` (1–300 karakter) gönderilir.
 
 ### Ders (FR-02)
 
@@ -78,6 +79,7 @@ Bu, gerçek bir güvenlik önlemi değildir; başlığı isteyen değiştirebili
 }
 ```
 
+- `kod`, 2–5 büyük harf ve üç rakamdır. `akts` 1–30 arasındadır.
 - Saati olmayan derste `gun`, `baslangic` ve `bitis` birlikte `null` olur.
 - Ön koşullar döngü oluşturamaz. Kısa (A → B → A) ve uzun (A → B → C → A) döngülerin ikisi de `400` döndürür.
 - Katalog küçük olduğu için arama ve süzme ekranda yapılır.
@@ -111,7 +113,7 @@ Aynı anda tek dönem `aktif` olabilir; ikincisi `409` döndürür.
 { "id": 4, "ders_kodu": "YAZ102", "ders_adi": "Nesne Yönelimli Programlama", "akts": 6, "donem_id": 6, "donem_kodu": "2026-BAHAR", "durum": "tamamlandi", "sonuc": "CB" }
 ```
 
-`durum`: `tamamlandi`, `basarisiz` ya da `devam_ediyor`. Planlanan dersler buradan değil plandan okunur.
+Eklerken `ders_kodu`, `donem_id`, `durum` ve `sonuc` gönderilir. `durum`: `tamamlandi`, `basarisiz` ya da `devam_ediyor`. `sonuc`, duruma uygun harf notudur; devam eden derste `null` olur. Planlanan dersler buradan değil plandan okunur.
 
 ### Dönem planı (FR-04, FR-05)
 
@@ -135,9 +137,9 @@ Aynı anda tek dönem `aktif` olabilir; ikincisi `409` döndürür.
   "id": 1, "ogrenci_id": 1, "donem_id": 7,
   "guncellenme_zamani": "2026-12-22 11:05:00",
   "dersler": [
+    { "kod": "VER201", "ad": "Veri Tabanı Sistemleri", "akts": 6 },
     { "kod": "YAZ201", "ad": "Veri Yapıları", "akts": 6 },
-    { "kod": "YAZ202", "ad": "Web Programlama", "akts": 5 },
-    { "kod": "VER201", "ad": "Veri Tabanı Sistemleri", "akts": 6 }
+    { "kod": "YAZ202", "ad": "Web Programlama", "akts": 5 }
   ],
   "dogrulama": {
     "gecerli": false, "toplam_akts": 17, "maksimum_akts": 30,
@@ -151,6 +153,7 @@ Aynı anda tek dönem `aktif` olabilir; ikincisi `409` döndürür.
 ```
 
 - Henüz plan yoksa `GET` yine `200` döner: `id` ve `guncellenme_zamani` `null`, `dersler` boştur.
+- `dersler` ders koduna göre sıralanır. Bütün dersler çıkarılıp boş plan kaydedilebilir.
 - `dogrula` yalnızca `dogrulama` nesnesini döndürür.
 - `dogrulama`, kural doğrulayıcının (#11) çıktısıdır ve saklanmaz, her okumada hesaplanır. KR-02 bulgusunda ayrıca `eksik_onkosul_kodlari` listesi bulunur.
 - Kural hatası olan plan da kaydedilir; `gecerli: false` döner.
@@ -179,7 +182,7 @@ Ekran kodları [wireframe belgesindendir](p3-06-wireframe.md).
 | E5 Plan | `GET /dersler`, planın dört ucu |
 | E6, E7 Öneri | #14 ve #16'nın uçları |
 | E8 Danışman | E2–E7'nin yalnızca `GET` uçları |
-| Ders ve dönem yönetimi (#9) | `/dersler` ve `/donemler` uçlarının tamamı |
+| Ders ve dönem yönetimi (`/yonetim`, #9) | `/dersler` ve `/donemler` uçlarının tamamı |
 
 ## 4. Alınan kararlar
 
