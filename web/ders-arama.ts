@@ -1,7 +1,5 @@
-import type { Ders } from "./tipler";
-
 /** Kod ya da adda arar. Büyük/küçük harf ve Türkçe karakter farkına bakmaz: "isletim" → İşletim Sistemleri */
-export function dersAra<T extends Pick<Ders, "kod" | "ad">>(dersler: T[], arama: string): T[] {
+export function dersAra<T extends { kod: string; ad: string }>(dersler: T[], arama: string): T[] {
   const aranan = sadelestir(arama.trim());
   return dersler.filter((ders) => sadelestir(`${ders.kod} ${ders.ad}`).includes(aranan));
 }

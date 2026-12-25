@@ -18,6 +18,9 @@ const { veri: donemVerisi, hata: donemHatasi } = donemler;
 
 <template>
   <main class="mx-auto max-w-[1180px] space-y-5 px-4 py-7 sm:px-7">
+    <RouterLink to="/" class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+      Başlangıç sayfası
+    </RouterLink>
     <header>
       <h1 class="text-[30px] sm:text-[36px]">Ders ve dönem yönetimi</h1>
       <p>Örnek ders kataloğu ve dönemler. Buradaki değişiklik bütün öğrencilerin planını etkiler.</p>
