@@ -1,12 +1,52 @@
 import { createRouter, createWebHistory } from "vue-router";
-import BaglantiSayfasi from "./BaglantiSayfasi.vue";
+import DanismanSayfasi from "./danisman/DanismanSayfasi.vue";
+import KullaniciSecimi from "./KullaniciSecimi.vue";
+import GecmisSayfasi from "./ogrenci/GecmisSayfasi.vue";
+import OgrenciDuzeni from "./ogrenci/OgrenciDuzeni.vue";
+import PanoSayfasi from "./ogrenci/PanoSayfasi.vue";
+import PlanSayfasi from "./ogrenci/PlanSayfasi.vue";
+import ProfilSayfasi from "./ogrenci/ProfilSayfasi.vue";
+import { rol } from "./oturum";
 import YonetimSayfasi from "./yonetim/YonetimSayfasi.vue";
+
+declare module "vue-router" {
+  interface RouteMeta {
+    baslik?: string;
+    /** Sayfayı yalnızca bu demo rol açabilir. */
+    rol?: "ogrenci" | "danisman";
+  }
+}
 
 export const yonlendirme = createRouter({
   history: createWebHistory(),
+  scrollBehavior: (_hedef, _onceki, konum) => konum ?? { top: 0 },
   routes: [
-    { path: "/", component: BaglantiSayfasi },
-    { path: "/yonetim", component: YonetimSayfasi },
+    { path: "/", component: KullaniciSecimi, meta: { baslik: "Kullanıcı seçimi" } },
+    {
+      path: "/ogrenci",
+      component: OgrenciDuzeni,
+      meta: { rol: "ogrenci" },
+      redirect: "/pano",
+      children: [
+        { path: "/pano", component: PanoSayfasi, meta: { baslik: "Pano" } },
+        { path: "/gecmis", component: GecmisSayfasi, meta: { baslik: "Akademik geçmiş" } },
+        { path: "/plan", component: PlanSayfasi, meta: { baslik: "Dönem planı" } },
+        { path: "/profil", component: ProfilSayfasi, meta: { baslik: "Akademik profil" } },
+      ],
+    },
+    {
+      path: "/danisman/:ogrenciId(\\d+)?",
+      component: DanismanSayfasi,
+      meta: { baslik: "Danışman görünümü", rol: "danisman" },
+    },
+    { path: "/yonetim", component: YonetimSayfasi, meta: { baslik: "Ders ve dönem yönetimi" } },
     { path: "/:yol(.*)*", redirect: "/" },
   ],
+});
+
+yonlendirme.beforeEach((hedef) => (hedef.meta.rol && hedef.meta.rol !== rol.value ? "/" : true));
+yonlendirme.afterEach((hedef, _onceki, engel) => {
+  // Kullanıcı sayfada kalmayı seçtiyse başlık da değişmez.
+  if (engel) return;
+  document.title = `${hedef.meta.baslik ?? "Başlangıç"} · Ders Planlama`;
 });
