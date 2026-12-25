@@ -2,7 +2,7 @@
 
 **Görev:** P3-06 · [#7](https://github.com/C1H4N/YG-Proje3-Grup1/issues/7)
 **Hazırlayan:** Selin Özbay (Dokümantasyon / Sunum)
-**Sürüm:** v1.1 · 1. hafta (dönem planına haftalık pano eklendi)
+**Sürüm:** v1.2 · 2. hafta (4. bölümdeki kararlar kesinleşti)
 
 Bu belge uygulamanın ekranlarını, ekranlar arası geçişleri ve uyarıların yerini gösterir. Ekranlar #10, #15 ve #16'da buna göre kodlanır. Senaryolar [P3-01](p3-01-paydaslar-ve-senaryolar.md)'den, örnek dersler ve kurallar [P3-03](p3-03-akademik-kurallar.md)'ten, AI metinleri [P3-11](p3-11-ai-tasarimi.md)'den alındı. Bütün kişiler hayalidir.
 
@@ -70,11 +70,11 @@ flowchart TD
 
 Hata, uyarı ve kararlar yalnızca renkle değil, yazıyla da ayrılır (NFR-01.2). Düğmeler en az 44 piksel yüksektir.
 
-## 4. Karar bekleyen noktalar
+## 4. Alınan kararlar
 
-Ekranlar aşağıdaki önerilere göre çizildi. P3-01 ve P3-02'de açık yazmadıkları için Elanur'un onayı gerekiyor.
+Üçü de kabul edildi ve [P3-02](p3-02-gereksinimler.md)'ye FR-04.1, FR-07.4 ve FR-07.5 olarak yazıldı.
 
-| No | Soru | Öneri | Gerekçe |
+| No | Soru | Karar | Gerekçe |
 | --- | --- | --- | --- |
 | 1 | Kural hatası olan plan kaydedilebilir mi? | Evet, "Kurala uymuyor" işaretiyle | Öğrenci yarım kalan planını kaybetmez, danışman da hatayı görür (UH-06) |
 | 2 | Kural ihlali olan öneri kabul edilebilir mi? | Hayır, "Kabul et" kapalıdır; düzenlenir ya da reddedilir | İhlalli öneri plana doğrudan girmez (NFR-04.1) |

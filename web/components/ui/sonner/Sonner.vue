@@ -19,6 +19,7 @@ const props = defineProps<ToasterProps>()
       '--border-radius': '12px',
     }"
     v-bind="props"
+    :toast-options="{ class: 'text-base!' }"
   >
     <template #success-icon>
       <CircleCheckIcon class="size-4" />

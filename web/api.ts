@@ -1,4 +1,5 @@
 // Sunucu uçlarını çağıran tek yer. Uçlar ve hata biçimi: docs/p3-08-api.md
+import { demoKullanici } from "./oturum";
 
 export class ApiHatasi extends Error {
   /** 0: sunucuya hiç ulaşılamadı */
@@ -14,11 +15,15 @@ export class ApiHatasi extends Error {
 }
 
 export async function api<T>(adres: string, yontem = "GET", govde?: unknown): Promise<T> {
+  const basliklar: Record<string, string> = {};
+  if (govde !== undefined) basliklar["Content-Type"] = "application/json";
+  if (demoKullanici.value) basliklar["X-Demo-Kullanici"] = demoKullanici.value;
+
   let yanit: Response;
   try {
     yanit = await fetch(`/api${adres}`, {
       method: yontem,
-      headers: govde === undefined ? {} : { "Content-Type": "application/json" },
+      headers: basliklar,
       body: govde === undefined ? undefined : JSON.stringify(govde),
     });
   } catch {

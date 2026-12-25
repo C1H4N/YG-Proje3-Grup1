@@ -1,0 +1,73 @@
+import { expect, test } from "vitest";
+import { dersAra } from "../web/ders-arama.js";
+import { tamamlananOzeti } from "../web/ogrenci/gecmis.js";
+import { gunuYerlestir, saatAraligi } from "../web/plan/pano-yerlesimi.js";
+
+const ders = (kod: string, gun: string | null, baslangic: string | null = null, bitis: string | null = null) => ({
+  kod,
+  gun,
+  baslangic,
+  bitis,
+});
+const ozet = (dersler: ReturnType<typeof ders>[], gun = "SAL") =>
+  gunuYerlestir(dersler, gun).map((yer) => [yer.ders.kod, yer.sutun, yer.sutunSayisi]);
+
+test("çakışan dersler yan yana, çakışmayanlar tam genişlikte durur (KR-06)", () => {
+  const dersler = [
+    ders("YAZ202", "SAL", "10:00", "12:00"),
+    ders("YAZ201", "SAL", "09:00", "12:00"),
+    ders("SEC302", "SAL", "13:00", "15:00"),
+    ders("VER201", "CAR", "09:00", "12:00"),
+    ders("BIT401", null),
+  ];
+  expect(ozet(dersler)).toEqual([
+    ["YAZ201", 0, 2],
+    ["YAZ202", 1, 2],
+    ["SEC302", 0, 1],
+  ]);
+  expect(ozet(dersler, "PZT")).toEqual([]);
+});
+
+test("biri biterken başlayan ders çakışmış sayılmaz, boşalan sütun yeniden kullanılır", () => {
+  expect(ozet([ders("A", "SAL", "09:00", "10:00"), ders("B", "SAL", "10:00", "11:00")])).toEqual([
+    ["A", 0, 1],
+    ["B", 0, 1],
+  ]);
+  expect(
+    ozet([ders("A", "SAL", "09:00", "10:00"), ders("B", "SAL", "09:30", "12:00"), ders("C", "SAL", "10:00", "11:00")]),
+  ).toEqual([
+    ["A", 0, 2],
+    ["B", 1, 2],
+    ["C", 0, 2],
+  ]);
+});
+
+test("pano en az 09-16 arasını gösterir, gerekirse genişler", () => {
+  expect(saatAraligi([ders("BIT401", null)])).toEqual({ ilk: 9, son: 16 });
+  expect(saatAraligi([ders("A", "PZT", "08:30", "10:00"), ders("B", "CUM", "17:00", "18:15")])).toEqual({ ilk: 8, son: 19 });
+});
+
+test("ders araması büyük harf ve Türkçe karakter farkına bakmaz", () => {
+  const dersler = [
+    { kod: "YAZ204", ad: "İşletim Sistemleri" },
+    { kod: "IST201", ad: "Olasılık ve İstatistik" },
+  ];
+  const ara = (metin: string) => dersAra(dersler, metin).map(({ kod }) => kod);
+  expect(ara("isletim")).toEqual(["YAZ204"]);
+  expect(ara(" OLASILIK ")).toEqual(["IST201"]);
+  expect(ara("ist201")).toEqual(["IST201"]);
+  expect(ara("")).toHaveLength(2);
+  expect(ara("fizik")).toEqual([]);
+});
+
+test("tamamlanan AKTS yalnızca geçilen dersleri, tekrar alınanı bir kez sayar (FR-03.2)", () => {
+  const kayit = (ders_kodu: string, akts: number, durum: string) => ({ ders_kodu, akts, durum });
+  const ozeti = tamamlananOzeti([
+    kayit("YAZ101", 6, "tamamlandi"),
+    kayit("YAZ101", 6, "tamamlandi"),
+    kayit("MAT101", 6, "basarisiz"),
+    kayit("TEM101", 4, "tamamlandi"),
+    kayit("YAZ102", 6, "devam_ediyor"),
+  ]);
+  expect(ozeti).toMatchObject({ akts: 10, dersSayisi: 2 });
+});

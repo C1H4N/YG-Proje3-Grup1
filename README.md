@@ -8,7 +8,7 @@ Bu web uygulamasında öğrenci aldığı dersleri, akademik hedeflerini ve dön
 
 ## Durum
 
-Analiz ve tasarım sürüyor. Teknoloji yığını seçildi ([KK-07](docs/karar-kaydi.md)) ve uygulama iskeleti kuruldu.
+Analiz ve tasarım tamamlandı. Öğrenci profili, akademik geçmiş, dönem planı, kural denetimi ve danışman görünümü çalışıyor. Sırada yapay zekâ önerisi var.
 
 - Görevler: [Issues](https://github.com/C1H4N/YG-Proje3-Grup1/issues) · [Görev panosu](https://github.com/users/C1H4N/projects/3) · [Kilometre taşları](https://github.com/C1H4N/YG-Proje3-Grup1/milestones)
 - Kapsam: [MVP](docs/mvp.md)
@@ -109,7 +109,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | `server/kurallar/` | Kural doğrulayıcı (KR-01–KR-08) | #11 |
 | `server/oneri/` | Öneri geçmişi ve kullanıcı kararı | #16 |
 | `server/ai/` | AI öneri servisi (eklenecek) | #14 |
-| `web/` | Vue ekranları; ortak bileşenler `components/`, ders ve dönem yönetimi `yonetim/` altında | #9, #10, #15, #16 |
+| `web/` | Vue ekranları; ortak bileşenler `components/`, öğrenci ekranları `ogrenci/`, dönem planı `plan/`, danışman `danisman/`, ders ve dönem yönetimi `yonetim/` altında | #9, #10, #15, #16 |
 | `tests/` | Testler | Herkes |
 
 **Şema değişikliği:** `server/db/migrations/` altına sıradaki numarayla yeni dosya eklenir (`001_sema.sql`, `002_oneri_gecmisi.sql`). `main`'e girmiş bir dosya sonradan değiştirilmez. Bütün tablolar `STRICT` tanımlanır.
@@ -125,12 +125,12 @@ Uygulama http://localhost:5173 adresinde açılır.
 | [Gereksinimler](docs/p3-02-gereksinimler.md) | FR/NFR ve kabul kriterleri | #2 | Elanur |
 | [Akademik kurallar](docs/p3-03-akademik-kurallar.md) | Örnek akademik kurallar ve test veri seti | #3 | Elanur |
 | [ER diyagramı ve veri sözlüğü](docs/p3-04-er-ve-veri-sozlugu.md) | ER diyagramı, ilişkiler, veri sözlüğü, tasarım kararları | #4 | Sena |
-| `docs/p3-06-wireframe.md` | Wireframe ve ekran akışı | #7 | Selin |
+| [Wireframe](docs/p3-06-wireframe.md) | Wireframe ve ekran akışı | #7 | Selin |
 | [API](docs/p3-08-api.md) | Servis uçları | #9 | Cihan |
 | [AI tasarımı](docs/p3-11-ai-tasarimi.md) | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
 | `docs/p3-12-erken-test-raporu.md` | Erken test sonuçları | #13 | Sena |
 | `docs/p3-16-celiski-testleri.md` | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
-| `docs/p3-17-ai-vaka-seti.md` | AI değerlendirme vakaları | #18 | Sena |
+| [AI vaka seti](docs/p3-17-ai-vaka-seti.md) | AI değerlendirme vakaları | #18 | Sena |
 | `docs/p3-18-ai-akisi.md` | AI teknik akışı ve sınırlamaları | #19 | Selin |
 | `docs/p3-19-kabul-testi-matrisi.md` | FR/AC/test eşleştirmesi | #20 | Sena |
 | `docs/p3-20-guvenlik-gizlilik-kontrolu.md` | Güvenlik ve gizlilik kontrol listesi | #21 | Sena |
