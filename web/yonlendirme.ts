@@ -6,7 +6,7 @@ import OgrenciDuzeni from "./ogrenci/OgrenciDuzeni.vue";
 import PanoSayfasi from "./ogrenci/PanoSayfasi.vue";
 import PlanSayfasi from "./ogrenci/PlanSayfasi.vue";
 import ProfilSayfasi from "./ogrenci/ProfilSayfasi.vue";
-import { rol } from "./oturum";
+import { kullaniciBirak, rol } from "./oturum";
 import YonetimSayfasi from "./yonetim/YonetimSayfasi.vue";
 
 declare module "vue-router" {
@@ -48,5 +48,7 @@ yonlendirme.beforeEach((hedef) => (hedef.meta.rol && hedef.meta.rol !== rol.valu
 yonlendirme.afterEach((hedef, _onceki, engel) => {
   // Kullanıcı sayfada kalmayı seçtiyse başlık da değişmez.
   if (engel) return;
+  // Seçim, başlangıç sayfasına varınca silinir; daha önce silinirse planda kalan öğrenci kaydedemez.
+  if (hedef.path === "/") kullaniciBirak();
   document.title = `${hedef.meta.baslik ?? "Başlangıç"} · Ders Planlama`;
 });

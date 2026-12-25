@@ -130,7 +130,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | [AI tasarımı](docs/p3-11-ai-tasarimi.md) | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
 | `docs/p3-12-erken-test-raporu.md` | Erken test sonuçları | #13 | Sena |
 | `docs/p3-16-celiski-testleri.md` | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
-| `docs/p3-17-ai-vaka-seti.md` | AI değerlendirme vakaları | #18 | Sena |
+| [AI vaka seti](docs/p3-17-ai-vaka-seti.md) | AI değerlendirme vakaları | #18 | Sena |
 | `docs/p3-18-ai-akisi.md` | AI teknik akışı ve sınırlamaları | #19 | Selin |
 | `docs/p3-19-kabul-testi-matrisi.md` | FR/AC/test eşleştirmesi | #20 | Sena |
 | `docs/p3-20-guvenlik-gizlilik-kontrolu.md` | Güvenlik ve gizlilik kontrol listesi | #21 | Sena |
