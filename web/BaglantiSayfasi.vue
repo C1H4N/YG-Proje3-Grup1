@@ -17,8 +17,11 @@ onMounted(async () => {
 </script>
 
 <template>
-  <main>
-    <h1>Akademik Danışmanlık ve Ders Planlama</h1>
+  <main class="mx-auto max-w-[1180px] space-y-3 px-4 py-7 sm:px-7">
+    <h1 class="text-[30px] sm:text-[36px]">Akademik Danışmanlık ve Ders Planlama</h1>
     <p role="status">{{ durum }}</p>
+    <RouterLink to="/yonetim" class="font-semibold text-accent-foreground underline underline-offset-4">
+      Ders ve dönem yönetimi
+    </RouterLink>
   </main>
 </template>
