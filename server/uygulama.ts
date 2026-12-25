@@ -1,7 +1,13 @@
 import express, { type ErrorRequestHandler, type Express } from "express";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { dersKaydiRotasi } from "./api/ders-kayitlari.js";
+import { dersRotasi } from "./api/dersler.js";
+import { donemRotasi } from "./api/donemler.js";
+import { ApiHatasi } from "./api/istek.js";
+import { ogrenciRotasi } from "./api/ogrenciler.js";
 import { oneriRotasi } from "./api/oneriler.js";
+import { planRotasi } from "./api/planlar.js";
 import { saglikRotasi } from "./api/saglik.js";
 import type { VeriTabani } from "./db/baglanti.js";
 
@@ -10,6 +16,10 @@ const WEB_CIKTISI = join(import.meta.dirname, "..", "dist");
 // Ayrıntı yalnızca sunucu günlüğüne yazılır; istemciye yığın izi ya da iç bilgi gitmez.
 const hataYakala: ErrorRequestHandler = (hata, _istek, yanit, sonraki) => {
   if (yanit.headersSent) return sonraki(hata);
+  if (hata instanceof ApiHatasi) {
+    yanit.status(hata.status).json({ hata: hata.message, alanlar: hata.alanlar });
+    return;
+  }
   const kod = typeof hata?.status === "number" ? hata.status : 500;
   if (kod >= 500) console.error(hata);
   yanit.status(kod).json({ hata: kod >= 500 ? "Beklenmeyen bir hata oluştu." : "İstek geçersiz." });
@@ -21,6 +31,11 @@ export function uygulamaOlustur(db: VeriTabani): Express {
   uygulama.use(express.json());
 
   uygulama.use("/api", saglikRotasi(db));
+  uygulama.use("/api", ogrenciRotasi(db));
+  uygulama.use("/api", dersRotasi(db));
+  uygulama.use("/api", donemRotasi(db));
+  uygulama.use("/api", dersKaydiRotasi(db));
+  uygulama.use("/api", planRotasi(db));
   uygulama.use("/api", oneriRotasi(db));
   uygulama.use("/api", (_istek, yanit) => {
     yanit.status(404).json({ hata: "Uç bulunamadı." });
