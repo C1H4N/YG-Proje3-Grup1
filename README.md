@@ -8,7 +8,7 @@ Bu web uygulamasında öğrenci aldığı dersleri, akademik hedeflerini ve dön
 
 ## Durum
 
-Analiz ve tasarım tamamlandı. Öğrenci profili, akademik geçmiş, dönem planı, kural denetimi, danışman görünümü ve öneri ekranı çalışıyor. Yapay zekâ servisi API anahtarıyla denenecek.
+Analiz ve tasarım tamamlandı. Öğrenci profili, akademik geçmiş, dönem planı, kural denetimi, danışman görünümü ve öneri ekranı çalışıyor. Yapay zekâ servisi gerçek modelle denendi.
 
 - Görevler: [Issues](https://github.com/C1H4N/YG-Proje3-Grup1/issues) · [Görev panosu](https://github.com/users/C1H4N/projects/3) · [Kilometre taşları](https://github.com/C1H4N/YG-Proje3-Grup1/milestones)
 - Kapsam: [MVP](docs/mvp.md)
@@ -131,6 +131,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | [API](docs/p3-08-api.md) | Servis uçları | #9 | Cihan |
 | [AI tasarımı](docs/p3-11-ai-tasarimi.md) | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
 | `docs/p3-12-erken-test-raporu.md` | Erken test sonuçları | #13 | Sena |
+| [Gerçek AI denemesi](docs/p3-13-gercek-ai-denemesi.md) | Gerçek modelle ilk sonuçlar, örnek istek ve yanıt | #14 | Cihan |
 | `docs/p3-16-celiski-testleri.md` | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
 | [AI vaka seti](docs/p3-17-ai-vaka-seti.md) | AI değerlendirme vakaları | #18 | Sena |
 | `docs/p3-18-ai-akisi.md` | AI teknik akışı ve sınırlamaları | #19 | Selin |
