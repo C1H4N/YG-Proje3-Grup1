@@ -2,7 +2,7 @@
 
 **Görev:** P3-12 · [#13](https://github.com/C1H4N/YG-Proje3-Grup1/issues/13)
 **Hazırlayan:** Sena Çakmak (Test/Kalite)
-**Sürüm:** v1 taslak · 2. hafta
+**Sürüm:** v1.1 · 2. hafta (denemeler 29.12.2026'da projenin desteklediği Node.js sürümüyle tekrarlandı)
 
 Bu rapor veri tabanının, API'nin, ekranların ve kural doğrulayıcının birlikte çalışıp çalışmadığını gösterir.
 
@@ -10,7 +10,7 @@ Bu rapor veri tabanının, API'nin, ekranların ve kural doğrulayıcının birl
 
 | Bölüm | Deneme | Geçen |
 | --- | --- | --- |
-| API: ekleme, okuma, güncelleme, silme ve hatalı istekler | 42 | 42 |
+| API: ekleme, okuma, güncelleme, silme ve hatalı istekler | 48 | 48 |
 | Kural vakaları (P3-03, TV-01–TV-14) | 14 | 14 |
 | Ekranlar | 11 | 10 |
 
@@ -19,8 +19,8 @@ Bir kullanım kusuru bulundu (5. bölüm). Veri kaybı ya da çökme görülmedi
 ## 2. Nasıl denendi
 
 - **Kod:** `main`, `15f0c19`; üzerine #8'deki `seed.sql`
-- **Ortam:** Linux, Node.js 22, Chrome; 1280×900 ve 360×800 ekran
-- **Yöntem:** Uygulama temiz veri tabanıyla açıldı. API'ye gerçek HTTP istekleri gönderildi, ekranlar tarayıcıda betikle kullanıldı. Denemeleri Claude (yapay zekâ) çalıştırdı.
+- **Ortam:** Windows 11, Node.js 26.13, Chrome 156 tabanlı tarayıcı; 1280×900 ve 360×800 ekran
+- **Yöntem:** Uygulama temiz veri tabanıyla açıldı. API'ye gerçek HTTP istekleri gönderildi, ekranlar tarayıcıda betikle kullanıldı. Denemeleri Claude (yapay zekâ) çalıştırdı. Ekran görüntüleri 25.12.2026'daki ilk denemedendir; ekran sonuçları ikisinde de aynı çıktı.
 - Projenin kendi 170 testi, lint, tip kontrolü ve derleme de geçti.
 
 ## 3. API sonuçları
