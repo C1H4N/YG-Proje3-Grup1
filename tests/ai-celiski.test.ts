@@ -105,14 +105,14 @@ describe("öneri ile kayıtlı plan çelişirse", () => {
     expect([dogrulama.gecerli, kurallar(dogrulama.hatalar)]).toEqual([false, ["KR-06"]]);
   });
 
-  // HATA-02 (#48): kusur düzelince `test.fails` testi kırar; o zaman `.fails` silinir.
-  test.fails("Ç-11 plandaki dersle çakışan öneri işaretlenir (KR-06)", async () => {
+  // HATA-02 (#48)
+  test("Ç-11 plandaki dersle çakışan öneri işaretlenir (KR-06)", async () => {
     const ada = ogrenciOl("STD-01", oneren("YAZ201"));
     await ada.planYaz("YAZ202");
     expect((await ada.iste()).body.durum).toBe("kural_ihlali");
   });
 
-  test.fails("Ç-12 planla birlikte 30 AKTS'yi aşan öneri işaretlenir (KR-03)", async () => {
+  test("Ç-12 planla birlikte 30 AKTS'yi aşan öneri işaretlenir (KR-03)", async () => {
     const ege = ogrenciOl("STD-03", oneren("YAZ101"));
     await ege.planYaz("YAZ301", "YAZ302", "YAZ303", "SEC301", "SEC302");
     expect((await ege.iste()).body.durum).toBe("kural_ihlali");
@@ -205,8 +205,8 @@ describe("bozuk ya da şemaya uymayan çıktı (FR-09)", () => {
     await elleDevamEt(ada);
   });
 
-  // HATA-03 (#49): AI'ya özgü mesaj ve hata kodu yerine genel 500 dönüyor.
-  test.fails.each(BOZUK_ZARFLAR)("%s: AI hata kodu ve mesajı döner", async (_ad, govde, status) => {
+  // HATA-03 (#49)
+  test.each(BOZUK_ZARFLAR)("%s: AI hata kodu ve mesajı döner", async (_ad, govde, status) => {
     const { body } = await ogrenciOl("STD-01", govdeli(govde, status)).iste();
     expect(body.hata_kodu).toMatch(/^AI_/);
   });
