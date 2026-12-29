@@ -93,6 +93,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | `npm run dev` | Sunucuyu ve ekranları birlikte başlatır; kod değişince yeniler |
 | `npm run db:sifirla` | **Yerel veri tabanını siler**, migration'larla yeniden kurar ve örnek veriyi yükler |
 | `npm test` | Testleri çalıştırır |
+| `npm run ai:dene -- STD-01` | Örnek öğrenci için gerçek AI servisine bir istek gönderir, girdi ve yanıtı yazar. `AI_API_KEY` gerekir |
 | `npm run kontrol` | PR'da çalışan kontrollerin aynısı: lint, tip kontrolü, testler, derleme |
 | `npm run build` ve `npm start` | Ekranları derler ve hepsini http://localhost:3000 adresinden yayınlar |
 
@@ -108,7 +109,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | `server/db/` | Veri tabanı bağlantısı, `migrations/` altında şema, `seed.sql` | #8 |
 | `server/kurallar/` | Kural doğrulayıcı (KR-01–KR-08) | #11 |
 | `server/oneri/` | Öneri geçmişi ve kullanıcı kararı | #16 |
-| `server/ai/` | AI öneri servisi (eklenecek) | #14 |
+| `server/ai/` | AI öneri servisi: girdi, Gemini çağrısı, çıktı denetimi, hata akışı | #14 |
 | `web/` | Vue ekranları; ortak bileşenler `components/`, öğrenci ekranları `ogrenci/`, dönem planı `plan/`, danışman `danisman/`, ders ve dönem yönetimi `yonetim/` altında | #9, #10, #15, #16 |
 | `tests/` | Testler | Herkes |
 

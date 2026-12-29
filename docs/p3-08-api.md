@@ -2,7 +2,7 @@
 
 **Görev:** P3-08 · [#9](https://github.com/C1H4N/YG-Proje3-Grup1/issues/9)
 **Hazırlayan:** Muhammet Cihan Bayram (Lider, geliştirici görevi)
-**Sürüm:** v3 · 2. hafta (uçlar kodlandı, alan sınırları eklendi)
+**Sürüm:** v3.1 · 3. hafta (AI önerisi isteme ucu eklendi)
 
 Bu belge ekranların sunucudan ne istediğini ve sunucunun ne döndürdüğünü tanımlar. Kod `server/api/` klasöründe, testleri `tests/api.test.ts` dosyasındadır. Alan adları [ER belgesindeki](p3-04-er-ve-veri-sozlugu.md) sütun adlarıyla aynıdır (KK-07).
 
@@ -159,13 +159,25 @@ Eklerken `ders_kodu`, `donem_id`, `durum` ve `sonuc` gönderilir. `durum`: `tama
 - Kural hatası olan plan da kaydedilir; `gecerli: false` döner.
 - Katalogda olmayan ya da tekrarlanan ders kodu `PUT`'ta `400` döndürür, çünkü kaydedilemez. `dogrula` aynı durumda KR-01 ya da KR-04 bildirir.
 
+### AI önerisi isteme (FR-06, FR-09 · #14)
+
+| Yöntem | Adres | Ne yapar |
+| --- | --- | --- |
+| `POST` | `/api/ogrenciler/:id/oneriler` | Seçilen dönem için AI önerisi üretir, kurallara göre denetler ve geçmişe kaydeder. Planı değiştirmez |
+
+İstek: `{ "donem_id": 7 }`. Yanıt, [P3-11'deki](p3-11-ai-tasarimi.md) sarmalayıcıdır:
+
+- `durum`, kurala uygun öneride `dogrulandi`, aykırı öneride `kural_ihlali` olur. İkisi de `200` döner; ihlalde `kullanici_mesaji` doludur.
+- AI yanıt veremezse `hata_kodu` ve `kullanici_mesaji` döner: `AI_TIMEOUT` (`504`), `AI_UNAVAILABLE` ve `AI_CONFIG_MISSING` (`503`), `AI_QUOTA_EXCEEDED` (`429`), `AI_INVALID_SCHEMA` (`502`). Ortak `hata` alanı da aynı mesajı taşır.
+- Öğrenci dakikada en fazla 3 öneri isteyebilir ve ilk istek bitmeden ikincisini gönderemez. Aşılınca `AI_QUOTA_EXCEEDED` döner.
+- Süre sınırı 15 saniyedir. Otomatik yeniden deneme yoktur; böylece bir tıklama en fazla bir AI isteği harcar.
+
 ### Bu görevin dışındaki uçlar
 
-Adresler şimdiden ayrıldı; içeriklerini ilgili görev tanımlar.
+İçeriklerini ilgili görev tanımlar.
 
 | Adres | Görev |
 | --- | --- |
-| `POST /api/ogrenciler/:id/oneriler` | AI önerisi isteme (#14) |
 | `GET /api/ogrenciler/:id/oneriler` | Öneri geçmişi (#16) |
 | `PUT /api/ogrenciler/:id/oneriler/:oneri_id/karar` | Kabul, ret ya da düzenleme kararı (#16) |
 
