@@ -97,6 +97,7 @@ Uygulama http://localhost:5173 adresinde beş örnek öğrenciyle açılır. Dur
 | `npm run db:sifirla` | **Yerel veri tabanını siler**, migration'larla yeniden kurar ve örnek veriyi yükler |
 | `npm test` | Testleri çalıştırır |
 | `npm run ai:dene -- STD-01` | Örnek öğrenci için gerçek AI servisine bir istek gönderir, girdi ve yanıtı yazar. `AI_API_KEY` gerekir |
+| `npm run ai:vakalar` | [Değerlendirme vakalarını](docs/p3-17-ai-vaka-seti.md) gerçek AI servisiyle çalıştırır. Kayıtlı yanıtları değiştirmez, yalnızca eksikleri tamamlar. `AI_API_KEY` gerekir |
 | `npm run kontrol` | PR'da çalışan kontrollerin aynısı: lint, tip kontrolü, testler, derleme |
 | `npm run build` ve `npm start` | Ekranları derler ve hepsini http://localhost:3000 adresinden yayınlar |
 
