@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Öğrenci ekranlarının ortak çerçevesi. Menü masaüstünde üstte, mobilde altta durur.
-import { CalendarDays, History, LayoutDashboard } from "@lucide/vue";
+import { CalendarDays, History, LayoutDashboard, Sparkles } from "@lucide/vue";
 import { useRouter } from "vue-router";
 import { api, ApiHatasi } from "@/api";
 import UstBar from "@/components/UstBar.vue";
@@ -13,6 +13,7 @@ const MENU = [
   { ad: "Pano", adres: "/pano", ikon: LayoutDashboard },
   { ad: "Geçmiş", adres: "/gecmis", ikon: History },
   { ad: "Plan", adres: "/plan", ikon: CalendarDays },
+  { ad: "Öneriler", adres: "/oneriler", ikon: Sparkles },
 ];
 
 const yonlendirme = useRouter();
@@ -65,7 +66,7 @@ const { veri: ogrenci, hata, yenile } = veriGetir(async () => {
 
     <nav
       aria-label="Alt menü"
-      class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
+      class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <RouterLink
         v-for="{ ad, adres, ikon } in MENU"
