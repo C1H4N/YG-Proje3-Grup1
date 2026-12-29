@@ -12,6 +12,7 @@
     "build": "vite build",
     "start": "tsx server/index.ts",
     "db:sifirla": "tsx server/db/sifirla.ts",
+    "ai:dene": "tsx server/ai/dene.ts",
     "tip": "tsc --noEmit && vue-tsc --noEmit -p web",
     "lint": "eslint .",
     "test": "vitest run",

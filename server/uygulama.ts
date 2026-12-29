@@ -1,11 +1,13 @@
 import express, { type ErrorRequestHandler, type Express } from "express";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import type { AiSaglayici } from "./ai/gemini.js";
 import { dersKaydiRotasi } from "./api/ders-kayitlari.js";
 import { dersRotasi } from "./api/dersler.js";
 import { donemRotasi } from "./api/donemler.js";
 import { ApiHatasi } from "./api/istek.js";
 import { ogrenciRotasi } from "./api/ogrenciler.js";
+import { oneriIstemeRotasi } from "./api/oneri-iste.js";
 import { oneriRotasi } from "./api/oneriler.js";
 import { planRotasi } from "./api/planlar.js";
 import { saglikRotasi } from "./api/saglik.js";
@@ -25,7 +27,8 @@ const hataYakala: ErrorRequestHandler = (hata, _istek, yanit, sonraki) => {
   yanit.status(kod).json({ hata: kod >= 500 ? "Beklenmeyen bir hata oluştu." : "İstek geçersiz." });
 };
 
-export function uygulamaOlustur(db: VeriTabani): Express {
+/** `ai` verilmezse öneri isteme kapalıdır; böylece testler gerçek servise hiç istek göndermez. */
+export function uygulamaOlustur(db: VeriTabani, ai: AiSaglayici | null = null): Express {
   const uygulama = express();
   uygulama.disable("x-powered-by");
   uygulama.use(express.json());
@@ -37,6 +40,7 @@ export function uygulamaOlustur(db: VeriTabani): Express {
   uygulama.use("/api", dersKaydiRotasi(db));
   uygulama.use("/api", planRotasi(db));
   uygulama.use("/api", oneriRotasi(db));
+  uygulama.use("/api", oneriIstemeRotasi(db, ai));
   uygulama.use("/api", (_istek, yanit) => {
     yanit.status(404).json({ hata: "Uç bulunamadı." });
   });
