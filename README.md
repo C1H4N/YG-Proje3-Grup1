@@ -134,7 +134,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | [Gerçek AI denemesi](docs/p3-13-gercek-ai-denemesi.md) | Gerçek modelle ilk sonuçlar, örnek istek ve yanıt | #14 | Cihan |
 | `docs/p3-16-celiski-testleri.md` | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
 | [AI vaka seti](docs/p3-17-ai-vaka-seti.md) | AI değerlendirme vakaları | #18 | Sena |
-| `docs/p3-18-ai-akisi.md` | AI teknik akışı ve sınırlamaları | #19 | Selin |
+| [AI teknik akışı](docs/p3-18-ai-akisi.md) | AI teknik akışı ve sınırlamaları | #19 | Selin |
 | `docs/p3-19-kabul-testi-matrisi.md` | FR/AC/test eşleştirmesi | #20 | Sena |
 | `docs/p3-20-guvenlik-gizlilik-kontrolu.md` | Güvenlik ve gizlilik kontrol listesi | #21 | Sena |
 | `docs/kullanim-kilavuzu.md` | Kullanıcı kılavuzu ve AI sınırlamaları | #22 | Selin |
