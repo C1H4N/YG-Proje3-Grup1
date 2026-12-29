@@ -1,5 +1,9 @@
 import type { VeriTabani } from "../db/baglanti.js";
 import { MAKSIMUM_DONEM_AKTS, MIN_ONERILEN_DONEM_AKTS } from "../kurallar/dogrulayici.js";
+import { planiDenetle } from "../kurallar/plan-denetimi.js";
+
+/** Dersin bu öğrenci için durumu. AI bunu kendisi çıkarmaz; kural doğrulayıcı hesaplar. */
+export type DersDurumu = "alinabilir" | "on_kosulu_eksik" | "tamamlandi" | "planda" | "plandaki_dersle_cakisiyor";
 
 /** AI'ya gönderilen bütün alanlar. Yeni alan eklemek için önce docs/p3-11-ai-tasarimi.md değişmelidir. */
 export interface AiGirdisi {
@@ -15,11 +19,17 @@ export interface AiGirdisi {
     onkosul_kodlari: string[];
     zaman_slotu: string | null;
     etiketler: string[];
+    durum: DersDurumu;
+    /** Saati bu dersle çakışan, alınabilir dersler. İkisi birlikte önerilmemelidir. */
+    birlikte_alinamaz: string[];
   }[];
   plan_kisitlari: {
     maksimum_akts: number;
     min_onerilen_akts: number;
     mevcut_secili_ders_kodlari: string[];
+    /** Plandaki derslerin AKTS toplamı ve üst sınıra kalan AKTS */
+    plandaki_akts: number;
+    kalan_akts: number;
     dil: "tr";
   };
 }
@@ -77,6 +87,22 @@ export function aiGirdisiOlustur(db: VeriTabani, ogrenciId: number, donemId: num
     etiketler: string;
   }[];
 
+  // Durumlar aynı kural doğrulayıcıyla hesaplanır; böylece AI'nın gördüğü bilgi ile denetim çelişmez.
+  const bulgular = (kodlar: string[]) => {
+    const sonuc = planiDenetle(db, ogrenciId, donemId, kodlar)!;
+    return { akts: sonuc.toplam_akts, kurallar: new Set([...sonuc.hatalar, ...sonuc.uyarilar].map((b) => b.kural_id)) };
+  };
+  const durumBul = (kod: string): DersDurumu => {
+    if (secili.includes(kod)) return "planda";
+    const { kurallar } = bulgular([kod]);
+    if (kurallar.has("KR-05")) return "tamamlandi";
+    if (kurallar.has("KR-02")) return "on_kosulu_eksik";
+    return secili.some((planli) => bulgular([planli, kod]).kurallar.has("KR-06")) ? "plandaki_dersle_cakisiyor" : "alinabilir";
+  };
+  const durumlar = new Map(katalog.map(({ kod }) => [kod, durumBul(kod)]));
+  const alinabilirler = katalog.map(({ kod }) => kod).filter((kod) => durumlar.get(kod) === "alinabilir");
+  const plandakiAkts = bulgular(secili).akts;
+
   return {
     hedef: ogrenci.hedef,
     seviye: `${ogrenci.seviye}. sınıf`,
@@ -90,11 +116,18 @@ export function aiGirdisiOlustur(db: VeriTabani, ogrenciId: number, donemId: num
       onkosul_kodlari: JSON.parse(ders.onkosullar),
       zaman_slotu: ders.zaman_slotu,
       etiketler: [ders.kategori, ...JSON.parse(ders.etiketler)],
+      durum: durumlar.get(ders.kod)!,
+      birlikte_alinamaz:
+        durumlar.get(ders.kod) === "alinabilir"
+          ? alinabilirler.filter((kod) => kod !== ders.kod && bulgular([ders.kod, kod]).kurallar.has("KR-06"))
+          : [],
     })),
     plan_kisitlari: {
       maksimum_akts: MAKSIMUM_DONEM_AKTS,
       min_onerilen_akts: MIN_ONERILEN_DONEM_AKTS,
       mevcut_secili_ders_kodlari: secili,
+      plandaki_akts: plandakiAkts,
+      kalan_akts: Math.max(0, MAKSIMUM_DONEM_AKTS - plandakiAkts),
       dil: "tr",
     },
   };

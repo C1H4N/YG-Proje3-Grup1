@@ -90,8 +90,30 @@ describe("girdi (NFR-03)", () => {
       maksimum_akts: 30,
       min_onerilen_akts: 15,
       mevcut_secili_ders_kodlari: ["YAZ202"],
+      plandaki_akts: 5,
+      kalan_akts: 25,
       dil: "tr",
     });
+  });
+
+  test("derslerin durumu ve çakışmaları kural doğrulayıcıdan gelir", () => {
+    const durumlar = (ogrenci: string) => {
+      const { izinli_ders_katalogu } = aiGirdisiOlustur(db, idBul(db, "ogrenci", ogrenci), guz)!;
+      return Object.fromEntries(izinli_ders_katalogu.map((ders) => [ders.kod, [ders.durum, ...ders.birlikte_alinamaz]]));
+    };
+    expect(durumlar("STD-01")).toMatchObject({
+      YAZ101: ["tamamlandi"],
+      YAZ201: ["alinabilir", "YAZ202"],
+      YAZ202: ["alinabilir", "YAZ201"],
+      VER201: ["alinabilir"],
+      YAZ301: ["on_kosulu_eksik"],
+    });
+    // Irmak YAZ102'den kaldığı için VER201'i alamaz, ama IST201 açıktır (P3-17, V-04).
+    expect(durumlar("STD-04")).toMatchObject({ IST201: ["alinabilir"], YAZ203: ["alinabilir"], VER201: ["on_kosulu_eksik"] });
+
+    db.prepare("INSERT INTO donem_plani (id, ogrenci_id, donem_id) VALUES (1, ?, ?)").run(ada, guz);
+    db.prepare("INSERT INTO donem_plani_detay VALUES (1, ?)").run(idBul(db, "ders", "YAZ202"));
+    expect(durumlar("STD-01")).toMatchObject({ YAZ202: ["planda"], YAZ201: ["plandaki_dersle_cakisiyor"], IST201: ["alinabilir"] });
   });
 });
 
