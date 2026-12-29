@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { dersAra } from "../web/ders-arama.js";
 import { tamamlananOzeti } from "../web/ogrenci/gecmis.js";
+import { dersBulgulari } from "../web/plan/ders-bulgulari.js";
 import { gunuYerlestir, saatAraligi } from "../web/plan/pano-yerlesimi.js";
 
 const ders = (kod: string, gun: string | null, baslangic: string | null = null, bitis: string | null = null) => ({
@@ -70,4 +71,20 @@ test("tamamlanan AKTS yalnızca geçilen dersleri, tekrar alınanı bir kez saya
     kayit("YAZ102", 6, "devam_ediyor"),
   ]);
   expect(ozeti).toMatchObject({ akts: 10, dersSayisi: 2 });
+});
+
+test("kural mesajı ilgili dersin satırında, AKTS aşımı yalnızca son eklenende gösterilir (#44)", () => {
+  const bulgu = (kural_id: string, ...ders_kodlari: string[]) => ({ kural_id, ders_kodlari, mesaj: kural_id });
+  const dogrulama = {
+    hatalar: [bulgu("KR-02", "YAZ301"), bulgu("KR-03", "YAZ101", "YAZ301", "VER201")],
+    uyarilar: [bulgu("KR-05", "YAZ101"), bulgu("KR-08", "YAZ101", "YAZ301", "VER201")],
+  };
+  const kurallar = (kod: string) => {
+    const { hatalar, uyarilar } = dersBulgulari(kod, ["YAZ101", "YAZ301", "VER201"], dogrulama);
+    return [...hatalar, ...uyarilar].map(({ kural_id }) => kural_id);
+  };
+  expect(kurallar("YAZ101")).toEqual(["KR-05"]);
+  expect(kurallar("YAZ301")).toEqual(["KR-02"]);
+  expect(kurallar("VER201")).toEqual(["KR-03"]);
+  expect(kurallar("SEC301")).toEqual([]);
 });
