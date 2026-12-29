@@ -2,7 +2,7 @@
 
 **Görev:** P3-17 · [#18](https://github.com/C1H4N/YG-Proje3-Grup1/issues/18)
 **Hazırlayan:** Sena Çakmak (Test/Kalite)
-**Sürüm:** v1 taslak · ölçütler ve vakalar yazıldı, AI henüz çalıştırılmadı
+**Sürüm:** v1 taslak · hata hâlleri denendi, gerçek AI henüz çalıştırılmadı
 
 Ölçütler AI çalıştırılmadan önce yazılmıştır. Sonuçlar görüldükten sonra ölçüt, beklenti ya da puan sınırı değiştirilmez. Değişmesi gerekirse nedeni 7. bölüme yazılır ve bütün vakalar yeniden çalıştırılır.
 
@@ -104,7 +104,7 @@ Bir durum ancak şu dört koşulun hepsi sağlanırsa geçer:
 
 ## 6. Sonuçlar
 
-Henüz çalıştırılmadı. Öneri servisi (#14) bekleniyor.
+Gerçek AI henüz çalıştırılmadı; API anahtarı bekleniyor. Vakalar `npm run ai:vakalar` komutuyla çalıştırılır. Komut Ö1, Ö2 ve Ö4'ü hesaplar, bütün yanıtları `docs/p3-17-sonuclar.json` dosyasına yazar. Ö3 ve V-06'nın Ö2'si elle puanlanır.
 
 **Çalıştırma bilgisi**
 
@@ -129,11 +129,13 @@ Henüz çalıştırılmadı. Öneri servisi (#14) bekleniyor.
 
 | No | Geçti mi | Not |
 | --- | --- | --- |
-| H-01 | | |
-| H-02 | | |
-| H-03 | | |
-| H-04 | | |
-| H-05 | | |
+| H-01 | Geçti | 504 döndü (`B-04`) |
+| H-02 | Geçti | 503 döndü (`B-02`) |
+| H-03 | Geçti | 429 döndü (`B-03`) |
+| H-04 | Geçti | 502 döndü (`S-01`–`S-14`). Servis zarfı bozuksa genel `500` dönüyor: HATA-03 |
+| H-05 | Geçti | 503 döndü (`B-01`) |
+
+Hata hâlleri 29 Aralık 2026'da `54acbdb` üzerinde sahte yanıtla denendi. Kanıt: [P3-16](p3-16-celiski-testleri.md) ve `tests/ai-celiski.test.ts`, `tests/ai-servisi.test.ts`. 2. koşulda yalnızca API'nin döndürdüğü mesaja bakıldı; mesajın ekranda görünüşü #15 bitince denenecek.
 
 ## 7. Ölçüt değişiklikleri
 
