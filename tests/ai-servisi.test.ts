@@ -178,6 +178,12 @@ describe("güvenli hata akışı (FR-09, AC-06)", () => {
       "AI_INVALID_SCHEMA",
       502,
     ],
+    ["yanıt gövdesi null", () => saglayici(sahteFetch(null)), "AI_INVALID_SCHEMA", 502],
+    ["hata gövdesi null", () => saglayici(sahteFetch(null, 503)), "AI_UNAVAILABLE", 503],
+    ["hata ayrıntısı liste değil", () => saglayici(sahteFetch({ error: { details: "x" } }, 503)), "AI_UNAVAILABLE", 503],
+    ["parçalar liste değil", () => saglayici(sahteFetch(geminiYaniti("", { content: { parts: {} } }))), "AI_INVALID_SCHEMA", 502],
+    ["parça null", () => saglayici(sahteFetch(geminiYaniti("", { content: { parts: [null] } }))), "AI_INVALID_SCHEMA", 502],
+    ["aday null", () => saglayici(sahteFetch({ candidates: [null] })), "AI_INVALID_SCHEMA", 502],
     ["engellenen istek", () => saglayici(sahteFetch({ promptFeedback: { blockReason: "SAFETY" } })), "AI_INVALID_SCHEMA", 502],
   ];
 
