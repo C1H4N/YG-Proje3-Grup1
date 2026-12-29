@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { dersAra } from "../web/ders-arama.js";
 import { tamamlananOzeti } from "../web/ogrenci/gecmis.js";
+import { eklenecekDersler, planaEkleAdresi } from "../web/oneri/plana-ekle.js";
 import { dersBulgulari } from "../web/plan/ders-bulgulari.js";
 import { gunuYerlestir, saatAraligi } from "../web/plan/pano-yerlesimi.js";
 
@@ -87,4 +88,14 @@ test("kural mesajı ilgili dersin satırında, AKTS aşımı yalnızca son eklen
   expect(kurallar("YAZ301")).toEqual(["KR-02"]);
   expect(kurallar("VER201")).toEqual(["KR-03"]);
   expect(kurallar("SEC301")).toEqual([]);
+});
+
+test("öneriden gelen dersler plana birer kez eklenir, plandaki ve katalog dışı ders atlanır (FR-07.5)", () => {
+  const katalog = [{ kod: "YAZ201" }, { kod: "VER201" }, { kod: "IST201" }];
+  const adres = planaEkleAdresi(["YAZ201", "YAZ999", "VER201", "VER201"]);
+  expect(adres).toBe("/plan?ekle=YAZ201,YAZ999,VER201,VER201");
+  const ekle = new URL(adres, "http://localhost").searchParams.get("ekle");
+  expect(eklenecekDersler(ekle, ["YAZ201"], katalog)).toEqual(["VER201"]);
+  expect(eklenecekDersler(undefined, [], katalog)).toEqual([]);
+  expect(eklenecekDersler(["YAZ201"], [], katalog)).toEqual([]);
 });

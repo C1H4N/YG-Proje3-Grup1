@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from "vue-router";
 import DanismanSayfasi from "./danisman/DanismanSayfasi.vue";
 import KullaniciSecimi from "./KullaniciSecimi.vue";
 import GecmisSayfasi from "./ogrenci/GecmisSayfasi.vue";
+import OneriIstemeSayfasi from "./oneri/OneriIstemeSayfasi.vue";
+import OneriSayfasi from "./oneri/OneriSayfasi.vue";
 import OgrenciDuzeni from "./ogrenci/OgrenciDuzeni.vue";
 import OnerilerSayfasi from "./ogrenci/OnerilerSayfasi.vue";
 import PanoSayfasi from "./ogrenci/PanoSayfasi.vue";
@@ -33,6 +35,8 @@ export const yonlendirme = createRouter({
         { path: "/gecmis", component: GecmisSayfasi, meta: { baslik: "Akademik geçmiş" } },
         { path: "/plan", component: PlanSayfasi, meta: { baslik: "Dönem planı" } },
         { path: "/oneriler", component: OnerilerSayfasi, meta: { baslik: "Öneri geçmişi" } },
+        { path: "/oneriler/yeni", component: OneriIstemeSayfasi, meta: { baslik: "AI ders önerisi" } },
+        { path: "/oneriler/:oneriId(\\d+)", component: OneriSayfasi, meta: { baslik: "AI ders önerisi" } },
         { path: "/profil", component: ProfilSayfasi, meta: { baslik: "Akademik profil" } },
       ],
     },

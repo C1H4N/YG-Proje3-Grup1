@@ -1,15 +1,16 @@
 <script setup lang="ts">
-// E5: dönem planı (FR-04, FR-05). "AI önerisi al" düğmesi #15 ile eklenecek.
+// E5: dönem planı (FR-04, FR-05). Öneriden gelen dersler adresteki `ekle` ile alınır (FR-07.5).
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { onBeforeRouteLeave } from "vue-router";
+import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { toast } from "vue-sonner";
 import { api, hataMesaji } from "@/api";
 import AyrilmaOnayi from "@/components/AyrilmaOnayi.vue";
 import YuklemeDurumu from "@/components/YuklemeDurumu.vue";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import AktifDonemYok from "@/plan/AktifDonemYok.vue";
 import DersKatalogu from "@/plan/DersKatalogu.vue";
 import HaftalikPano from "@/plan/HaftalikPano.vue";
+import { eklenecekDersler } from "@/oneri/plana-ekle";
 import KuralMesajlari from "@/plan/KuralMesajlari.vue";
 import { planVerisiGetir } from "@/plan/plan-verisi";
 import PlanOzeti from "@/plan/PlanOzeti.vue";
@@ -36,7 +37,17 @@ function planiYerlestir(plan: Plan) {
   dogrulama.value = plan.dogrulama;
   denetimHatasi.value = "";
 }
-watch(planVerisi, (yeni) => yeni && planiYerlestir(yeni.plan));
+const rota = useRoute();
+const yonlendirme = useRouter();
+watch(planVerisi, (yeni) => {
+  if (!yeni) return;
+  planiYerlestir(yeni.plan);
+  // Zaten planda olan ya da katalogda bulunmayan ders eklenmez.
+  const eklenecek = eklenecekDersler(rota.query.ekle, secilen.value, yeni.dersler);
+  if (eklenecek.length === 0) return;
+  secilen.value = [...secilen.value, ...eklenecek];
+  void denetle();
+});
 
 const planAdresi = computed(() => `/ogrenciler/${props.ogrenci.id}/planlar/${planVerisi.value?.donem.id}`);
 const secilenDersler = computed(() =>
@@ -70,6 +81,8 @@ async function kaydet() {
   try {
     const plan = await api<Plan>(planAdresi.value, "PUT", { ders_kodlari: secilen.value });
     planiYerlestir(plan);
+    // Dersler kaydedildi; yenilenince yeniden eklenmesinler.
+    if (rota.query.ekle) void yonlendirme.replace({ query: {} });
     if (plan.dogrulama.gecerli) toast.success("Plan kaydedildi.");
     else toast.warning("Plan kaydedildi, ama kurala uymuyor.");
   } catch (sorun) {
@@ -113,9 +126,12 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", sekmeKapanirken
       </div>
       <PlanOzeti :dogrulama="dogrulama" :ders-sayisi="secilen.length" />
       <div class="w-full space-y-1 md:ml-auto md:w-auto md:text-right">
-        <Button class="w-full md:w-auto" :disabled="!degisti || kaydediliyor" @click="kaydet">
-          {{ kaydediliyor ? "Kaydediliyor…" : "Planı kaydet" }}
-        </Button>
+        <div class="flex flex-col gap-2 md:flex-row md:justify-end">
+          <Button :disabled="!degisti || kaydediliyor" @click="kaydet">
+            {{ kaydediliyor ? "Kaydediliyor…" : "Planı kaydet" }}
+          </Button>
+          <RouterLink to="/oneriler/yeni" :class="buttonVariants({ variant: 'secondary' })">AI önerisi al</RouterLink>
+        </div>
         <p class="text-sm">{{ degisti ? "Kaydedilmemiş değişiklik var." : "Bütün değişiklikler kayıtlı." }}</p>
       </div>
     </header>

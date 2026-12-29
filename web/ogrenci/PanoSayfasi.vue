@@ -1,18 +1,26 @@
 <script setup lang="ts">
-// E2: öğrenci panosu. "Son AI önerisi" kartı #15 ve #16 ile eklenecek.
+// E2: öğrenci panosu
 import { computed } from "vue";
+import { api } from "@/api";
 import YuklemeDurumu from "@/components/YuklemeDurumu.vue";
 import { buttonVariants } from "@/components/ui/button";
 import AktifDonemYok from "@/plan/AktifDonemYok.vue";
 import { planVerisiGetir } from "@/plan/plan-verisi";
 import PlanOzeti from "@/plan/PlanOzeti.vue";
-import type { Ogrenci } from "@/tipler";
+import { KARAR_ADI, tarihYaz, type Ogrenci, type Oneri } from "@/tipler";
 import { veriGetir } from "@/veri";
 import { tamamlananOzeti } from "./gecmis";
 
 const props = defineProps<{ ogrenci: Ogrenci }>();
 defineEmits<{ profilDegisti: [] }>();
-const { veri, hata, yenile } = veriGetir(async () => ({ planVerisi: await planVerisiGetir(props.ogrenci.id) }));
+const { veri, hata, yenile } = veriGetir(async () => {
+  const [planVerisi, oneriler] = await Promise.all([
+    planVerisiGetir(props.ogrenci.id),
+    api<Oneri[]>(`/ogrenciler/${props.ogrenci.id}/oneriler`),
+  ]);
+  return { planVerisi, sonOneri: oneriler[0] };
+});
+const sonOneri = computed(() => veri.value?.sonOneri);
 const planVerisi = computed(() => veri.value?.planVerisi);
 const tamamlanan = computed(() => tamamlananOzeti(planVerisi.value?.kayitlar ?? []));
 </script>
@@ -51,6 +59,19 @@ const tamamlanan = computed(() => tamamlananOzeti(planVerisi.value?.kayitlar ?? 
       <h2 id="hedef-baslik" class="text-[22px]">Hedef</h2>
       <p class="max-w-full break-words">{{ ogrenci.hedef }}</p>
       <RouterLink to="/profil" :class="buttonVariants({ variant: 'secondary' })">Profili düzenle</RouterLink>
+    </section>
+    <section aria-labelledby="oneri-baslik" class="flex flex-col items-start gap-3 rounded-lg bg-card p-5 md:col-span-2">
+      <h2 id="oneri-baslik" class="text-[22px]">Son AI önerisi</h2>
+      <p v-if="sonOneri">
+        {{ tarihYaz(sonOneri.olusturulma_zamani) }} · {{ sonOneri.onerilen_dersler.length }} ders önerildi ·
+        {{ KARAR_ADI[sonOneri.kullanici_karari] }} · Kural denetimi:
+        {{ sonOneri.dogrulama_sonucu.gecerli ? "uygun" : "ihlal var" }}
+      </p>
+      <p v-else>Henüz öneri yok. Hedefine ve geçmişine göre tavsiye alabilirsin.</p>
+      <div class="flex flex-wrap gap-3">
+        <RouterLink to="/oneriler/yeni" :class="buttonVariants({ variant: 'secondary' })">Yeni öneri iste</RouterLink>
+        <RouterLink v-if="sonOneri" to="/oneriler" :class="buttonVariants({ variant: 'outline' })">Öneri geçmişi</RouterLink>
+      </div>
     </section>
   </div>
 </template>
