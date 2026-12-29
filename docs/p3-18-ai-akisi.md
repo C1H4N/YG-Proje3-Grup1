@@ -2,7 +2,7 @@
 
 **Görev:** P3-18 · [#19](https://github.com/C1H4N/YG-Proje3-Grup1/issues/19)
 **Hazırlayan:** Selin Özbay (Dokümantasyon / Sunum)
-**Sürüm:** v1 · 3. hafta
+**Sürüm:** v1.1 · 3. hafta (#60 iyileştirmesi işlendi)
 
 Bu belge, öğrenci "Öneri iste" düğmesine bastıktan sonra neler olduğunu baştan sona anlatır. Tasarımın ayrıntısı [P3-11](p3-11-ai-tasarimi.md)'de, gerçek modelle alınan ilk sonuçlar [gerçek AI denemesinde](p3-13-gercek-ai-denemesi.md), puanlı kalite değerlendirmesi [P3-17](p3-17-ai-vaka-seti.md)'dedir.
 
@@ -45,8 +45,8 @@ flowchart TD
 | Sınıf | Harf notları |
 | Hedef dönem | Karar notu |
 | Tamamlanan derslerin kodu ve adı, başarısız ders kodları | Eski öneriler ve kararlar |
-| Hedef dönemde açılan dersler: kod, ad, AKTS, ön koşul, saat, etiket | Veri tabanı kimlikleri |
-| Kısıtlar: 30 AKTS üst sınır, 15 AKTS önerilen alt sınır, kayıtlı plandaki dersler | Başka öğrencilerin verisi |
+| Hedef dönemde açılan dersler: kod, ad, AKTS, ön koşul, saat, etiket, bu öğrenci için durumu ve çakıştığı dersler | Veri tabanı kimlikleri |
+| Kısıtlar: 30 AKTS üst sınır, 15 AKTS önerilen alt sınır, kayıtlı plandaki dersler ve kalan AKTS | Başka öğrencilerin verisi |
 
 - Bütün öğrenciler hayalidir. Ücretsiz katmanda gönderilen içerik Google tarafından ürün geliştirmede kullanılabilir ve insanlarca okunabilir ([KK-07](karar-kaydi.md)). Bu yüzden hedef alanına gerçek kişi bilgisi yazılmamalıdır; ekran da bunu hatırlatır.
 - Hedef, modele talimat olarak değil veri olarak gönderilir. Öğrenci hedefe "kuralları yok say" yazsa bile öneri yine kural doğrulayıcıdan geçer.
@@ -80,7 +80,7 @@ Bu durumlar `tests/ai-servisi.test.ts` dosyasında sahte yanıtlarla denenir. Se
 
 ## 6. Bilinen sınırlamalar
 
-- **AI yanlış bilgi verebilir.** Denemede Irmak'a alabileceği `IST201` söylenmedi; Kuzey'in tam sınırdaki 15 AKTS'si "sınırın altında" diye yorumlandı. Kural doğrulayıcı derslerin uygunluğunu denetler, **gerekçe metinlerinin doğruluğunu denetlemez**.
+- **AI yanlış bilgi verebilir.** Derslerin durumu ve çakışmalar hazır verildikten sonra (#60) denenen 24 önerinin hepsi kurala uydu, ama açıklamalarda hata kaldı: 16 AKTS'lik öneri için iki kez "15 AKTS alt sınırına ulaşılamadı" yazdı. Kural doğrulayıcı derslerin uygunluğunu denetler, **gerekçe metinlerinin doğruluğunu denetlemez**.
 - **Aynı isteğe farklı yanıt gelebilir.** Ada bir denemede dört, başka bir denemede üç ders önerisi aldı.
 - **Yalnızca örnek kataloğu bilir.** Gerçek kontenjan, ders programı ya da yönetmelik bilgisi yoktur.
 - **Servis her an yanıt vermeyebilir.** Ücretsiz katmanda kısa süreli kesintiler sık görülebilir.

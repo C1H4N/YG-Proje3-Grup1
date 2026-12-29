@@ -1,8 +1,8 @@
 # Gerçek AI Denemesi
 
-**Görev:** P3-13 · [#14](https://github.com/C1H4N/YG-Proje3-Grup1/issues/14)
+**Görev:** P3-13 · [#14](https://github.com/C1H4N/YG-Proje3-Grup1/issues/14), [#60](https://github.com/C1H4N/YG-Proje3-Grup1/issues/60)
 **Hazırlayan:** Muhammet Cihan Bayram (Lider, geliştirici görevi)
-**Sürüm:** v1 · 3. hafta
+**Sürüm:** v1.1 · 3. hafta (5. bölüm, #60 iyileştirmesi eklendi)
 
 Bu belge öneri servisinin gerçek AI ile ilk denemesini kaydeder. Puanlı kalite değerlendirmesi burada değil, [P3-17](p3-17-ai-vaka-seti.md)'dedir.
 
@@ -366,3 +366,30 @@ Ada için gönderilen verinin ve dönen yanıtın tamamı. Takma ad, öğrenci k
 ```
 
 </details>
+
+## 5. İyileştirme ve önce/sonra karşılaştırması
+
+[P3-17](p3-17-ai-vaka-seti.md)'de 8 vakanın 4'ü kaldı. Ortak neden, AI'nın bir dersin alınıp alınamayacağını, çakışmaları ve AKTS toplamını kendisi çıkarmaya çalışmasıydı. [#60](https://github.com/C1H4N/YG-Proje3-Grup1/issues/60) ile bu bilgiler kural doğrulayıcıdan alınıp AI'ya hazır verildi ve talimat buna göre yazıldı.
+
+Aynı 8 vaka, **aynı ölçütler ve aynı komutla** (`npm run ai:vakalar`) 24 kez yeniden çalıştırıldı. Yanıtlar [değiştirilmeden saklandı](p3-13-iyilestirme-sonuclar.json).
+
+| Vaka | Ö1 kurala uygunluk | Ö2 hedefle ilgi | Ö4 tutarlılık | Ne değişti |
+| --- | --- | --- | --- | --- |
+| V-01 | 2 → 2 | 2 → 2 | 2 → 2 | Üç yanıt da aynı dört dersi önerdi |
+| V-02 | 2 → 2 | 2 → 2 | 2 → 2 | |
+| V-03 | 2 → 2 | 2 → 2 | 2 → 2 | |
+| V-04 | 2 → 2 | 0 → 1 | 2 → 2 | `IST201` artık üçünde de öneriliyor, ama `yuksek` öncelikli değil |
+| V-05 | 2 → 2 | 2 → 2 | 2 → 2 | |
+| V-06 | 1 → 2 | elle | 2 → 2 | 15 AKTS'nin altında öneri kalmadı |
+| V-07 | 0 → 2 | 2 → 2 | 2 → 2 | `YAZ201` ile `YAZ202` birlikte önerilmedi |
+| V-08 | 0 → 2 | 2 → 2 | 1 → 2 | Plandaki `YAZ202` ile çakışan ders önerilmedi |
+
+**24 önerinin 24'ü kurala uydu.** Ö3 (açıklanabilirlik) ve V-06'nın Ö2'si elle puanlandığı için burada toplam puan ve "geçti" sonucu yazılmadı; bu değerlendirme P3-17'nin sorumlusuna aittir.
+
+**Kalan hatalar:**
+
+- Deniz'in 16 AKTS'lik önerisinde iki yanıt "15 AKTS alt sınırına ulaşılamadı" yazdı (V-02).
+- Bir yanıt, belirsizlik alanına kendi açıklaması yerine talimattaki cümleyi yazdı (V-06).
+- Bir yanıt Türkçe karakter kullanmadı (V-08).
+
+**Sonuçları okurken:** İyileştirme bu vakalar görüldükten sonra yapıldı. Talimatta hiçbir vakaya ya da derse özel bilgi yok, ama aynı vakalarla ölçmek sonucu olduğundan iyi gösterebilir. Bu yüzden kural doğrulayıcı zorunlu olmaya devam ediyor. Servis bu çalıştırmada 18 kez geçici hata verdi; o istekler yinelendi.

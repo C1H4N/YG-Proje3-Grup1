@@ -2,7 +2,7 @@
 
 **Görev:** P3-11 · [#12](https://github.com/C1H4N/YG-Proje3-Grup1/issues/12)
 **Hazırlayan:** Elanur Kılıç (Analist)
-**Sürüm:** v2 · 2. hafta (saklama alanları ER taslağıyla, model bilgisi KK-07 ile uyumlandı)
+**Sürüm:** v2.1 · 3. hafta (girdiye ders durumu, çakışma ve kalan AKTS eklendi, #60)
 
 > **Standart Kullanıcı Uyarısı (FR-07):** Arayüzde her AI önerisinin yanında aşağıdaki uyarı metni açıkça gösterilir:
 >
@@ -49,10 +49,18 @@ AI'ya yalnızca öneri üretmek için zorunlu alanlar gönderilir (**Şartname 5
 | `hedef_donem` | `object` | Evet | `kod` (`"2026-GUZ"`), `tip` (`"GUZ"` / `"BAHAR"`). |
 | `tamamlanan_dersler` | `array` | Evet | Öğrencinin başarıyla tamamladığı derslerin yalnızca `kod` ve `ad` bilgileri (harf notu yalnızca gerekirse eklenebilir; varsayılan olarak gönderilmez). |
 | `basarisiz_ders_kodlari` | `array<string>` | Hayır | Tekrar edilmesi gerekebilecek başarısız ders kodları (ön koşul zincirini açıklamak için). |
-| `izinli_ders_katalogu` | `array` | Evet | Hedef dönemde açılabilecek derslerin `kod`, `ad`, `akts`, `onkosul_kodlari`, `zaman_slotu`, `etiketler` alanları. |
-| `plan_kisitlari` | `object` | Evet | `maksimum_akts` (`30`), `min_onerilen_akts` (`15`), `dil` (`"tr"`), `mevcut_secili_ders_kodlari`. |
+| `izinli_ders_katalogu` | `array` | Evet | Hedef dönemde açılabilecek derslerin `kod`, `ad`, `akts`, `onkosul_kodlari`, `zaman_slotu`, `etiketler`, `durum` ve `birlikte_alinamaz` alanları. |
+| `plan_kisitlari` | `object` | Evet | `maksimum_akts` (`30`), `min_onerilen_akts` (`15`), `dil` (`"tr"`), `mevcut_secili_ders_kodlari`, `plandaki_akts`, `kalan_akts`. |
+
+**Sistemin hazır verdiği bilgiler ([#60](https://github.com/C1H4N/YG-Proje3-Grup1/issues/60)).** P3-17'nin ilk çalıştırmasında AI bu bilgileri kendisi çıkarırken yanıldı. Artık kural doğrulayıcı (#11) hesaplar, AI yalnızca seçer, önceliklendirir ve gerekçelendirir. Öneri yine doğrulayıcıdan geçer.
+
+- `durum`: `alinabilir`, `on_kosulu_eksik`, `tamamlandi`, `planda` ya da `plandaki_dersle_cakisiyor`. AI yalnızca `alinabilir` dersleri önermelidir.
+- `birlikte_alinamaz`: Saati bu dersle çakışan öteki alınabilir dersler.
+- `plandaki_akts`, `kalan_akts`: Kayıtlı planın toplamı ve 30 AKTS sınırına kalan.
 
 ### Örnek girdi JSON
+
+Örnek, bu alanlar eklenmeden önce yazılmıştır. Güncel girdinin tam hâli [iyileştirme sonuçlarındadır](p3-13-iyilestirme-sonuclar.json).
 
 ```json
 {
