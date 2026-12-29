@@ -168,6 +168,7 @@ Eklerken `ders_kodu`, `donem_id`, `durum` ve `sonuc` gönderilir. `durum`: `tama
 İstek: `{ "donem_id": 7 }`. Yanıt, [P3-11'deki](p3-11-ai-tasarimi.md) sarmalayıcıdır:
 
 - `durum`, kurala uygun öneride `dogrulandi`, aykırı öneride `kural_ihlali` olur. İkisi de `200` döner; ihlalde `kullanici_mesaji` doludur.
+- Öneri, dönemin kayıtlı planındaki derslerle birlikte denetlenir. `toplam_akts` de bu toplamdır.
 - AI yanıt veremezse `hata_kodu` ve `kullanici_mesaji` döner: `AI_TIMEOUT` (`504`), `AI_UNAVAILABLE` ve `AI_CONFIG_MISSING` (`503`), `AI_QUOTA_EXCEEDED` (`429`), `AI_INVALID_SCHEMA` (`502`). Ortak `hata` alanı da aynı mesajı taşır.
 - Öğrenci dakikada en fazla 3 öneri isteyebilir ve ilk istek bitmeden ikincisini gönderemez. Aşılınca `AI_QUOTA_EXCEEDED` döner.
 - Süre sınırı 15 saniyedir. Otomatik yeniden deneme yoktur; böylece bir tıklama en fazla bir AI isteği harcar.

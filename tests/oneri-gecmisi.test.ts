@@ -160,3 +160,21 @@ test("öğrenci silinince önerileri silinir, öneride kullanılan ders ve döne
   db.prepare("DELETE FROM ogrenci WHERE id = ?").run(deniz);
   expect([sayi("ai_oneri"), sayi("ai_oneri_ders")]).toEqual([0, 0]);
 });
+
+test("öneri kayıtlı plandaki derslerle birlikte denetlenir (#48)", async () => {
+  const guz = idBul(db, "donem", "2026-GUZ");
+  const planla = (ogrenciId: number, ...kodlar: string[]) => {
+    const planId = db.prepare("INSERT INTO donem_plani (ogrenci_id, donem_id) VALUES (?, ?)").run(ogrenciId, guz).lastInsertRowid;
+    for (const kod of kodlar) db.prepare("INSERT INTO donem_plani_detay VALUES (?, ?)").run(planId, idBul(db, "ders", kod));
+  };
+  const kurallar = (o: YeniOneri) => oneriKaydet(db, o).dogrulama_sonucu.hatalar.map((bulgu) => bulgu.kural_id);
+
+  planla(ada, "YAZ202", "VER201");
+  expect(kurallar(oneri(["YAZ201"]))).toEqual(["KR-06"]);
+  // Planda zaten olan ders tekrar sayılmaz; plan ile önerinin AKTS'si birlikte hesaplanır.
+  expect(oneriKaydet(db, oneri(["VER201", "IST201"])).dogrulama_sonucu).toMatchObject({ gecerli: true, toplam_akts: 16 });
+
+  const ege = idBul(db, "ogrenci", "STD-03");
+  planla(ege, "YAZ301", "YAZ302", "YAZ303", "SEC301", "SEC302");
+  expect(kurallar({ ...oneri(["YAZ101"]), ogrenci_id: ege })).toEqual(["KR-03"]);
+});

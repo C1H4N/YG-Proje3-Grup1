@@ -34,6 +34,9 @@ const { veri, hata, yenile } = veriGetir(
 const oneri = computed(() => veri.value?.oneri);
 const denetim = computed(() => oneri.value?.dogrulama_sonucu);
 const akts = (kod: string) => veri.value?.dersler.find((ders) => ders.kod === kod)?.akts;
+const onerilenAkts = computed(() =>
+  [...new Set(oneri.value?.onerilen_dersler.map(({ kod }) => kod))].reduce((toplam, kod) => toplam + (akts(kod) ?? 0), 0),
+);
 
 const not = ref("");
 const kararHatasi = ref("");
@@ -79,7 +82,7 @@ async function kararVer(karar: Karar) {
     <TavsiyeUyarisi />
     <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <section aria-labelledby="dersler-baslik" class="space-y-4 rounded-lg bg-card p-5 break-words">
-        <h2 id="dersler-baslik" class="text-[22px]">Önerilen dersler · {{ denetim.toplam_akts }} AKTS</h2>
+        <h2 id="dersler-baslik" class="text-[22px]">Önerilen dersler · {{ onerilenAkts }} AKTS</h2>
         <p>
           <span
             class="rounded-sm px-2 py-1 text-sm font-semibold"
@@ -88,8 +91,12 @@ async function kararVer(karar: Karar) {
             Kural denetimi: {{ denetim.gecerli ? "uygun" : "ihlal var" }}
           </span>
         </p>
+        <p>
+          Öneri, istediğin andaki kayıtlı planınla birlikte denetlendi: {{ denetim.toplam_akts }} /
+          {{ denetim.maksimum_akts }} AKTS.
+        </p>
         <p v-if="!denetim.gecerli">
-          <strong>Öneride {{ denetim.hatalar.length }} kural ihlali var.</strong> Dersler plana otomatik eklenmedi.
+          <strong>{{ denetim.hatalar.length }} kural ihlali var.</strong> Dersler plana otomatik eklenmedi.
         </p>
         <KuralMesajlari :dogrulama="denetim" />
         <p>{{ oneri.ozet }}</p>

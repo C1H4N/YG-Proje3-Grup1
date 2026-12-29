@@ -83,7 +83,7 @@ const {
             </div>
 
             <div class="space-y-2">
-              <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Denetim sonucu ({{ oneri.dogrulama_sonucu.toplam_akts }} AKTS)</component>
+              <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Denetim sonucu (planla birlikte {{ oneri.dogrulama_sonucu.toplam_akts }} AKTS)</component>
               <p v-if="oneri.dogrulama_sonucu.gecerli">Kural hatası yok.</p>
               <p
                 v-for="(bulgu, sira) in oneri.dogrulama_sonucu.hatalar"
