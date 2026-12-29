@@ -2,13 +2,13 @@
 
 **Görev:** P3-05 · [#5](https://github.com/C1H4N/YG-Proje3-Grup1/issues/5)
 **Hazırlayan:** Muhammet Cihan Bayram (Lider)
-**Sürüm:** v1 · 1. hafta
+**Sürüm:** v1.1 · 2. hafta (P3-01 ve P3-02'ye göre gözden geçirildi)
 
-Bu belge ilk teslim edilecek sürümün neleri kapsadığını ve şartnamedeki her gereksinimin hangi issue ile karşılanacağını gösterir. Analist P3-01 ve P3-02'yi bitirince belge gözden geçirilir; kapsamdaki her değişiklik [karar kaydına](karar-kaydi.md) yazılır.
+Bu belge ilk teslim edilecek sürümün neleri kapsadığını ve şartnamedeki her gereksinimin hangi issue ile karşılanacağını gösterir. Belge P3-01 ve P3-02'ye göre gözden geçirildi. Kapsamdaki her değişiklik [karar kaydına](karar-kaydi.md) yazılır.
 
 ## Amaç
 
-Öğrenci ders geçmişini ve hedefini girer, dönem planı oluşturur ve kaydeder. Kural doğrulayıcı planı ön koşul ve AKTS kurallarına göre denetler. Yapay zekâ gerekçeli bir öneri üretir. Öneri kurallardan geçirilir ve tavsiye olarak gösterilir; öğrenci öneriyi kabul eder, reddeder ya da düzenler. Öneri ve karar saklanır, danışman bunları görür. Yapay zekâya ulaşılamazsa öğrenci planını elle yapmaya devam eder.
+Öğrenci ders geçmişini görür, hedefini girer, dönem planı oluşturur ve kaydeder. Kural doğrulayıcı planı ön koşul ve AKTS kurallarına göre denetler. Yapay zekâ gerekçeli bir öneri üretir. Öneri kurallardan geçirilir ve tavsiye olarak gösterilir; öğrenci öneriyi kabul eder, reddeder ya da düzenler. Öneri ve karar saklanır, danışman bunları görür. Yapay zekâya ulaşılamazsa öğrenci planını elle yapmaya devam eder.
 
 ## Kullanıcılar
 
@@ -24,6 +24,7 @@ Uygulamada kullanıcı girişi yoktur. Sentetik demo kullanıcılar listeden se�
 - Gerçek kullanıcı hesabı, parola ve oturum yönetimi (KK-03)
 - Gerçek bir kurumun ders kataloğu ya da yönetmeliği; kurallar örnek ve varsayımsaldır
 - Danışmanın planı değiştirmesi ya da onaylaması
+- Ders geçmişinin ekrandan girilmesi; kayıtlar örnek veriden gelir (KK-08)
 - PWA; isteğe bağlı bonus olarak [#26](https://github.com/C1H4N/YG-Proje3-Grup1/issues/26)'da tutulur
 
 ## Şartname–görev eşlemesi
