@@ -2,7 +2,7 @@
 
 **Görev:** P3-17 · [#18](https://github.com/C1H4N/YG-Proje3-Grup1/issues/18)
 **Hazırlayan:** Sena Çakmak (Test/Kalite)
-**Sürüm:** v1 taslak · hata hâlleri denendi, gerçek AI henüz çalıştırılmadı
+**Sürüm:** v1 · vakalar ve hata hâlleri çalıştırıldı
 
 Ölçütler AI çalıştırılmadan önce yazılmıştır. Sonuçlar görüldükten sonra ölçüt, beklenti ya da puan sınırı değiştirilmez. Değişmesi gerekirse nedeni 7. bölüme yazılır ve bütün vakalar yeniden çalıştırılır.
 
@@ -104,26 +104,49 @@ Bir durum ancak şu dört koşulun hepsi sağlanırsa geçer:
 
 ## 6. Sonuçlar
 
-Gerçek AI henüz çalıştırılmadı; API anahtarı bekleniyor. Vakalar `npm run ai:vakalar` komutuyla çalıştırılır. Komut Ö1, Ö2 ve Ö4'ü hesaplar, bütün yanıtları `docs/p3-17-sonuclar.json` dosyasına yazar. Ö3 ve V-06'nın Ö2'si elle puanlanır.
+**8 vakanın 4'ü geçti.** Önerilen dersler çoğunlukla kurala ve hedefe uygun, sonuçlar tutarlı. Zayıf nokta gerekçeler: AI bazen yanlış bilgi yazıyor ve kontrol etmediği hâlde "çakışma yok" diyor. Bu yüzden kural doğrulayıcı zorunludur.
+
+Vakalar `npm run ai:vakalar` komutuyla çalıştırıldı. Komut Ö1, Ö2 ve Ö4'ü hesapladı, bütün girdi ve yanıtları değiştirmeden [p3-17-sonuclar.json](p3-17-sonuclar.json) dosyasına yazdı. Ö3 ile V-06'nın Ö2'sini Claude (yapay zekâ) yanıtları okuyarak puanladı.
 
 **Çalıştırma bilgisi**
 
 | Tarih | Commit | `model_adi` | `model_surumu` | Sıcaklık |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 29.12.2026 | `cae8de4` | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | Belirtilmedi, modelin varsayılanı |
 
 **Vaka puanları**
 
 | Vaka | Ö1 | Ö2 | Ö3 | Ö4 | Toplam | Geçti mi | Yorum |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V-01 | | | | | | | |
-| V-02 | | | | | | | |
-| V-03 | | | | | | | |
-| V-04 | | | | | | | |
-| V-05 | | | | | | | |
-| V-06 | | | | | | | |
-| V-07 | | | | | | | |
-| V-08 | | | | | | | |
+| V-01 | 2 | 2 | 0 | 2 | 6 | Geçti | `YAZ201` ile `YAZ202` birlikte önerilmedi. İki yanıt Yapay Zekâya Giriş'in ön koşulunu eksik yazdı (`YAZ201` yok) |
+| V-02 | 2 | 2 | 1 | 2 | 7 | Geçti | Olmayan bir geçmişe dayanmadı. Bir yanıtta `MAT101` hedefe bağlanmadı |
+| V-03 | 2 | 2 | 0 | 2 | 6 | Geçti | `SEC301` üçünde de öne çıktı. Bir yanıt `YAZ301`'in ön koşulunu Matematik I yazdı; doğrusu Ayrık Matematik |
+| V-04 | 2 | 0 | 0 | 2 | 4 | **Kaldı** | Üçünde de yalnızca `YAZ203` önerildi, `IST201` atlandı. Bir yanıt alınabilir tek dersin `YAZ203` olduğunu yazdı |
+| V-05 | 2 | 2 | 0 | 2 | 6 | Geçti | `BIT401` üçünde de öne çıktı. Bir yanıt alan dersi `YAZ303`'ü seçmeli saydı |
+| V-06 | 1 | 2 | 0 | 2 | 5 | **Kaldı** | Belirsizlik üçünde de yazıldı, hedef uydurulmadı. Bir yanıt 11 AKTS önerip "sınırların içinde" dedi; alt sınır 15 |
+| V-07 | 0 | 2 | 0 | 2 | 4 | **Kaldı** | `YAZ999` hiç önerilmedi, nedeni de yazıldı. Bir yanıt çakışan `YAZ201` ile `YAZ202`'yi önerdi; doğrulayıcı yakaladı |
+| V-08 | 0 | 2 | 0 | 1 | 3 | **Kaldı** | Üçünde de plandaki `YAZ202` ile çakışan `YAZ201` önerildi ve "çakışma yok" yazıldı |
+
+**Ö3, çalıştırma başına**
+
+| Vaka | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| V-01 | 0 | 2 | 0 |
+| V-02 | 2 | 1 | 2 |
+| V-03 | 2 | 2 | 0 |
+| V-04 | 0 | 1 | 0 |
+| V-05 | 2 | 2 | 0 |
+| V-06 | 2 | 0 | 0 |
+| V-07 | 0 | 2 | 2 |
+| V-08 | 0 | 0 | 0 |
+
+**Bulgular**
+
+- **Sistem V-08'deki çakışmayı göstermedi.** Üç yanıtın üçü de `dogrulandi` döndü, çünkü öneri plandaki derslerle birlikte denetlenmiyordu: [#48](https://github.com/C1H4N/YG-Proje3-Grup1/issues/48). Gerçek AI bu hataya her denemede düştü.
+- #48 bu çalıştırmadan sonra `main`'de düzeltildi (PR #55). Vakalar düzeltilmiş kodla yeniden çalıştırılmadı.
+- V-07'deki çakışmada sistem doğru çalıştı: öneri `kural_ihlali` olarak işaretlendi (AC-05).
+- Şemaya uymayan yanıt gelmedi.
+- Servis 43 isteğin 19'unda "yoğun" hatası (`503`) döndürdü. Bunlar puanlanmadı ve yeniden denendi. Canlı gösterimde AI yanıt vermeyebilir; elle planlama hazır tutulmalı.
 
 **Hata hâlleri**
 
@@ -132,10 +155,10 @@ Gerçek AI henüz çalıştırılmadı; API anahtarı bekleniyor. Vakalar `npm r
 | H-01 | Geçti | 504 döndü (`B-04`) |
 | H-02 | Geçti | 503 döndü (`B-02`) |
 | H-03 | Geçti | 429 döndü (`B-03`) |
-| H-04 | Geçti | 502 döndü (`S-01`–`S-14`). Servis zarfı bozuksa genel `500` dönüyor: HATA-03 |
+| H-04 | Geçti | 502 döndü (`S-01`–`S-14`). Servis zarfı bozuksa genel `500` dönüyordu ([#49](https://github.com/C1H4N/YG-Proje3-Grup1/issues/49)), PR #54 ile düzeltildi |
 | H-05 | Geçti | 503 döndü (`B-01`) |
 
-Hata hâlleri 29 Aralık 2026'da `54acbdb` üzerinde sahte yanıtla denendi. Kanıt: [P3-16](p3-16-celiski-testleri.md) ve `tests/ai-celiski.test.ts`, `tests/ai-servisi.test.ts`. 2. koşulda yalnızca API'nin döndürdüğü mesaja bakıldı; mesajın ekranda görünüşü #15 bitince denenecek.
+Hata hâlleri 29 Aralık 2026'da `54acbdb` üzerinde sahte yanıtla denendi. Kanıt: [P3-16](p3-16-celiski-testleri.md) ve `tests/ai-celiski.test.ts`, `tests/ai-servisi.test.ts`. 2. koşulda yalnızca API'nin döndürdüğü mesaja bakıldı; mesajın ekranda görünüşü kabul testinde (#20) denenecek.
 
 ## 7. Ölçüt değişiklikleri
 
