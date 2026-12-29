@@ -2,7 +2,7 @@
 
 **Görev:** P3-05 · [#5](https://github.com/C1H4N/YG-Proje3-Grup1/issues/5), [#42](https://github.com/C1H4N/YG-Proje3-Grup1/issues/42)
 **Hazırlayan:** Muhammet Cihan Bayram (Lider)
-**Sürüm:** v1.2 · 2. hafta gözden geçirmesi
+**Sürüm:** v1.3 · 3. hafta (ücretsiz katman kotası eklendi)
 
 Bu belge projenin teknik, yapay zekâ ve ekip risklerini, her riskin önlemini ve sorumlusunu listeler. Olasılık ve etki, 1. haftadaki bilgiyle yapılmış ilk tahmindir. Her hafta sonunda gözden geçirilir; değişiklikler aşağıdaki tabloya işlenir.
 
@@ -49,6 +49,6 @@ Seçimin gerekçesi [karar kaydındadır](karar-kaydi.md) (KK-07). Fiyatlar 2026
 | İstek sıklığı | Öğrenci başına dakikada en fazla 3 öneri |
 | Sınır aşılınca davranış | AI çağrısı durur, manuel planlama devam eder |
 
-Ücretsiz katmanın günlük istek kotası hesaba göre değişir ve fiyat sayfasında yazmaz. Kota, anahtar alınınca AI Studio'da kontrol edilip buraya yazılacak ([#14](https://github.com/C1H4N/YG-Proje3-Grup1/issues/14)).
+**Ücretsiz katmanın kotası** (AI Studio, 29.12.2026, `gemini-3.5-flash-lite`): dakikada 15 istek, günde 500 istek, dakikada 250.000 girdi token'ı. Kota Google projesine bağlıdır, bu yüzden aynı anahtarı kullanan herkes aynı kotayı harcar. Uygulamanın öğrenci başına dakikada 3 istek sınırıyla beş öğrenci aynı anda çalışabilir; daha fazlasında `AI_QUOTA_EXCEEDED` dönebilir.
 
 **Ücretli katmana geçilseydi:** Proje boyunca 1.000 istek, istek başına yaklaşık 2.500 girdi ve 1.000 çıktı token'ı varsayımıyla toplam yaklaşık 3,25 $ tutardı (2,5 milyon × 0,30 $ + 1 milyon × 2,50 $).

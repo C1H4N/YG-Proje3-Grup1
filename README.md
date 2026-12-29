@@ -8,9 +8,10 @@ Bu web uygulamasında öğrenci aldığı dersleri, akademik hedeflerini ve dön
 
 ## Durum
 
-Analiz ve tasarım tamamlandı. Öğrenci profili, akademik geçmiş, dönem planı, kural denetimi, danışman görünümü ve öneri ekranı çalışıyor. Yapay zekâ servisi API anahtarıyla denenecek.
+Analiz ve tasarım tamamlandı. Öğrenci profili, akademik geçmiş, dönem planı, kural denetimi, danışman görünümü ve öneri ekranı çalışıyor. Yapay zekâ servisi gerçek modelle denendi.
 
 - Görevler: [Issues](https://github.com/C1H4N/YG-Proje3-Grup1/issues) · [Görev panosu](https://github.com/users/C1H4N/projects/3) · [Kilometre taşları](https://github.com/C1H4N/YG-Proje3-Grup1/milestones)
+- **Kullanım: [Kullanım kılavuzu](docs/kullanim-kilavuzu.md)**, adım adım örnek senaryo
 - Kapsam: [MVP](docs/mvp.md)
 - Kurallar: [Katkı kuralları](CONTRIBUTING.md)
 
@@ -78,15 +79,17 @@ Her issue'da beklenen çıktı, doğrulama ölçütü, ilgili gereksinimler ve b
 
 ## Kurulum
 
-Gereken tek şey [Node.js](https://nodejs.org) 24 ya da 26 (LTS). Ayrı bir veri tabanı sunucusu kurulmaz.
+Gerekenler: [Git](https://git-scm.com) ve [Node.js](https://nodejs.org) 24 ya da 26 (LTS). Ayrı bir veri tabanı sunucusu kurulmaz.
 
 ```
+git clone https://github.com/C1H4N/YG-Proje3-Grup1.git
+cd YG-Proje3-Grup1
 npm install
 npm run db:sifirla
 npm run dev
 ```
 
-Uygulama http://localhost:5173 adresinde açılır.
+Uygulama http://localhost:5173 adresinde beş örnek öğrenciyle açılır. Durdurmak için terminalde Ctrl+C kullanılır.
 
 | Komut | Ne yapar |
 | --- | --- |
@@ -98,7 +101,17 @@ Uygulama http://localhost:5173 adresinde açılır.
 | `npm run kontrol` | PR'da çalışan kontrollerin aynısı: lint, tip kontrolü, testler, derleme |
 | `npm run build` ve `npm start` | Ekranları derler ve hepsini http://localhost:3000 adresinden yayınlar |
 
-**Ayarlar:** `.env` isteğe bağlıdır. Yapay zekâ önerisi için `.env.example` dosyasını `.env` adıyla kopyalayıp `AI_API_KEY` değerini doldurun. Anahtar olmadan da uygulama açılır.
+**Ayarlar:** `.env` isteğe bağlıdır. Yapay zekâ önerisi için `.env.example` dosyasını `.env` adıyla kopyalayıp `AI_API_KEY` değerini doldurun. Anahtar olmadan da uygulama açılır; yalnızca AI önerisi kapalı olur. Anahtar [Google AI Studio](https://aistudio.google.com/apikey)'dan ücretsiz alınır, faturalandırma açılmaz. Herkes kendi anahtarını kullanır.
+
+**Sorun olursa**
+
+| Belirti | Çözüm |
+| --- | --- |
+| "Port 5173 is already in use" ya da `EADDRINUSE` | Uygulama başka bir terminalde açıktır; orada Ctrl+C ile kapatın |
+| `db:sifirla` "kullanımda" diyor | Uygulamayı ve açık veri tabanı panelini kapatıp yeniden deneyin |
+| Öğrenci listesi boş | `npm run db:sifirla` çalıştırılmamıştır |
+| "AI servisi bu ortamda yapılandırılmamış" | `.env` yoktur ya da anahtar yanlıştır. Düzelttikten sonra uygulamayı yeniden başlatın |
+| "AI öneri servisine şu anda ulaşılamıyor" | Google'ın servisi geçici olarak yoğundur; biraz bekleyip yeniden deneyin |
 
 **Veri tabanına bakmak:** `data/app.db` dosyası [DB Browser for SQLite](https://sqlitebrowser.org) ile açılabilir. Uygulama çalışırken salt okunur açın.
 
@@ -131,12 +144,13 @@ Uygulama http://localhost:5173 adresinde açılır.
 | [API](docs/p3-08-api.md) | Servis uçları | #9 | Cihan |
 | [AI tasarımı](docs/p3-11-ai-tasarimi.md) | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
 | `docs/p3-12-erken-test-raporu.md` | Erken test sonuçları | #13 | Sena |
+| [Gerçek AI denemesi](docs/p3-13-gercek-ai-denemesi.md) | Gerçek modelle ilk sonuçlar, örnek istek ve yanıt | #14 | Cihan |
 | `docs/p3-16-celiski-testleri.md` | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
 | [AI vaka seti](docs/p3-17-ai-vaka-seti.md) | AI değerlendirme vakaları | #18 | Sena |
-| `docs/p3-18-ai-akisi.md` | AI teknik akışı ve sınırlamaları | #19 | Selin |
+| [AI teknik akışı](docs/p3-18-ai-akisi.md) | AI teknik akışı ve sınırlamaları | #19 | Selin |
 | `docs/p3-19-kabul-testi-matrisi.md` | FR/AC/test eşleştirmesi | #20 | Sena |
 | `docs/p3-20-guvenlik-gizlilik-kontrolu.md` | Güvenlik ve gizlilik kontrol listesi | #21 | Sena |
-| `docs/kullanim-kilavuzu.md` | Kullanıcı kılavuzu ve AI sınırlamaları | #22 | Selin |
+| [Kullanım kılavuzu](docs/kullanim-kilavuzu.md) | Kullanıcı kılavuzu ve AI sınırlamaları | #22 | Selin |
 | `docs/demo-senaryosu.md` | Demo akışı | #23 | Selin |
 | `docs/p3-23-katki-raporu.md` | Üye bazlı katkı listesi | #24 | Cihan |
 
