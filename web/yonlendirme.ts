@@ -3,6 +3,7 @@ import DanismanSayfasi from "./danisman/DanismanSayfasi.vue";
 import KullaniciSecimi from "./KullaniciSecimi.vue";
 import GecmisSayfasi from "./ogrenci/GecmisSayfasi.vue";
 import OgrenciDuzeni from "./ogrenci/OgrenciDuzeni.vue";
+import OnerilerSayfasi from "./ogrenci/OnerilerSayfasi.vue";
 import PanoSayfasi from "./ogrenci/PanoSayfasi.vue";
 import PlanSayfasi from "./ogrenci/PlanSayfasi.vue";
 import ProfilSayfasi from "./ogrenci/ProfilSayfasi.vue";
@@ -31,6 +32,7 @@ export const yonlendirme = createRouter({
         { path: "/pano", component: PanoSayfasi, meta: { baslik: "Pano" } },
         { path: "/gecmis", component: GecmisSayfasi, meta: { baslik: "Akademik geçmiş" } },
         { path: "/plan", component: PlanSayfasi, meta: { baslik: "Dönem planı" } },
+        { path: "/oneriler", component: OnerilerSayfasi, meta: { baslik: "Öneri geçmişi" } },
         { path: "/profil", component: ProfilSayfasi, meta: { baslik: "Akademik profil" } },
       ],
     },

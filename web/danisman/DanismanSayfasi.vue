@@ -1,10 +1,11 @@
 <script setup lang="ts">
-// E8: danışman görünümü (FR-10). Salt okunurdur; öneri geçmişi bölümü #16 ile eklenecek.
+// E8: danışman görünümü (FR-10). Salt okunurdur.
 import { computed, watchEffect } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "@/api";
 import UstBar from "@/components/UstBar.vue";
 import YuklemeDurumu from "@/components/YuklemeDurumu.vue";
+import OneriGecmisi from "@/OneriGecmisi.vue";
 import { tamamlananOzeti } from "@/ogrenci/gecmis";
 import AktifDonemYok from "@/plan/AktifDonemYok.vue";
 import HaftalikPano from "@/plan/HaftalikPano.vue";
@@ -45,7 +46,7 @@ const planDersleri = computed(() =>
   <main class="mx-auto max-w-[1180px] space-y-5 px-4 py-7 sm:px-7">
     <header class="space-y-1">
       <h1 class="text-[30px] sm:text-[36px]">Danışman görünümü</h1>
-      <p><strong>Salt okunur.</strong> Öğrencilerin planı buradan değiştirilemez.</p>
+      <p><strong>Salt okunur.</strong> Plan ve kararlar buradan değiştirilemez.</p>
     </header>
 
     <YuklemeDurumu v-if="!ogrenciler || listeHatasi" :hata="listeHatasi" @tekrar="listeyiYenile" />
@@ -84,6 +85,7 @@ const planDersleri = computed(() =>
             <HaftalikPano v-if="planDersleri.length" :dersler="planDersleri" :dogrulama="planVerisi.plan.dogrulama" salt-okunur />
           </section>
         </template>
+        <OneriGecmisi :ogrenci-id="ogrenci.id" :baslik-duzeyi="2" />
       </div>
     </div>
   </main>

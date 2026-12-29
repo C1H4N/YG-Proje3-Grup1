@@ -1,11 +1,10 @@
 <script setup lang="ts">
 // Öneri geçmişi (E7 ve E8'deki bölüm). Salt okunurdur; öğrenci ve danışman ekranı aynı bileşeni kullanır.
-import { ref, watch } from "vue";
+import { api } from "@/api";
+import YuklemeDurumu from "@/components/YuklemeDurumu.vue";
+import type { Dogrulama } from "@/tipler";
+import { veriGetir } from "@/veri";
 
-interface Bulgu {
-  kural_id: string;
-  mesaj: string;
-}
 interface Oneri {
   oneri_id: number;
   donem_adi: string;
@@ -16,15 +15,15 @@ interface Oneri {
   belirsizlik_ve_uyarilar: string[];
   model_adi: string;
   model_surumu: string;
-  dogrulama_sonucu: { gecerli: boolean; toplam_akts: number; hatalar: Bulgu[]; uyarilar: Bulgu[] };
+  dogrulama_sonucu: Dogrulama;
   kullanici_karari: "beklemede" | "kabul_edildi" | "reddedildi" | "duzenlendi";
   kullanici_notu: string | null;
   olusturulma_zamani: string;
   karar_zamani: string | null;
 }
 
-/** demoKullanici: X-Demo-Kullanici başlığının değeri, "ogrenci:1" ya da "danisman" */
-const props = defineProps<{ ogrenciId: number; demoKullanici: string }>();
+/** baslikDuzeyi: öğrenci sayfasında ana başlık (1), danışman sayfasında bölüm başlığıdır (2). */
+const props = defineProps<{ ogrenciId: number; baslikDuzeyi: 1 | 2 }>();
 
 const KARAR_METNI = {
   beklemede: "Karar bekliyor",
@@ -33,31 +32,13 @@ const KARAR_METNI = {
   duzenlendi: "Düzenlendi",
 };
 
-const oneriler = ref<Oneri[]>([]);
-const durum = ref<"yukleniyor" | "hazir" | "hata">("yukleniyor");
-
-watch(
-  [() => props.ogrenciId, () => props.demoKullanici],
-  async ([ogrenciId, demoKullanici], _onceki, temizlikte) => {
-    // Öğrenci değişirse önceki isteğin geç gelen yanıtı gösterilmez.
-    const iptal = new AbortController();
-    temizlikte(() => iptal.abort());
-    durum.value = "yukleniyor";
-    try {
-      const yanit = await fetch(`/api/ogrenciler/${ogrenciId}/oneriler`, {
-        headers: { "X-Demo-Kullanici": demoKullanici },
-        signal: iptal.signal,
-      });
-      if (!yanit.ok) throw new Error(String(yanit.status));
-      const veri: Oneri[] = await yanit.json();
-      if (iptal.signal.aborted) return;
-      oneriler.value = veri;
-      durum.value = "hazir";
-    } catch {
-      if (!iptal.signal.aborted) durum.value = "hata";
-    }
-  },
-  { immediate: true },
+const {
+  veri: oneriler,
+  hata,
+  yenile,
+} = veriGetir(
+  () => api<Oneri[]>(`/ogrenciler/${props.ogrenciId}/oneriler`),
+  () => props.ogrenciId,
 );
 
 /** Sunucu zamanı UTC'dir: "2026-12-21 17:00:00" */
@@ -68,18 +49,25 @@ function tarih(zaman: string): string {
 
 <template>
   <section aria-labelledby="oneri-gecmisi-baslik" class="space-y-4">
-    <h2 id="oneri-gecmisi-baslik" class="text-[22px]">Öneri geçmişi</h2>
-    <p>Bu öneriler tavsiyedir; resmi akademik danışmanlık kararının yerine geçmez.</p>
+    <header class="space-y-1">
+      <component
+        :is="`h${baslikDuzeyi}`"
+        id="oneri-gecmisi-baslik"
+        :class="baslikDuzeyi === 1 ? 'text-[30px] sm:text-[36px]' : 'text-[22px]'"
+      >
+        Öneri geçmişi
+      </component>
+      <p>En yeni öneri üsttedir. Öneriler tavsiyedir; resmi akademik danışmanlık kararının yerine geçmez.</p>
+    </header>
 
-    <p v-if="durum === 'yukleniyor'" role="status">Öneri geçmişi yükleniyor…</p>
-    <p v-else-if="durum === 'hata'" role="alert" class="rounded-md bg-destructive-soft p-3 text-destructive">
-      Hata: Öneri geçmişi alınamadı. Biraz sonra tekrar deneyin.
-    </p>
-    <p v-else-if="oneriler.length === 0">Henüz öneri yok.</p>
+    <YuklemeDurumu v-if="!oneriler || hata" :hata="hata" @tekrar="yenile" />
+    <p v-else-if="oneriler.length === 0" class="rounded-lg bg-card p-5">Henüz öneri yok.</p>
 
     <ol v-else class="space-y-4">
       <li v-for="oneri in oneriler" :key="oneri.oneri_id" class="space-y-3 rounded-lg bg-card p-5 break-words">
-        <h3 class="text-base">{{ tarih(oneri.olusturulma_zamani) }} · {{ oneri.donem_adi }}</h3>
+        <component :is="`h${baslikDuzeyi + 1}`" class="text-base">
+          {{ tarih(oneri.olusturulma_zamani) }} · {{ oneri.donem_adi }}
+        </component>
         <ul class="flex flex-wrap gap-2 text-sm font-semibold">
           <li class="rounded-sm bg-muted px-2 py-1">{{ KARAR_METNI[oneri.kullanici_karari] }}</li>
           <li
@@ -100,7 +88,7 @@ function tarih(zaman: string): string {
           </summary>
           <div class="space-y-4 pt-2">
             <div>
-              <h4 class="font-semibold">Gerekçe</h4>
+              <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Gerekçe</component>
               <p>{{ oneri.ozet }}</p>
               <p>{{ oneri.genel_gerekce }}</p>
               <ul class="divide-y divide-border">
@@ -113,7 +101,7 @@ function tarih(zaman: string): string {
             </div>
 
             <div class="space-y-2">
-              <h4 class="font-semibold">Denetim sonucu ({{ oneri.dogrulama_sonucu.toplam_akts }} AKTS)</h4>
+              <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Denetim sonucu ({{ oneri.dogrulama_sonucu.toplam_akts }} AKTS)</component>
               <p v-if="oneri.dogrulama_sonucu.gecerli">Kural hatası yok.</p>
               <p
                 v-for="(bulgu, sira) in oneri.dogrulama_sonucu.hatalar"
@@ -132,7 +120,7 @@ function tarih(zaman: string): string {
             </div>
 
             <div>
-              <h4 class="font-semibold">Karar</h4>
+              <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Karar</component>
               <p>
                 {{ KARAR_METNI[oneri.kullanici_karari] }}
                 <template v-if="oneri.karar_zamani">· {{ tarih(oneri.karar_zamani) }}</template>
@@ -141,7 +129,7 @@ function tarih(zaman: string): string {
             </div>
 
             <div>
-              <h4 class="font-semibold">Dayandığı bilgiler</h4>
+              <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Dayandığı bilgiler</component>
               <p v-if="oneri.dayandigi_bilgiler.hedef">Hedef: {{ oneri.dayandigi_bilgiler.hedef }}</p>
               <p v-if="oneri.dayandigi_bilgiler.tamamlanan_ders_kodlari?.length">
                 Tamamlanan dersler: {{ oneri.dayandigi_bilgiler.tamamlanan_ders_kodlari.join(", ") }}
