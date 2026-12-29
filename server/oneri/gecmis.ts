@@ -47,6 +47,7 @@ export interface GecmisOneri extends Omit<SaklanacakOneri, "onerilen_dersler"> {
 /**
  * AI önerisini kural doğrulayıcıdan geçirip kaydeder. Denetim burada yapıldığı için
  * denetlenmemiş öneri saklanamaz (NFR-04). AI servisi (#14) bu işlevi çağırır.
+ * Kabul edilen dersler plana eklendiği için öneri, kayıtlı plandaki derslerle birlikte denetlenir (FR-07.5, #48).
  */
 export function oneriKaydet(
   db: VeriTabani,
@@ -57,7 +58,16 @@ export function oneriKaydet(
 
   return db.transaction(() => {
     const kodlar = cikti.onerilen_dersler.map((ders) => ders.kod);
-    const dogrulama = planiDenetle(db, oneri.ogrenci_id, oneri.donem_id, kodlar);
+    const plandakiler = db
+      .prepare(
+        `SELECT d.kod FROM donem_plani p JOIN donem_plani_detay pd ON pd.plan_id = p.id JOIN ders d ON d.id = pd.ders_id
+         WHERE p.ogrenci_id = ? AND p.donem_id = ? ORDER BY d.kod`,
+      )
+      .pluck()
+      .all(oneri.ogrenci_id, oneri.donem_id) as string[];
+    // Zaten planda olan ders ikinci kez eklenmeyeceği için tekrar sayılmaz.
+    const birlikte = [...plandakiler, ...kodlar.filter((kod) => !plandakiler.includes(kod))];
+    const dogrulama = planiDenetle(db, oneri.ogrenci_id, oneri.donem_id, birlikte);
     if (!dogrulama) throw new Error("Öğrenci ya da dönem bulunamadı.");
 
     const oneriId = db

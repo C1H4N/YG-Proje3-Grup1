@@ -1,36 +1,14 @@
 <script setup lang="ts">
 // Öneri geçmişi (E7 ve E8'deki bölüm). Salt okunurdur; öğrenci ve danışman ekranı aynı bileşeni kullanır.
 import { api } from "@/api";
+import { buttonVariants } from "@/components/ui/button";
 import YuklemeDurumu from "@/components/YuklemeDurumu.vue";
-import type { Dogrulama } from "@/tipler";
+import { KARAR_ADI, tarihYaz, type Oneri } from "@/tipler";
 import { veriGetir } from "@/veri";
 
-interface Oneri {
-  oneri_id: number;
-  donem_adi: string;
-  ozet: string;
-  genel_gerekce: string;
-  onerilen_dersler: { kod: string; ad: string | null; gerekce: string; hedef_baglantisi: string }[];
-  dayandigi_bilgiler: { hedef?: string; tamamlanan_ders_kodlari?: string[]; dikkate_alinan_kisitlar?: string[] };
-  belirsizlik_ve_uyarilar: string[];
-  model_adi: string;
-  model_surumu: string;
-  dogrulama_sonucu: Dogrulama;
-  kullanici_karari: "beklemede" | "kabul_edildi" | "reddedildi" | "duzenlendi";
-  kullanici_notu: string | null;
-  olusturulma_zamani: string;
-  karar_zamani: string | null;
-}
-
 /** baslikDuzeyi: öğrenci sayfasında ana başlık (1), danışman sayfasında bölüm başlığıdır (2). */
-const props = defineProps<{ ogrenciId: number; baslikDuzeyi: 1 | 2 }>();
-
-const KARAR_METNI = {
-  beklemede: "Karar bekliyor",
-  kabul_edildi: "Kabul edildi",
-  reddedildi: "Reddedildi",
-  duzenlendi: "Düzenlendi",
-};
+// Karar yalnızca öğrenci sayfasında verilir; danışman görünümü salt okunurdur (FR-10.2).
+const props = defineProps<{ ogrenciId: number; baslikDuzeyi: 1 | 2; kararVerilebilir?: boolean }>();
 
 const {
   veri: oneriler,
@@ -40,11 +18,6 @@ const {
   () => api<Oneri[]>(`/ogrenciler/${props.ogrenciId}/oneriler`),
   () => props.ogrenciId,
 );
-
-/** Sunucu zamanı UTC'dir: "2026-12-21 17:00:00" */
-function tarih(zaman: string): string {
-  return new Date(`${zaman.replace(" ", "T")}Z`).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" });
-}
 </script>
 
 <template>
@@ -58,6 +31,7 @@ function tarih(zaman: string): string {
         Öneri geçmişi
       </component>
       <p>En yeni öneri üsttedir. Öneriler tavsiyedir; resmi akademik danışmanlık kararının yerine geçmez.</p>
+      <slot name="eylem" />
     </header>
 
     <YuklemeDurumu v-if="!oneriler || hata" :hata="hata" @tekrar="yenile" />
@@ -66,10 +40,10 @@ function tarih(zaman: string): string {
     <ol v-else class="space-y-4">
       <li v-for="oneri in oneriler" :key="oneri.oneri_id" class="space-y-3 rounded-lg bg-card p-5 break-words">
         <component :is="`h${baslikDuzeyi + 1}`" class="text-base">
-          {{ tarih(oneri.olusturulma_zamani) }} · {{ oneri.donem_adi }}
+          {{ tarihYaz(oneri.olusturulma_zamani) }} · {{ oneri.donem_adi }}
         </component>
         <ul class="flex flex-wrap gap-2 text-sm font-semibold">
-          <li class="rounded-sm bg-muted px-2 py-1">{{ KARAR_METNI[oneri.kullanici_karari] }}</li>
+          <li class="rounded-sm bg-muted px-2 py-1">{{ KARAR_ADI[oneri.kullanici_karari] }}</li>
           <li
             class="rounded-sm px-2 py-1"
             :class="oneri.dogrulama_sonucu.gecerli ? 'bg-muted' : 'bg-destructive-soft text-destructive'"
@@ -81,6 +55,14 @@ function tarih(zaman: string): string {
           {{ oneri.onerilen_dersler.length }} ders önerildi:
           {{ oneri.onerilen_dersler.map((ders) => ders.kod).join(", ") }}
         </p>
+
+        <RouterLink
+          v-if="kararVerilebilir && oneri.kullanici_karari === 'beklemede'"
+          :to="`/oneriler/${oneri.oneri_id}`"
+          :class="buttonVariants({ variant: 'secondary' })"
+        >
+          İncele ve karar ver
+        </RouterLink>
 
         <details class="group">
           <summary class="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
@@ -101,7 +83,7 @@ function tarih(zaman: string): string {
             </div>
 
             <div class="space-y-2">
-              <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Denetim sonucu ({{ oneri.dogrulama_sonucu.toplam_akts }} AKTS)</component>
+              <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Denetim sonucu (planla birlikte {{ oneri.dogrulama_sonucu.toplam_akts }} AKTS)</component>
               <p v-if="oneri.dogrulama_sonucu.gecerli">Kural hatası yok.</p>
               <p
                 v-for="(bulgu, sira) in oneri.dogrulama_sonucu.hatalar"
@@ -122,8 +104,8 @@ function tarih(zaman: string): string {
             <div>
               <component :is="`h${baslikDuzeyi + 2}`" class="font-semibold">Karar</component>
               <p>
-                {{ KARAR_METNI[oneri.kullanici_karari] }}
-                <template v-if="oneri.karar_zamani">· {{ tarih(oneri.karar_zamani) }}</template>
+                {{ KARAR_ADI[oneri.kullanici_karari] }}
+                <template v-if="oneri.karar_zamani">· {{ tarihYaz(oneri.karar_zamani) }}</template>
               </p>
               <p v-if="oneri.kullanici_notu">Not: {{ oneri.kullanici_notu }}</p>
             </div>

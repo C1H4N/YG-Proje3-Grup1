@@ -8,7 +8,7 @@ Bu web uygulamasında öğrenci aldığı dersleri, akademik hedeflerini ve dön
 
 ## Durum
 
-Analiz ve tasarım tamamlandı. Öğrenci profili, akademik geçmiş, dönem planı, kural denetimi ve danışman görünümü çalışıyor. Sırada yapay zekâ önerisi var.
+Analiz ve tasarım tamamlandı. Öğrenci profili, akademik geçmiş, dönem planı, kural denetimi, danışman görünümü ve öneri ekranı çalışıyor. Yapay zekâ servisi API anahtarıyla denenecek.
 
 - Görevler: [Issues](https://github.com/C1H4N/YG-Proje3-Grup1/issues) · [Görev panosu](https://github.com/users/C1H4N/projects/3) · [Kilometre taşları](https://github.com/C1H4N/YG-Proje3-Grup1/milestones)
 - Kapsam: [MVP](docs/mvp.md)
@@ -110,7 +110,7 @@ Uygulama http://localhost:5173 adresinde açılır.
 | `server/kurallar/` | Kural doğrulayıcı (KR-01–KR-08) | #11 |
 | `server/oneri/` | Öneri geçmişi ve kullanıcı kararı | #16 |
 | `server/ai/` | AI öneri servisi: girdi, Gemini çağrısı, çıktı denetimi, hata akışı | #14 |
-| `web/` | Vue ekranları; ortak bileşenler `components/`, öğrenci ekranları `ogrenci/`, dönem planı `plan/`, danışman `danisman/`, ders ve dönem yönetimi `yonetim/` altında | #9, #10, #15, #16 |
+| `web/` | Vue ekranları; ortak bileşenler `components/`, öğrenci ekranları `ogrenci/`, dönem planı `plan/`, danışman `danisman/`, AI önerisi `oneri/`, ders ve dönem yönetimi `yonetim/` altında | #9, #10, #15, #16 |
 | `tests/` | Testler | Herkes |
 
 **Şema değişikliği:** `server/db/migrations/` altına sıradaki numarayla yeni dosya eklenir (`001_sema.sql`, `002_oneri_gecmisi.sql`). `main`'e girmiş bir dosya sonradan değiştirilmez. Bütün tablolar `STRICT` tanımlanır.

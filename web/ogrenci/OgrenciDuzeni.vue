@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Öğrenci ekranlarının ortak çerçevesi. Menü masaüstünde üstte, mobilde altta durur.
 import { CalendarDays, History, LayoutDashboard, Sparkles } from "@lucide/vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { api, ApiHatasi } from "@/api";
 import UstBar from "@/components/UstBar.vue";
 import YuklemeDurumu from "@/components/YuklemeDurumu.vue";
@@ -15,6 +15,10 @@ const MENU = [
   { ad: "Plan", adres: "/plan", ikon: CalendarDays },
   { ad: "Öneriler", adres: "/oneriler", ikon: Sparkles },
 ];
+
+const rota = useRoute();
+/** "/oneriler/yeni" gibi alt sayfalarda da menü ögesi seçili görünür. */
+const seciliMi = (adres: string) => (rota.path === adres || rota.path.startsWith(`${adres}/`) ? "page" : undefined);
 
 const yonlendirme = useRouter();
 const { veri: ogrenci, hata, yenile } = veriGetir(async () => {
@@ -40,6 +44,7 @@ const { veri: ogrenci, hata, yenile } = veriGetir(async () => {
             v-for="{ ad, adres } in MENU"
             :key="adres"
             :to="adres"
+            :aria-current="seciliMi(adres)"
             class="inline-flex min-h-11 items-center rounded-full px-4 font-semibold transition-colors duration-[120ms] ease-out hover:bg-muted aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
           >
             {{ ad }}
@@ -72,6 +77,7 @@ const { veri: ogrenci, hata, yenile } = veriGetir(async () => {
         v-for="{ ad, adres, ikon } in MENU"
         :key="adres"
         :to="adres"
+        :aria-current="seciliMi(adres)"
         class="flex min-h-16 flex-col items-center justify-center gap-1 text-sm font-semibold aria-[current=page]:text-accent-foreground aria-[current=page]:underline aria-[current=page]:underline-offset-4"
       >
         <component :is="ikon" class="size-5" aria-hidden="true" />

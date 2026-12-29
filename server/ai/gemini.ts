@@ -37,7 +37,7 @@ export function geminiSaglayici(
     modelAdi: model,
     async uret(girdi) {
       let yanit: Response;
-      let govde: GeminiYaniti;
+      let govde: unknown;
       try {
         yanit = await getir(`${ADRES}/${encodeURIComponent(model)}:generateContent`, {
           method: "POST",
@@ -55,39 +55,44 @@ export function geminiSaglayici(
           // Süre, gövdenin okunmasını da kapsar.
           signal: AbortSignal.timeout(zamanAsimiMs),
         });
-        govde = (await yanit.json().catch((hata: unknown) => {
-          if (hata instanceof SyntaxError) return {};
+        govde = await yanit.json().catch((hata: unknown) => {
+          if (hata instanceof SyntaxError) return null;
           throw hata;
-        })) as GeminiYaniti;
+        });
       } catch (hata) {
         if ((hata as Error).name === "TimeoutError") throw new AiHatasi("AI_TIMEOUT", `${zamanAsimiMs} ms doldu`);
         throw new AiHatasi("AI_UNAVAILABLE", `bağlantı kurulamadı: ${(hata as Error).name}`);
       }
       if (!yanit.ok) throw httpHatasi(yanit.status, govde);
 
-      const aday = govde.candidates?.[0];
-      const metin = (aday?.content?.parts ?? [])
+      const { candidates, promptFeedback, modelVersion } = alanlar(govde);
+      const aday = alanlar(ogeler(candidates)[0]);
+      const metin = ogeler(alanlar(aday.content).parts)
+        .map(alanlar)
         .filter((parca) => !parca.thought)
-        .map((parca) => parca.text ?? "")
+        .map(({ text }) => (typeof text === "string" ? text : ""))
         .join("");
-      if (aday?.finishReason !== "STOP" || !metin) {
-        const neden = govde.promptFeedback?.blockReason ?? aday?.finishReason ?? "aday yok";
+      if (aday.finishReason !== "STOP" || !metin) {
+        const neden = alanlar(promptFeedback).blockReason ?? aday.finishReason ?? "aday yok";
         throw new AiHatasi("AI_INVALID_SCHEMA", `yanıt tamamlanmadı: ${neden}`);
       }
-      return { metin, modelSurumu: govde.modelVersion ?? model };
+      return { metin, modelSurumu: typeof modelVersion === "string" && modelVersion ? modelVersion : model };
     },
   };
 }
 
-interface GeminiYaniti {
-  candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[];
-  promptFeedback?: { blockReason?: string };
-  modelVersion?: string;
-  error?: { status?: string; details?: { reason?: string }[] };
+// Servisin yanıtı da güvenilmez veridir: beklenen biçimde olmayan parça boş sayılır, hata fırlatmaz (#49).
+function alanlar(deger: unknown): Record<string, unknown> {
+  return typeof deger === "object" && deger !== null ? (deger as Record<string, unknown>) : {};
 }
 
-function httpHatasi(status: number, { error }: GeminiYaniti): AiHatasi {
-  const neden = error?.details?.find((ayrinti) => ayrinti.reason)?.reason ?? error?.status ?? "";
+function ogeler(deger: unknown): unknown[] {
+  return Array.isArray(deger) ? deger : [];
+}
+
+function httpHatasi(status: number, govde: unknown): AiHatasi {
+  const hata = alanlar(alanlar(govde).error);
+  const neden = ogeler(hata.details).map((ayrinti) => alanlar(ayrinti).reason).find(Boolean) ?? hata.status ?? "";
   const ayrinti = `HTTP ${status} ${neden}`.trim();
   if (status === 429) return new AiHatasi("AI_QUOTA_EXCEEDED", ayrinti);
   if (status === 504) return new AiHatasi("AI_TIMEOUT", ayrinti);
