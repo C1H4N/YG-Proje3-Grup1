@@ -135,6 +135,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", sekmeKapanirken
         :donem-tipi="planVerisi.donem.tip"
         :secilen="secilen"
         :tamamlanan="tamamlanan"
+        :dogrulama="dogrulama"
         @degistir="degistir"
       />
     </div>
