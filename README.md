@@ -73,7 +73,7 @@ Her issue'da beklenen çıktı, doğrulama ölçütü, ilgili gereksinimler ve b
 - API anahtarları ve parolalar yalnızca `.env` dosyasında tutulur. `.env` repoya eklenmez; gereken değişkenler [.env.example](.env.example) dosyasında adıyla listelenir.
 - Yapay zekâ servisi yalnızca sunucu tarafından çağrılır. Anahtar tarayıcıya gönderilmez.
 - Gerçek öğrencilere ait kişisel ya da akademik veri kullanılmaz. Örnek veriler sentetiktir, öğrenciler takma adla tutulur.
-- Yapay zekâya yalnızca gereken veri gönderilir: hedef, tamamlanan dersler, izinli ders kataloğu ve plan kısıtları.
+- Yapay zekâya yalnızca gereken veri gönderilir: hedef, sınıf, tamamlanan ve başarısız dersler, dönemin ders kataloğu, kayıtlı plan ve AKTS sınırları. Takma ad, öğrenci kodu ve notlar gönderilmez ([ayrıntı](docs/p3-18-ai-akisi.md)).
 - Yapay zekâ önerisi, kural doğrulayıcıdan geçmeden kullanıcıya kabul edilmiş olarak sunulmaz.
 - Ders yönergeleri ve şartname belgeleri repoya eklenmez.
 
@@ -143,15 +143,15 @@ Uygulama http://localhost:5173 adresinde beş örnek öğrenciyle açılır. Dur
 | [Wireframe](docs/p3-06-wireframe.md) | Wireframe ve ekran akışı | #7 | Selin |
 | [API](docs/p3-08-api.md) | Servis uçları | #9 | Cihan |
 | [AI tasarımı](docs/p3-11-ai-tasarimi.md) | AI girdi/çıktı şeması, hata ve mahremiyet önlemleri | #12 | Elanur |
-| `docs/p3-12-erken-test-raporu.md` | Erken test sonuçları | #13 | Sena |
+| [Erken test raporu](docs/p3-12-erken-test-raporu.md) | Erken test sonuçları | #13 | Sena |
 | [Gerçek AI denemesi](docs/p3-13-gercek-ai-denemesi.md) | Gerçek modelle ilk sonuçlar, örnek istek ve yanıt | #14 | Cihan |
-| `docs/p3-16-celiski-testleri.md` | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
+| [Çelişki testleri](docs/p3-16-celiski-testleri.md) | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
 | [AI vaka seti](docs/p3-17-ai-vaka-seti.md) | AI değerlendirme vakaları | #18 | Sena |
 | [AI teknik akışı](docs/p3-18-ai-akisi.md) | AI teknik akışı ve sınırlamaları | #19 | Selin |
 | `docs/p3-19-kabul-testi-matrisi.md` | FR/AC/test eşleştirmesi | #20 | Sena |
 | `docs/p3-20-guvenlik-gizlilik-kontrolu.md` | Güvenlik ve gizlilik kontrol listesi | #21 | Sena |
 | [Kullanım kılavuzu](docs/kullanim-kilavuzu.md) | Kullanıcı kılavuzu ve AI sınırlamaları | #22 | Selin |
-| `docs/demo-senaryosu.md` | Demo akışı | #23 | Selin |
+| [Demo senaryosu](docs/demo-senaryosu.md) | Sunum planı, demo adımları ve yedek akış | #23 | Selin |
 | `docs/p3-23-katki-raporu.md` | Üye bazlı katkı listesi | #24 | Cihan |
 
 Bağlantısı olmayan belgeler ilgili issue tamamlandığında eklenecek.
