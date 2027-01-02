@@ -61,13 +61,15 @@ P3-03'teki 14 vakanın hepsinde geçerlilik, AKTS toplamı ve bulunan kurallar b
 
 ## 5. Bulunan kusurlar
 
-| No | Kusur | Önem | Issue |
-| --- | --- | --- | --- |
-| HATA-01 | Katalogda aşağıdaki bir ders eklenince kural mesajı ekranın dışında kalıyor. Mobilde öğrenci hata oluştuğunu hiç görmüyor | Orta | [#44](https://github.com/C1H4N/YG-Proje3-Grup1/issues/44) |
+| No | Kusur | Önem | Issue | Durum |
+| --- | --- | --- | --- | --- |
+| HATA-01 | Katalogda aşağıdaki bir ders eklenince kural mesajı ekranın dışında kalıyor. Mobilde öğrenci hata oluştuğunu hiç görmüyor | Orta | [#44](https://github.com/C1H4N/YG-Proje3-Grup1/issues/44) | Düzeltildi (PR #51) |
 
 <img src="gorseller/p3-12/mesaj-mobil.jpg" alt="Mobilde YAZ201 eklendi, hata mesajı görünmüyor" width="240">
 
 ## 6. Denenmeyenler
+
+Bu liste denemenin yapıldığı günü gösterir. AI önerisi ve öneri geçmişi sonradan eklendi; sonuçları [P3-16](p3-16-celiski-testleri.md) ve [P3-19](p3-19-kabul-testi-matrisi.md) belgelerindedir.
 
 - AI önerisi (#14) henüz yok; hata ve çelişki testleri #17'de yapılacak.
 - Öneri geçmişi (#16) bileşeni hazır ama henüz hiçbir ekrana bağlı değil. API ucu boş liste döndürüyor.
