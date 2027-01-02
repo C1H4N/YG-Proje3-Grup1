@@ -35,6 +35,17 @@ P3-24 (sürüm, teslim ve canlı demo) bütün ekibindir. Görev dağılımını
 - **Test / Kalite:** CRUD, ön koşul ve AKTS kuralları, yapay zekâ çıktıları, gizlilik, güvenlik, regresyon ve kabul testleri.
 - **Dokümantasyon / Sunum:** Wireframe, README, kullanım kılavuzu, yapay zekâ sınırlamaları, grup raporu ve demo.
 
+## Katkılar
+
+| Üye | Başlıca teknik katkı | Birleşen PR'lar |
+| --- | --- | --- |
+| Cihan | Uygulama iskeleti, servis uçları ve yönetim sayfası, AI öneri servisi | [Liste](https://github.com/C1H4N/YG-Proje3-Grup1/pulls?q=is%3Apr+is%3Amerged+author%3AC1H4N) |
+| Elanur | Kural doğrulayıcı, öneri geçmişi ve kullanıcı kararı | [Liste](https://github.com/C1H4N/YG-Proje3-Grup1/pulls?q=is%3Apr+is%3Amerged+author%3Aelanur-kilic) |
+| Sena | Veri tabanı şeması ve örnek veri, test ve AI değerlendirmesi | [Liste](https://github.com/C1H4N/YG-Proje3-Grup1/pulls?q=is%3Apr+is%3Amerged+author%3Asenacakmak6161) |
+| Selin | Öğrenci, plan, danışman ve AI önerisi ekranları | [Liste](https://github.com/C1H4N/YG-Proje3-Grup1/pulls?q=is%3Apr+is%3Amerged+author%3Aselinozbay) |
+
+Üye bazlı issue, commit, PR ve inceleme listesi: [katkı raporu](docs/p3-23-katki-raporu.md).
+
 ## Görev planı
 
 | Hafta | Issue | Görev | Öncelikli rol | Sorumlu |
