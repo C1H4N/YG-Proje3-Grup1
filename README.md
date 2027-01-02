@@ -148,8 +148,8 @@ Uygulama http://localhost:5173 adresinde beş örnek öğrenciyle açılır. Dur
 | [Çelişki testleri](docs/p3-16-celiski-testleri.md) | Kural çelişkisi ve hatalı öneri testleri | #17 | Sena |
 | [AI vaka seti](docs/p3-17-ai-vaka-seti.md) | AI değerlendirme vakaları | #18 | Sena |
 | [AI teknik akışı](docs/p3-18-ai-akisi.md) | AI teknik akışı ve sınırlamaları | #19 | Selin |
-| `docs/p3-19-kabul-testi-matrisi.md` | FR/AC/test eşleştirmesi | #20 | Sena |
-| `docs/p3-20-guvenlik-gizlilik-kontrolu.md` | Güvenlik ve gizlilik kontrol listesi | #21 | Sena |
+| [Kabul testi matrisi](docs/p3-19-kabul-testi-matrisi.md) | FR/AC/test eşleştirmesi | #20 | Sena |
+| [Güvenlik ve gizlilik kontrolü](docs/p3-20-guvenlik-gizlilik-kontrolu.md) | Güvenlik ve gizlilik kontrol listesi | #21 | Sena |
 | [Kullanım kılavuzu](docs/kullanim-kilavuzu.md) | Kullanıcı kılavuzu ve AI sınırlamaları | #22 | Selin |
 | [Demo senaryosu](docs/demo-senaryosu.md) | Sunum planı, demo adımları ve yedek akış | #23 | Selin |
 | `docs/p3-23-katki-raporu.md` | Üye bazlı katkı listesi | #24 | Cihan |
